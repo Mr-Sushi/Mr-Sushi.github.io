@@ -527,7 +527,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                             </p>
 
                             {/* Action Button */}
-                            <div style={{
+                            {content.url && <div style={{
                                 marginTop: 'auto',
                                 paddingTop: '1rem',
                                 ...getStaggerStyle(400)
@@ -540,7 +540,7 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 >
                                     Open Link ↗
                                 </a>
-                            </div>
+                            </div>}
                         </>
                     )}
                 </div>

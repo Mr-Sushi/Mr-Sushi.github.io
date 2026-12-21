@@ -60,6 +60,21 @@
       "title": "代表性项目与论文",
       "entries": [
         {
+          "title": "FretStudio: Making Beginner Guitar Arranging Understandable and Editable",
+          "meta": "ACM 人机交互国际会议（CHI 2027）· 长文 · 已录用，待发表",
+          "details": []
+        },
+        {
+          "title": "After the Answer: Generative AI and Unequal Learning Conversion in Three Public Schools in Southern Brazil",
+          "meta": "ACM 人机交互国际会议（CHI 2027）· 长文 · 已录用，待发表",
+          "details": []
+        },
+        {
+          "title": "<a href=\"https://dl.acm.org/doi/abs/10.1145/3800965.3834447\">Historical Clues: From Multiple-Choice to Evidence-Based Refutation in a Bilibili Audience Participation Game</a>",
+          "meta": "ACM 人机游戏交互年度研讨会伴随论文集（CHI PLAY 2026），第 383–389 页",
+          "details": []
+        },
+        {
           "title": "\n<a href=\"https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2706892\">\n              From Observer to Creator: Unpacking the Tradeoff between Conceptual Understanding and Transfer in VR Cultural Heritage Learning\n            </a>\n",
           "meta": "International Journal of Human–Computer Interaction (IJHCI 2026)",
           "details": []
@@ -75,18 +90,18 @@
           "details": []
         },
         {
-          "title": "FretFlow: Adaptive Haptics for Rhythm and Articulation in Guitar Learning",
-          "meta": "ACM CHI 2026 国际会议论文集",
+          "title": "<a href=\"https://dl.acm.org/doi/10.1145/3772318.3791540\">FretFlow: Adaptive Haptics for Rhythm and Articulation in Guitar Learning</a>",
+          "meta": "ACM 人机交互国际会议（CHI 2026）",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3789624.3789631\">Quiz Traveller: A Crowdsourced Educational Game on Chat-Based Interactive Live-Streaming Platforms</a>\n<strong>🏆 最佳论文奖</strong>\n",
-          "meta": "第10届 GamiFIN 国际会议论文集，2026",
+          "meta": "第 10 届 GamiFIN 国际会议论文集（GamiFIN 2026）",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3731459.3786212\">Somaditation: A Multisensory VR Meditation Experience with a Wearable Glove</a>\n",
-          "meta": "ACM TEI 2026 国际会议论文集",
+          "meta": "ACM 有形、嵌入式与具身交互国际会议（TEI 2026）",
           "details": []
         },
         {
@@ -96,22 +111,22 @@
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3708359.3712080\">FretMate: ChatGPT-Powered Adaptive Guitar Learning Assistant</a>\n",
-          "meta": "ACM IUI 2025 国际会议论文集",
+          "meta": "ACM 智能用户界面国际会议（IUI 2025）",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3706598.3713259\">Human–LLM Interaction for Creative Inspiration</a>\n",
-          "meta": "ACM CHI 2025 国际会议论文集",
+          "meta": "ACM 人机交互国际会议（CHI 2025）",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3544548.3581564\">Work with AI and Work for AI: Autonomous Vehicle Safety Drivers' Lived Experiences</a>\n",
-          "meta": "ACM CHI 2023 国际会议论文集",
+          "meta": "ACM 人机交互国际会议（CHI 2023）",
           "details": []
         },
         {
           "title": "\n<a href=\"https://chn.oversea.cnki.net/kcms/detail/detail.aspx?filename=BZGC202216002&amp;dbcode=CJFQ&amp;dbname=CJFDLAST2022&amp;uniplatform=NZKPT\">智能家居环境下的非接触式生理感知</a>\n",
-          "meta": "工业工程与管理（2022）",
+          "meta": "包装工程（Packag. Eng. 2022）",
           "details": []
         }
       ]
@@ -179,13 +194,8 @@
           "details": []
         },
         {
-          "title": "原型设计",
-          "meta": "Figma、Axure",
-          "details": []
-        },
-        {
           "title": "设计",
-          "meta": "Photoshop、Lightroom",
+          "meta": "Figma、Photoshop、Lightroom",
           "details": []
         },
         {
@@ -361,7 +371,12 @@
       "entries": [
         {
           "title": "论文审稿人",
-          "meta": "CHI 2027、NIME 2026、EDM 2025、IUI 2025",
+          "meta": "CHI 2027、IUI 2027、NIME 2026、EDM 2025、IUI 2025",
+          "details": []
+        },
+        {
+          "title": "学生志愿者",
+          "meta": "CHI 2026",
           "details": []
         },
         {

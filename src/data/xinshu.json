@@ -1,6 +1,48 @@
 {
   "projects": [
     {
+      "id": "fretstudio",
+      "title": "FretStudio: Making Beginner Guitar Arranging Understandable and Editable",
+      "platform": "research",
+      "summaryZh": "帮助吉他初学者比较和弦、理解和弦的作用，并动手修改自己的编曲。",
+      "frontTexture": "/xinshu/publications/fretstudio.webp",
+      "paintedFrontTexture": "/xinshu/publications/fretstudio.webp",
+      "thumbnail": "/xinshu/publications/fretstudio.webp",
+      "figure": "/xinshu/publications/fretstudio.webp",
+      "date": "2027",
+      "venueCode": "CHI",
+      "accepted": true,
+      "description": "Xin Shu, Lei Shi, Haowei Xu, Marci Chi Ma, Yunfei Wang, Xinrui Lin, Lingling Ouyang, Hanan Salam\n\nACM Conference on Human Factors in Computing Systems (CHI 2027) · Full Paper · Accepted, awaiting publication"
+    },
+    {
+      "id": "after-the-answer",
+      "title": "After the Answer: Generative AI and Unequal Learning Conversion in Three Public Schools in Southern Brazil",
+      "platform": "research",
+      "summaryZh": "研究巴西南部三所公立学校的学生如何把生成式 AI 给出的答案转化为自己的理解，以及这一过程中存在的差异。",
+      "frontTexture": "/xinshu/publications/after-the-answer.webp",
+      "paintedFrontTexture": "/xinshu/publications/after-the-answer.webp",
+      "thumbnail": "/xinshu/publications/after-the-answer.webp",
+      "figure": "/xinshu/publications/after-the-answer.webp",
+      "date": "2027",
+      "venueCode": "CHI",
+      "accepted": true,
+      "description": "Xin Shu, Lei Shi, Tzu-Yu Weng, Jingshu Li, Lingling Ouyang, Isaac Bueno do Canto, Dante Barone, Wilk Oliveira\n\nACM Conference on Human Factors in Computing Systems (CHI 2027) · Full Paper · Accepted, awaiting publication"
+    },
+    {
+      "id": "historical-clues",
+      "title": "Historical Clues: From Multiple-Choice to Evidence-Based Refutation in a Bilibili Audience Participation Game",
+      "platform": "research",
+      "summaryZh": "通过哔哩哔哩弹幕游戏，让观众收集史料，并用证据反驳游戏中的历史叙述。",
+      "frontTexture": "/xinshu/publications/historical-clues.webp",
+      "paintedFrontTexture": "/xinshu/publications/historical-clues.webp",
+      "thumbnail": "/xinshu/publications/historical-clues.webp",
+      "figure": "/xinshu/publications/historical-clues.webp",
+      "date": "2026",
+      "venueCode": "CHI PLAY",
+      "url": "https://dl.acm.org/doi/abs/10.1145/3800965.3834447",
+      "description": "Yunfei Wang, Lei Shi, Wilk Oliveira, Xin Shu\n\nCompanion Proceedings of the Annual Symposium on Computer-Human Interaction in Play, 2026, pp. 383–389"
+    },
+    {
       "id": "project-0",
       "title": "From Observer to Creator: Unpacking the Tradeoff between Conceptual Understanding and Transfer in VR Cultural Heritage Learning",
       "platform": "research",
@@ -9,7 +51,11 @@
       "date": "2026",
       "frontTexture": "/xinshu/project-0.webp",
       "paintedFrontTexture": "/xinshu/project-0.webp",
-      "thumbnail": "/xinshu/project-0.webp"
+      "thumbnail": "/xinshu/project-0.webp",
+      "venueCode": "IJHCI",
+      "summaryZh": "探索 VR 文化遗产学习中，概念理解与知识迁移之间的取舍。",
+      "figure": "/xinshu/publications/project-0.webp",
+      "correspondingAuthor": "Xin Shu"
     },
     {
       "id": "project-1",
@@ -20,7 +66,10 @@
       "date": "2026",
       "frontTexture": "/xinshu/project-1.webp",
       "paintedFrontTexture": "/xinshu/project-1.webp",
-      "thumbnail": "/xinshu/project-1.webp"
+      "thumbnail": "/xinshu/project-1.webp",
+      "venueCode": "C&C",
+      "summaryZh": "通过影子交互理解 AI 推理。",
+      "figure": "/xinshu/publications/project-1.webp"
     },
     {
       "id": "project-2",
@@ -31,7 +80,10 @@
       "date": "2026",
       "frontTexture": "/xinshu/project-2.webp",
       "paintedFrontTexture": "/xinshu/project-2.webp",
-      "thumbnail": "/xinshu/project-2.webp"
+      "thumbnail": "/xinshu/project-2.webp",
+      "venueCode": "C&C",
+      "summaryZh": "帮助儿童建立 AI 素养，并批判性地理解 AI 推理。",
+      "figure": "/xinshu/publications/project-2.webp"
     },
     {
       "id": "project-3",
@@ -42,18 +94,25 @@
       "date": "2026",
       "frontTexture": "/xinshu/project-3.webp",
       "paintedFrontTexture": "/xinshu/project-3.webp",
-      "thumbnail": "/xinshu/project-3.webp"
+      "thumbnail": "/xinshu/project-3.webp",
+      "venueCode": "CHI",
+      "summaryZh": "使用自适应触觉支持吉他节奏与演奏技巧学习。",
+      "figure": "/xinshu/publications/project-3.webp"
     },
     {
       "id": "project-4",
-      "title": "Quiz Traveller: A Crowdsourced Educational Game on Chat-Based Interactive Live-Streaming Platforms\n            🏆 Best Paper Award",
+      "title": "Quiz Traveller: A Crowdsourced Educational Game on Chat-Based Interactive Live-Streaming Platforms",
       "platform": "research",
       "description": "Yunfei Wang, Lei Shi, Xin Shu, Marci Chi Ma, Wilk Oliveira, Ahmed Kharrufa\n\nProceedings of the 10th International GamiFIN Conference, 2026",
       "url": "https://dl.acm.org/doi/10.1145/3789624.3789631",
       "date": "2026",
       "frontTexture": "/xinshu/project-4.webp",
       "paintedFrontTexture": "/xinshu/project-4.webp",
-      "thumbnail": "/xinshu/project-4.webp"
+      "thumbnail": "/xinshu/project-4.webp",
+      "venueCode": "GamiFIN",
+      "summaryZh": "在聊天式直播平台上开展众包教育游戏。",
+      "figure": "/xinshu/publications/project-4.webp",
+      "award": "Best Paper Award"
     },
     {
       "id": "project-5",
@@ -64,7 +123,10 @@
       "date": "2026",
       "frontTexture": "/xinshu/project-5.webp",
       "paintedFrontTexture": "/xinshu/project-5.webp",
-      "thumbnail": "/xinshu/project-5.webp"
+      "thumbnail": "/xinshu/project-5.webp",
+      "venueCode": "TEI",
+      "summaryZh": "通过可穿戴手套构建多感官 VR 冥想体验。",
+      "figure": "/xinshu/publications/project-5.webp"
     },
     {
       "id": "project-6",
@@ -75,7 +137,10 @@
       "date": "2025",
       "frontTexture": "/xinshu/project-6.webp",
       "paintedFrontTexture": "/xinshu/project-6.webp",
-      "thumbnail": "/xinshu/project-6.webp"
+      "thumbnail": "/xinshu/project-6.webp",
+      "venueCode": "CHI",
+      "summaryZh": "研究人们如何通过与大语言模型互动获得创作灵感。",
+      "figure": "/xinshu/publications/project-6.webp"
     },
     {
       "id": "project-7",
@@ -86,7 +151,10 @@
       "date": "2025",
       "frontTexture": "/xinshu/project-7.webp",
       "paintedFrontTexture": "/xinshu/project-7.webp",
-      "thumbnail": "/xinshu/project-7.webp"
+      "thumbnail": "/xinshu/project-7.webp",
+      "venueCode": "IUI",
+      "summaryZh": "支持个性化吉他学习的 AI 助手。",
+      "figure": "/xinshu/publications/project-7.webp"
     },
     {
       "id": "project-8",
@@ -97,7 +165,10 @@
       "date": "2025",
       "frontTexture": "/xinshu/project-8.webp",
       "paintedFrontTexture": "/xinshu/project-8.webp",
-      "thumbnail": "/xinshu/project-8.webp"
+      "thumbnail": "/xinshu/project-8.webp",
+      "venueCode": "HCII",
+      "summaryZh": "通过社交媒体为身处陌生环境的文化群体提供支持。",
+      "figure": "/xinshu/publications/project-8.webp"
     },
     {
       "id": "project-9",
@@ -108,18 +179,24 @@
       "date": "2023",
       "frontTexture": "/xinshu/project-9.webp",
       "paintedFrontTexture": "/xinshu/project-9.webp",
-      "thumbnail": "/xinshu/project-9.webp"
+      "thumbnail": "/xinshu/project-9.webp",
+      "venueCode": "CHI",
+      "summaryZh": "理解自动驾驶安全员的工作与生活经验。",
+      "figure": "/xinshu/publications/project-9.webp"
     },
     {
       "id": "project-10",
       "title": "Contactless Physiological Sensing in Smart Home Environments",
       "platform": "research",
-      "description": "Jiangtao Gong, Mengdi Chu, Jin Li, Kaimin Guo, Keyu Zong, Xin Shu, Guyue Zhou,\n            Zaiqing Nie\n\nIndustrial Design, 2022, Issue 16",
+      "description": "Jiangtao Gong, Mengdi Chu, Jin Li, Kaimin Guo, Keyu Zong, Xin Shu, Guyue Zhou,\n            Zaiqing Nie\n\nPackaging Engineering, 43(16), 2022, pp. 10–26",
       "url": "https://chn.oversea.cnki.net/kcms/detail/detail.aspx?filename=BZGC202216002&dbcode=CJFQ&dbname=CJFDLAST2022&uniplatform=NZKPT",
       "date": "2022",
       "frontTexture": "/xinshu/project-10.webp",
       "paintedFrontTexture": "/xinshu/project-10.webp",
-      "thumbnail": "/xinshu/project-10.webp"
+      "thumbnail": "/xinshu/project-10.webp",
+      "venueCode": "Packag. Eng.",
+      "summaryZh": "综述智能家居环境中的非接触式生理感知技术。",
+      "figure": "/xinshu/publications/project-10.webp"
     }
   ],
   "moments": [

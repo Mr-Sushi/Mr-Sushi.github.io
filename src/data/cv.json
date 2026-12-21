@@ -60,6 +60,21 @@
       "title": "Selected Projects & Publications",
       "entries": [
         {
+          "title": "FretStudio: Making Beginner Guitar Arranging Understandable and Editable",
+          "meta": "ACM Conference on Human Factors in Computing Systems (CHI 2027) · Full Paper · Accepted, awaiting publication",
+          "details": []
+        },
+        {
+          "title": "After the Answer: Generative AI and Unequal Learning Conversion in Three Public Schools in Southern Brazil",
+          "meta": "ACM Conference on Human Factors in Computing Systems (CHI 2027) · Full Paper · Accepted, awaiting publication",
+          "details": []
+        },
+        {
+          "title": "<a href=\"https://dl.acm.org/doi/abs/10.1145/3800965.3834447\">Historical Clues: From Multiple-Choice to Evidence-Based Refutation in a Bilibili Audience Participation Game</a>",
+          "meta": "Companion Proceedings of the Annual Symposium on Computer-Human Interaction in Play (CHI PLAY 2026), pp. 383–389",
+          "details": []
+        },
+        {
           "title": "\n<a href=\"https://www.tandfonline.com/doi/full/10.1080/10447318.2026.2706892\">\n              From Observer to Creator: Unpacking the Tradeoff between Conceptual Understanding and Transfer in VR Cultural Heritage Learning\n            </a>\n",
           "meta": "International Journal of Human–Computer Interaction (IJHCI 2026)",
           "details": []
@@ -75,18 +90,18 @@
           "details": []
         },
         {
-          "title": "\n            FretFlow: Adaptive Haptics for Rhythm and Articulation in Guitar Learning\n          ",
-          "meta": "\n            In Proceedings of ACM Conference on Human Factors in Computing Systems, 2026.\n          ",
+          "title": "<a href=\"https://dl.acm.org/doi/10.1145/3772318.3791540\">FretFlow: Adaptive Haptics for Rhythm and Articulation in Guitar Learning</a>",
+          "meta": "ACM Conference on Human Factors in Computing Systems (CHI 2026)",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3789624.3789631\">\n              Quiz Traveller: A Crowdsourced Educational Game on Chat-Based Interactive Live-Streaming Platforms\n            </a>\n<strong>🏆 Best Paper Award</strong>\n",
-          "meta": "\n            Proceedings of the 10th International GamiFIN Conference, 2026\n          ",
+          "meta": "Proceedings of the 10th International GamiFIN Conference (GamiFIN 2026)",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3731459.3786212\">\n              Somaditation: A Multisensory VR Meditation Experience with a Wearable Glove\n            </a>\n",
-          "meta": "\n            In Proceedings of the ACM Conference on Tangible, Embedded, and Embodied Interaction, 2026\n          ",
+          "meta": "ACM Conference on Tangible, Embedded, and Embodied Interaction (TEI 2026)",
           "details": []
         },
         {
@@ -96,22 +111,22 @@
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3708359.3712080\">\n              FretMate: ChatGPT-Powered Adaptive Guitar Learning Assistant\n            </a>\n",
-          "meta": "In Proceedings of International Conference on Intelligent User Interfaces, 2025.",
+          "meta": "ACM International Conference on Intelligent User Interfaces (IUI 2025)",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3706598.3713259\">\n              Human–LLM Interaction for Creative Inspiration\n            </a>\n",
-          "meta": "In Proceedings of ACM Conference on Human Factors in\n            Computing Systems, 2025.",
+          "meta": "ACM Conference on Human Factors in Computing Systems (CHI 2025)",
           "details": []
         },
         {
           "title": "\n<a href=\"https://dl.acm.org/doi/10.1145/3544548.3581564\">\n              Work with AI and Work for AI: Autonomous Vehicle Safety Drivers’ Lived Experiences\n            </a>\n",
-          "meta": "In Proceedings of ACM Conference on Human Factors in\n            Computing Systems, 2023.",
+          "meta": "ACM Conference on Human Factors in Computing Systems (CHI 2023)",
           "details": []
         },
         {
           "title": "\n<a href=\"https://chn.oversea.cnki.net/kcms/detail/detail.aspx?filename=BZGC202216002&amp;dbcode=CJFQ&amp;dbname=CJFDLAST2022&amp;uniplatform=NZKPT\">\n              Contactless Physiological Sensing in Smart Home Environments\n            </a>\n",
-          "meta": "\n            Industrial Engineering &amp; Management (2022)\n          ",
+          "meta": "Packaging Engineering (Packag. Eng. 2022)",
           "details": []
         }
       ]
@@ -179,13 +194,8 @@
           "details": []
         },
         {
-          "title": "Prototyping",
-          "meta": "Figma, Axure",
-          "details": []
-        },
-        {
           "title": "Design",
-          "meta": "Photoshop, Lightroom",
+          "meta": "Figma, Photoshop, Lightroom",
           "details": []
         },
         {
@@ -361,7 +371,12 @@
       "entries": [
         {
           "title": "Paper Reviewer",
-          "meta": "CHI 2027, NIME 2026, EDM 2025, IUI 2025",
+          "meta": "CHI 2027, IUI 2027, NIME 2026, EDM 2025, IUI 2025",
+          "details": []
+        },
+        {
+          "title": "Student Volunteer",
+          "meta": "CHI 2026",
           "details": []
         },
         {
