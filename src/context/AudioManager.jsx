@@ -29,10 +29,12 @@ export const AudioProvider = ({ children }) => {
 
     // Track active sounds to stop them later
     const activeSounds = useRef({});
+    const globalVolumeRef = useRef(globalVolume);
 
     useEffect(() => {
         localStorage.setItem('audio_muted', isMuted);
         localStorage.setItem('audio_volume', globalVolume);
+        globalVolumeRef.current = globalVolume;
 
         // Update all active sounds
         Object.values(activeSounds.current).forEach(audio => {
@@ -75,7 +77,7 @@ export const AudioProvider = ({ children }) => {
         }
     }, [audioEnabled]);
 
-    const play = useCallback((soundName, { loop = false, volume = 1.0 } = {}) => {
+    const play = useCallback((soundName, { loop = false, volume = 1.0, from = 0 } = {}) => {
         // Graceful degradation if files missing
         const soundPaths = {
             'szumwiatru': '/sounds/szumwiatru.mp3', // Szum wiatru w pokoju About
@@ -92,6 +94,7 @@ export const AudioProvider = ({ children }) => {
 
         // Store metadata
         audio.loop = loop;
+        if (from) audio.currentTime = from;
         audio._baseVolume = volume; // Custom prop to remember intended relative mix
 
         // Apply current global state
@@ -130,6 +133,12 @@ export const AudioProvider = ({ children }) => {
                 audio.currentTime = 0;
                 delete activeSounds.current[soundName];
             },
+            // For sounds that live in the 3D scene: volume by distance, and the playhead (null while not playing)
+            setVolume: (value) => {
+                audio._baseVolume = value;
+                audio.volume = Math.max(0, Math.min(1, value * globalVolumeRef.current));
+            },
+            time: () => (audio.paused || audio.readyState < 2 ? null : audio.currentTime),
             fade: (duration = 1000) => {
                 // For now just stop
                 audio.pause();

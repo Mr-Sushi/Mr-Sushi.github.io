@@ -28,3 +28,6 @@ Third corridor frame: graphite and muted ochre guitar island observatory, dachsh
 
 ## Replacement: The Borrowed Moon
 Quiet second-hand bookshop, a moon on a floor-lamp stand, empty reading chair, loose pages becoming birds outside an arched window. Spare graphite and pale yellow, generous negative space. Chosen as an independent surreal composition, not based on owner hobbies. Replaces third corridor painting.
+
+## FretCase suitcase
+Beside the corridor cabinet. Textures in public/textures/corridor/fretcase/ are drawn by scripts/draw-fretcase.mjs; the hum is an original tune synthesised by scripts/make-fretcase-hum.mjs from src/components/canvas/corridor/fretcase/melody.js. No image generation or recordings used. The article link is FRETCASE_ARTICLE_URL in FretCase.jsx.

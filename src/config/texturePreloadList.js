@@ -84,6 +84,16 @@ export const CORRIDOR_TEXTURES = [
     '/textures/corridor/gorastolika.webp',
     '/textures/corridor/szafkaprzod.webp',
     '/textures/corridor/szafkaprzodgora.webp',
+    // FretCase suitcase
+    '/textures/corridor/fretcase/lid.webp',
+    '/textures/corridor/fretcase/lid-side.webp',
+    '/textures/corridor/fretcase/lid-inside.webp',
+    '/textures/corridor/fretcase/base-side.webp',
+    '/textures/corridor/fretcase/base-inside.webp',
+    '/textures/corridor/fretcase/tag.webp',
+    '/textures/corridor/fretcase/note-1.webp',
+    '/textures/corridor/fretcase/note-2.webp',
+    '/textures/corridor/fretcase/shadow.webp',
     '/textures/corridor/rysuneknaobraz1.webp',
     '/textures/corridor/rysuneknaobrazek3.webp',
     // DoorSection extras

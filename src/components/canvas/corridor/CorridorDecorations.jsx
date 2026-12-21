@@ -5,6 +5,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import gsap from 'gsap';
 import '../shaders/RevealMaterial';
 import { isTouchDevice } from '../../../utils/deviceDetect';
+import FretCase from './fretcase/FretCase';
 /**
  * CorridorDecorations - Dekoracje korytarza.
  * 
@@ -628,6 +629,12 @@ const CorridorDecorations = ({ segmentLength, zOffset, corridorWidth = 4, corrid
                 />
             </mesh>
 
+
+            {/* === FRETCASE (singing suitcase beside the cabinet) === */}
+            <FretCase
+                home={[wallX - 1.2, floorY, zOffset - 49.6]}
+                resting={{ x: wallX - 0.47, z: zOffset - 50.42, yaw: Math.PI - 0.22 }}
+            />
 
             {/* === DRZEWKO W DONICZCE (POTTED TREE) === */}
             {/* Kolo drzwi Contact (Right -62). Ustawiamy na -58, ODWROTNIE (Left). */}
