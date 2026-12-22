@@ -356,6 +356,14 @@ body{background:#d9b9a1;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 #x-home:focus-visible{outline:3px solid var(--now);outline-offset:2px}
 #x-say .x-credit{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:#4a4332}#x-say #x-parts .x-credit{margin:14px 10px 6px}
 .x-credit a{color:inherit}
+/* the video, on the same ground, over the case */
+#x-film{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:18px;padding:70px var(--pad) 26px;background:inherit;--w:min(100%,calc((100vh - 180px)*16/9))}
+@supports(height:100dvh){#x-film{--w:min(100%,calc((100dvh - 180px)*16/9))}}
+#x-film[hidden]{display:none}
+#x-film video{display:block;width:var(--w);height:auto;aspect-ratio:16/9;border-radius:14px;background:#d9b9a1;box-shadow:0 10px 34px rgba(60,40,24,.28)}
+#x-film>div{width:var(--w);display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+#x-film p{margin:0;font-size:16px;text-wrap:pretty}#x-film a{color:inherit}#x-film .x-b{flex:none}
+#x-more span+span{display:none}
 /* where to look from */
 #x-view{position:absolute;right:var(--pad);bottom:24px;display:flex;gap:4px;background:rgba(255,250,240,.72);border-radius:12px;padding:4px}
 #x-view button,#x-more button{min-height:36px;padding:0 12px;border-radius:9px;font-weight:600;font-size:14px}
@@ -378,10 +386,12 @@ body{background:#d9b9a1;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
  #x-room.free #x-side{display:none}
  #x-view{bottom:12px;left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}#x-more{top:8px;left:8px;background:rgba(255,250,240,.8);border-radius:12px;padding:3px;margin:0!important}#x-view button,#x-more button{padding:0 9px;font-size:13px;min-height:36px}#x-home{top:8px;right:8px;margin:3px 0;padding:0 10px;font-size:13px;background:rgba(255,250,240,.8)}#x-home span:not(:last-child){display:none}
  .x-lab{font-size:10.5px}
+ #x-film{padding:62px 12px 16px;gap:14px}#x-film video{border-radius:10px}#x-film>div{padding:0 6px}#x-film p{font-size:15px;line-height:1.4}
 }
+@media(max-width:480px){#x-more span:first-child{display:none}#x-more span+span{display:inline}#x-film>div{flex-direction:column;align-items:flex-start}}
 @media(max-width:860px) and (max-aspect-ratio:1/1){#x-view .opt{display:none}}
 @media(max-width:360px){#x-home span:first-child{display:block!important}#x-home span:last-child{display:none}}
-@media(max-height:560px) and (min-aspect-ratio:1/1){#x-side{top:52px;bottom:0;right:auto;width:44%;max-height:none;border-radius:0 16px 16px 0}#x-say h2{font-size:22px}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#x-film{padding:54px 12px 8px;gap:8px;--w:min(100%,calc((100vh - 116px)*16/9))}#x-film p{font-size:13.5px}#x-film .x-b{min-height:36px;font-size:14px}#x-side{top:52px;bottom:0;right:auto;width:44%;max-height:none;border-radius:0 16px 16px 0}#x-say h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -437,23 +447,27 @@ body{background:#d9b9a1;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 <div id="x-say" aria-live="polite"></div>
 <div id="x-seam" role="group" aria-label="Steps of the tour"></div>
 </section>
-<div id="x-more"><button data-m="tour">Tour</button><button data-m="parts">Name the parts</button><button data-m="free">Just play</button></div>
+<section id="x-film" aria-label="Video" hidden>
+<video controls playsinline preload="none" width="1920" height="1080"><source src="fretcase-demo.mp4" type="video/mp4"></video>
+<div><p>The case from beginning to end, in under two minutes. The voice is synthetic.</p><p hidden>This browser cannot play the video here. You can <a href="fretcase-demo.mp4" download>download it</a> (28 MB).</p><button class="x-b main">Try it yourself</button></div>
+</section>
+<div id="x-more"><button data-m="tour">Tour</button><button data-m="parts" aria-label="Name the parts"><span>Name the parts</span><span>Parts</span></button><button data-m="free">Just play</button><button data-m="film">Video</button></div>
 <a id="x-home" href="/" aria-label="Back to xinshu.info"><span>Back</span><span>&nbsp;to&nbsp;</span><span>xinshu.info</span></a>
 <div id="x-view" role="group" aria-label="Look at"><button data-v="whole">Whole case</button><button data-v="play">Both halves</button><button data-v="screen">Screen</button><button data-v="desk" class="opt">Controls</button></div>
 <div id="x-wait">Packing the case</div>
-<div id="x-none" hidden><p>This page draws the case in 3D, and this browser has that turned off.<br>The flat version works without it: <a href="https://claude.ai/artifact/Dvh6eDc2HoD8xDFJA1W4HX" target="_blank" rel="noopener">open FretCase</a></p></div>
+<div id="x-none" hidden><p>This page draws the case in 3D, and this browser has that turned off.<br>The flat version works without it: <a href="https://claude.ai/artifact/Dvh6eDc2HoD8xDFJA1W4HX" target="_blank" rel="noopener">open FretCase</a>.<br>Or watch the <a href="fretcase-demo.mp4">video</a>.</p></div>
 </div>
 <script>
 /* someone who came from the site goes back to where they were in it */
 document.getElementById('x-home').onclick=e=>{if(history.length>1&&document.referrer.startsWith(location.origin+'/')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}};
 </script>
-<script src="music.js"></script>
-<script src="data.js"></script>
-<script src="draw.js"></script>
-<script src="paper.js"></script>
-<script src="map.js"></script>
-<script src="story.js"></script>
-<script src="app.js"></script>
-<script src="stage.js"></script>
+<script src="music.js?v=eed9ef2e"></script>
+<script src="data.js?v=b7dbdd26"></script>
+<script src="draw.js?v=d9cba2de"></script>
+<script src="paper.js?v=bf9fb50e"></script>
+<script src="map.js?v=952e0934"></script>
+<script src="story.js?v=fee9e6be"></script>
+<script src="app.js?v=5e3dc5b1"></script>
+<script src="stage.js?v=20e96178"></script>
 </body>
 </html>
