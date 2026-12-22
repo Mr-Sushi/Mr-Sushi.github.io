@@ -7,7 +7,8 @@ https://xinshu.info/fretcase/ is a page of its own, without React. It is served 
 - `public/fretcase/stage.js`: the 3D side, made from the files in this folder. Do not edit it by hand.
   - `stage.js`: camera, light, hands and sound of the parts, and how the screen is laid into the lid
   - `case.js`, `tex.js`, `things.js`: the suitcase, its materials, the phone, the paper and the scent, all built in code
-  - `guide.js`: the tour, the names of the parts and the credits
+  - `guide.js`: the tour, the names of the parts, the video tab and the credits
+- `public/fretcase/fretcase-demo.mp4` and `.jpg`: the video under the Video tab and its cover. https://xinshu.info/fretcase/#video opens it. For a new version replace the file and keep the name. The file must be able to start before it is all there: `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
 
 After a change in this folder:
 
@@ -15,7 +16,7 @@ After a change in this folder:
     npm ci
     npm run build
 
-This writes `public/fretcase/stage.js`. Then build the site as usual. The folder has its own `package.json`, because the page uses a newer three.js than the rest of the site.
+This writes `public/fretcase/stage.js`. Then build the site as usual: `scripts/prepare-pages.mjs` puts a mark behind the name of every script of this page, so that no browser runs a new page with an old script. The folder has its own `package.json`, because the page uses a newer three.js than the rest of the site.
 
 While working with `npm run dev`, open `/fretcase/index.html`.
 

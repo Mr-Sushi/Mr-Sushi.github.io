@@ -1,4 +1,5 @@
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 const albums=JSON.parse(await readFile('src/data/albums.json','utf8'));
 const html=await readFile('dist/index.html','utf8');
 const paths=['cv','projects','albums','about','gallery','studio','contact',...albums.map(a=>'albums/'+a.id)];
@@ -10,7 +11,11 @@ for(const [old,to] of Object.entries({'insights.html':'/albums/','about.html':'/
 await writeFile('dist/404.html',html);
 await writeFile('dist/.nojekyll','');
 await writeFile('dist/CNAME','xinshu.info\n');
-// /fretcase/ is a page of its own and comes from public/fretcase as it is, so it is only named in the sitemap.
+// /fretcase/ is a page of its own and comes from public/fretcase as it is. Its scripts get a mark that changes with what is in them,
+// because Pages lets a browser keep files for ten minutes, and a new page must not run with an old script.
+let page=await readFile('dist/fretcase/index.html','utf8');
+for(const [tag,file] of page.matchAll(/<script src="([\w-]+\.js)">/g)){const mark=createHash('sha256').update(await readFile('dist/fretcase/'+file)).digest('hex').slice(0,8);page=page.replace(tag,`<script src="${file}?v=${mark}">`);}
+await writeFile('dist/fretcase/index.html',page);
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...paths,'fretcase/'].map(p=>'<url><loc>https://xinshu.info/'+p+'</loc></url>').join('')+'</urlset>');
 for(const p of ['fonts/ArialUnicode.ttf','xinshu/Xin-Shu-CV.pdf'])await rm('dist/'+p,{force:true});
 console.log('Prepared '+paths.length+' direct routes, redirects, sitemap and domain.');

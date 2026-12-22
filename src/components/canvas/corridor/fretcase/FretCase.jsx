@@ -51,9 +51,14 @@ const shared = { resting: false, leaving: false, fetched: false };
 const fetchPage = () => {
     if (shared.fetched) return;
     shared.fetched = true;
-    ['', 'stage.js'].forEach((file) => {
-        document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: FRETCASE_PAGE + file }));
-    });
+    fetch(FRETCASE_PAGE)
+        .then((page) => page.text())
+        .then((html) => {
+            for (const [, file] of html.matchAll(/<script src="([^"]+)"/g)) {
+                document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: FRETCASE_PAGE + file }));
+            }
+        })
+        .catch(() => {});
 };
 
 const openPage = () => {

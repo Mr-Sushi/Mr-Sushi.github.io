@@ -118,7 +118,7 @@ let wt=0,ws=0;box.addEventListener('wheel',e=>{e.preventDefault();const h=hit(e.
 G.dip=(i,v)=>{down[i]=v;need()};
 // the keyboard works the case too, once it is open
 G.on.keys=(k,n,d)=>{if(k==='key')G.dip(n,d?1:0)};
-addEventListener('keydown',e=>{if(!G.live){e.stopImmediatePropagation();return}if(e.metaKey||e.ctrlKey||e.altKey)return;const a=/^Arrow(Left|Right)$/.exec(e.key),b=/^k$/i.test(e.key)?4:/^p$/i.test(e.key)||e.key===' '&&!/BUTTON/.test(e.target.tagName)?3:0;if(a)G.spin(a[1]==='Left'?-1:1);if(b&&!e.repeat){G.dip(b,1);setTimeout(()=>G.dip(b,0),130)}},true);
+addEventListener('keydown',e=>{if(G.asleep){e.stopImmediatePropagation();G.guide.keys(e);return}if(!G.live){e.stopImmediatePropagation();return}if(e.metaKey||e.ctrlKey||e.altKey)return;const a=/^Arrow(Left|Right)$/.exec(e.key),b=/^k$/i.test(e.key)?4:/^p$/i.test(e.key)||e.key===' '&&!/BUTTON/.test(e.target.tagName)?3:0;if(a)G.spin(a[1]==='Left'?-1:1);if(b&&!e.repeat){G.dip(b,1);setTimeout(()=>G.dip(b,0),130)}},true);
 G.spin=d=>{knobA+=d*26*RAD;need()};
 
 /* ---------- small words that float over the case ---------- */
@@ -185,7 +185,7 @@ G.step=dt=>{ // one step of everything, without the drawing
  G.clock+=dt;for(let i=0;i<acts.length;i++){const a=acts[i],k=clamp((G.clock-a.t)/a.ms,0,1);a.f(k);if(k>=1||a.go&&a.go()){acts.splice(i--,1);a.r()}}
  if(F.frame&&G.live)F.frame(G.clock);papers(dt);body(dt);if(G.tick)G.tick(dt)};
 G.draw=force=>{if(dirty>0||force){dirty--;look();if(shade){R.shadowMap.needsUpdate=true;shade=false}glue();cover();R.render(scene,cam)}labels();if(G.after)G.after()};
-function loop(t){requestAnimationFrame(loop);const dt=last==null?16:Math.min(100,t-last);last=t;const moving=dirty>0;G.step(dt);G.draw();
+function loop(t){requestAnimationFrame(loop);if(G.asleep){last=null;return}const dt=last==null?16:Math.min(100,t-last);last=t;const moving=dirty>0;G.step(dt);G.draw();
  // a slow machine draws fewer dots rather than fewer frames
  if(moving&&dt<100){slow=slow*.94+dt*.06;if(slow>40&&++fast>50&&!G.dpr&&R.getPixelRatio()>1){G.dpr=Math.max(1,R.getPixelRatio()*.72);fast=0;slow=20;size()}}}
 

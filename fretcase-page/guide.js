@@ -74,17 +74,26 @@ async function demo(){const w=own();showing=true;words();try{await S[at].show(w)
 function seams(){seam.innerHTML=S.map((s,i)=>`<button data-i="${i}" class="${i<at?'was':''}" ${i===at?'aria-current="step"':''} ${i>far?'disabled':''} title="${s.h}" aria-label="${s.h}"></button>`).join('')}
 seam.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;F.wake();let i=+b.dataset.i;if(S[i].id==='fold'&&G.pp.state!=='out')i--;step(i)};
 function step(i,quiet){i=Math.max(0,Math.min(S.length-1,i));tok++;showing=false;G.away();at=i;far=Math.max(far,i);ok=false;const s=S[i];if(!quiet)s.set();if(mode!=='tour'){mode='tour';marks()}words();seams();if(!quiet)G.to(s.view,1400)}
-/* three ways to be here: the tour, the names of the parts, and just playing */
+/* four ways to be here: the tour, the names of the parts, just playing, and the video */
 const pins=[],anchor={screen:()=>G.P.screen.getWorldPosition(new T.Vector3()),fader:()=>v3(C.SLOT.x[1],C.SLOT.z1+1.4),key:()=>v3(...C.KEYS[1],C.DECK+.7),knob:()=>v3(...C.KNOB,C.DECK+2.2),play:()=>v3(...C.PLAY,C.DECK+.7),vent:()=>v3(...C.VENT[2],C.DECK+1.1),printer:()=>v3(...C.at(27.3,6),C.DECK+1.8),tray:()=>v3(...C.TRAY)};
 const RINGS={fader:['f0','f1','f2'],key:['k0','k1','k2'],knob:['knob'],play:['play'],vent:['v0','v1','v2'],tray:['tray']};
 let part=null;function pick(k){part=k;document.querySelectorAll('[data-part]').forEach(e=>e.classList.toggle('on',e.dataset.part===k));G.spot(...(RINGS[k]||[]))}
-function setMode(m){tok++;showing=false;G.away();mode=m;pick(null);
+/* The video lies over the case. Until it is put away, the case is neither drawn nor heard, and goes on afterwards from where it was. /fretcase/#video opens it. */
+const film=$('#x-film'),reel=film&&film.querySelector('video'),stage=$('#x-stage');let was='tour',hushed=false;
+function roll(on){if(!film||on!==film.hidden)return;film.hidden=!on;G.asleep=stage.inert=on;
+ if(on){reel.poster='fretcase-demo.jpg';reel.preload='metadata';hushed=F.T.on&&!F.T.held;if(hushed)F.pause()}else{reel.pause();reel.blur();if(hushed)F.resume();G.need(1)}
+ history.replaceState(history.state,'',on?'#video':location.pathname+location.search)}
+const keys=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(!document.fullscreenElement){setMode(was);document.querySelector(`#x-more [data-m=${was}]`).focus()}}else if(e.key===' '?e.target===document.body:/^[kp]$/i.test(e.key)){e.preventDefault();reel.paused?reel.play():reel.pause()}};
+if(film){film.querySelector('button').onclick=()=>setMode('tour');
+ film.querySelector('source').onerror=()=>{const [a,b]=film.querySelectorAll('p');a.hidden=true;b.hidden=false};
+ addEventListener('hashchange',()=>{if(location.hash==='#video'&&mode!=='film')setMode('film')})}
+function setMode(m){if(m==='film'&&mode!=='film')was=mode;tok++;showing=false;G.away();mode=m;pick(null);roll(m==='film');if(m==='film'){marks();return}
  if(m==='tour'){marks();step(at<0?0:at===S.length-1?0:at,at>=0&&at<S.length-1);return}
  lidUp();G.phone(0,500);if(!G.live){screenOn();F.go('look');F.wake();F.start(0)}G.labels=m==='free';shownAt=-2;marks();
  if(m==='parts'){say.className='';say.innerHTML='<h2>The parts</h2><div id="x-parts">'+Object.entries(G.PARTS).map(([k,[n,t]])=>`<button data-part="${k}"><b>${n}</b>${t}</button>`).join('')+CREDITS+'</div>';seam.innerHTML='';say.onclick=e=>{const b=e.target.closest('[data-part]');if(b)pick(b.dataset.part)};say.onpointerover=e=>{const b=e.target.closest('[data-part]');if(b&&e.pointerType==='mouse')pick(b.dataset.part)};G.to('whole',1200);pick('screen')}else{say.onpointerover=say.onclick=null;G.to('play',1200)}}
-function marks(){room.classList.toggle('free',mode==='free');room.classList.toggle('parts',mode==='parts');document.querySelectorAll('#x-more button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));pins.splice(0).forEach(p=>p.e.remove());if(mode!=='parts')say.onpointerover=null;
+function marks(){room.classList.toggle('free',mode==='free');room.classList.toggle('parts',mode==='parts');room.classList.toggle('film',mode==='film');document.querySelectorAll('#x-more button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));pins.splice(0).forEach(p=>p.e.remove());if(mode!=='parts')say.onpointerover=null;
  if(mode==='parts')for(const k in anchor){const e=G.lab('x-part',`<span>${G.PARTS[k][0]}</span>`);e.dataset.part=k;e.onclick=()=>pick(k);e.onpointerenter=v=>v.pointerType==='mouse'&&pick(k);pins.push({k,e})}}
-document.querySelector('#x-more').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==mode)setMode(b.dataset.m)};
+document.querySelector('#x-more').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.m!==mode)setMode(b.dataset.m);if(mode==='film'){reel.play().catch(()=>{});reel.focus({preventScroll:true})}};
 document.querySelector('#x-view').onclick=e=>{const b=e.target.closest('button');if(b)G.to(b.dataset.v,900)};
 G.after=()=>{for(const p of pins){const [x,y]=G.px(anchor[p.k]());p.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}};
 // someone who goes on by the buttons on the screen takes the guide along
@@ -94,5 +103,5 @@ G.on.guide=(k,...d)=>{if(mode!=='tour')return;const id=S[at].id;
  if(k==='print'&&/listen|story/.test(id))return jump('print',()=>S[at].on('print'));if(S[at].on)S[at].on(k,...d)};
 G.tick=()=>{if(mode==='tour'&&S[at].tick)S[at].tick()};
 G.hands=()=>{if(showing){tok++;showing=false;F.drop();G.away();words()}};
-marks();step(0);
-return{step,setMode,S,demo,get at(){return at},get ok(){return ok},get mode(){return mode},M,bring}}
+marks();step(0);if(film&&location.hash==='#video')setMode('film');
+return{step,setMode,keys,S,demo,get at(){return at},get ok(){return ok},get mode(){return mode},M,bring}}
