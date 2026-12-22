@@ -84,6 +84,10 @@ const PaperMaterial = forwardRef(({ color = '#e0e0e0', roughness = 0.6, map, sid
             #ifdef USE_MAP
                 vec2 photoUv = vec2((vMapUv.x - 0.04) / 0.92, (vMapUv.y - 0.16) / 0.80);
                 bool isPhoto = photoUv.x >= 0.0 && photoUv.x <= 1.0 && photoUv.y >= 0.0 && photoUv.y <= 1.0;
+                // Preserve cover proportions inside the 1.38 x 1.60 print area.
+                vec2 photoSize = vec2(textureSize(map, 0));
+                float fitRatio = (1.38 / 1.60) * photoSize.y / photoSize.x;
+                photoUv = (photoUv - 0.5) * min(vec2(fitRatio, 1.0 / fitRatio), vec2(1.0)) + 0.5;
                 vec4 texColor = isPhoto ? texture2D(map, photoUv) : vec4(0.92,0.92,0.90,1.0);
                 float gray = dot(texColor.rgb, vec3(0.299, 0.587, 0.114));
                 texColor.rgb = vec3(gray);

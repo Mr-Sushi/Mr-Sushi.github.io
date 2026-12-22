@@ -110,12 +110,16 @@ const PaperSceneBackground = () => {
 
 // Bridge component to use hooks inside SceneProvider
 // Handles dynamic meta tags + deep link auto-teleport
-function DocumentMetaBridge() {
+function DocumentMetaBridge({loaded}) {
   useDocumentMeta();
 
   const { initialRoom, deeplinkHandled, hasEntered, teleportTo, markEntered } = useScene();
 
-  // Deep linking: if user lands on e.g. /gallery, auto-teleport after scene loads
+  // Direct visits to the research and photography rooms skip the front doors.
+  useEffect(() => {
+    if (loaded && !hasEntered && ['studio', 'gallery'].includes(initialRoom)) markEntered();
+  }, [loaded, hasEntered, initialRoom, markEntered]);
+
   useEffect(() => {
     if (initialRoom && hasEntered && !deeplinkHandled.current) {
       deeplinkHandled.current = true;
@@ -148,7 +152,7 @@ function AppContent() {
   return (
     <AudioProvider>
       <SceneProvider>
-        <DocumentMetaBridge />
+        <DocumentMetaBridge loaded={isLoaded} />
         <GlobalAudioEnabler />
         <div className="app">
           {/* Full screen 3D Canvas */}

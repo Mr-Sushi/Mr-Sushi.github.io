@@ -188,34 +188,32 @@ const StudioRoom = ({ showRoom, onReady, isExiting, isWarmup }) => {
         }
     });
 
-    // Build cylindrical tower - all monitors at same radius, shuffled content, staggered heights
+    // Build the tower at a constant radius with staggered heights.
     const monitorData = useMemo(() => {
         const items = [];
 
-        // Shuffle content for mixed appearance (seeded for consistency)
-        let shuffledContent = [...activeContent].sort(() => 0.5 - Math.random());
-        
-        // Ensure the tower is extremely tall (at least 12 rings = 48 items)
-        // so that the teleportation boundaries are far outside the camera's view.
-        if (shuffledContent.length > 0) {
-            while (shuffledContent.length < 48) {
-                shuffledContent = [...shuffledContent, ...[...activeContent].sort(() => 0.5 - Math.random())];
-            }
-        }
+        // Start with the latest three papers facing the visitor on the middle rings.
+        if (!activeContent.length) return {items, totalHeight: 0};
+        const featured = [17, 13, 12];
+        const order = Array.from({length: Math.ceil(Math.max(48, activeContent.length) / MONITORS_PER_RING) * MONITORS_PER_RING},
+            (_, i) => activeContent[i % activeContent.length]);
+        featured.forEach((slot, i) => {
+            if (i < activeContent.length) [order[i], order[slot]] = [order[slot], order[i]];
+        });
 
         // Calculate how many rings we need
-        const totalMonitors = shuffledContent.length;
+        const totalMonitors = order.length;
         const ringsNeeded = Math.ceil(totalMonitors / MONITORS_PER_RING);
 
         let contentIndex = 0;
         const currentRadius = responsiveParams.towerRadius;
 
-        for (let ring = 0; ring < ringsNeeded && contentIndex < shuffledContent.length; ring++) {
+        for (let ring = 0; ring < ringsNeeded && contentIndex < order.length; ring++) {
             const angleStep = (Math.PI * 2) / MONITORS_PER_RING;
             const angleOffset = ring % 2 === 0 ? 0 : angleStep / 2; // Offset alternate rings
 
-            for (let i = 0; i < MONITORS_PER_RING && contentIndex < shuffledContent.length; i++) {
-                const contentItem = shuffledContent[contentIndex];
+            for (let i = 0; i < MONITORS_PER_RING && contentIndex < order.length; i++) {
+                const contentItem = order[contentIndex];
                 const platform = PLATFORM_CONFIG[contentItem.platform] || {
                     shape: contentItem.device || 'monitor',
                     color: '#ffffff',
@@ -642,6 +640,11 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
     const frontTex = useLoader(TextureLoader, frontTextureUrl);
     const frontPaintedTex = useLoader(TextureLoader, paintedFrontTextureUrl);
 
+    // Size each research screen to fit the full figure without stretching.
+    const aspect = frontTex.image.width / frontTex.image.height;
+    const screenWidth = Math.min(item.width, item.height * aspect);
+    const screenHeight = screenWidth / aspect;
+
     // Load Monitor textures (Blog) - shell + painted
     const monitorBack = useLoader(TextureLoader, '/textures/studio/monitor_back.webp');
     const monitorTop = useLoader(TextureLoader, '/textures/studio/monitor_top.webp');
@@ -794,7 +797,7 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
         return (
             <group ref={meshRef} position={[item.x, item.baseY, item.z]} rotation={[0, item.rot, 0]}>
                 <mesh frustumCulled={false}>
-                    <boxGeometry args={[item.width, item.height, item.depth]} />
+                    <boxGeometry args={[screenWidth, screenHeight, item.depth]} />
                     <meshBasicMaterial color={item.platformConfig.color} />
                 </mesh>
             </group>
@@ -826,7 +829,7 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
         >
             {/* PAINTED BOX (behind) — initially visible to force shader compilation during loading phase */}
             <mesh ref={paintedBoxRef} visible={true} frustumCulled={false}>
-                <boxGeometry args={[item.width, item.height, item.depth]} />
+                <boxGeometry args={[screenWidth, screenHeight, item.depth]} />
                 {paintedMaterials.map((mat, i) => (
                     <primitive key={`p${i}`} attach={`material-${i}`} object={mat} />
                 ))}
@@ -834,7 +837,7 @@ const MonitorBlock = memo(({ item, meshRef, isSelected, onMonitorClick, disabled
 
             {/* SKETCH BOX (front) — revealMaterial faces get discarded on hover */}
             <mesh frustumCulled={false}>
-                <boxGeometry args={[item.width, item.height, item.depth]} />
+                <boxGeometry args={[screenWidth, screenHeight, item.depth]} />
                 {faceConfig.map((face, i) => {
                     if (face.painted) {
                         // This face has a painted version → use revealMaterial for brush-stroke discard

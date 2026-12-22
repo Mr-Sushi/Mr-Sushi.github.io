@@ -1,0 +1,32 @@
+.publication-labels { display: inline-flex; vertical-align: middle; align-items: center; gap: 6px; margin: 2px 0 2px 4px; }
+.venue-badge, .project-award {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  border-radius: 4px;
+}
+.venue-badge {
+  padding: 0 9px;
+  color: #224c49;
+  background: #e3eeeb;
+  font: 700 12px/1 Arial, sans-serif;
+  letter-spacing: .045em;
+  white-space: nowrap;
+}
+.project-award { width: 28px; color: #845000; background: #faedcd; position: relative; }
+.project-award:is(:hover,:focus)::after {
+  content: attr(aria-label);
+  position: absolute;
+  bottom: calc(100% + 5px);
+  right: 0;
+  padding: 6px 9px;
+  white-space: nowrap;
+  background: #27231f;
+  color: white;
+  font-size: 12px;
+  border-radius: 3px;
+}
+.project-meta, .project-authors, .project-summary { font-size: 14px; color: #565656; line-height: 1.6; margin: 10px 0 0; }
+.project-authors strong { color: #252525; white-space: nowrap; }
+.project-authors sup { line-height: 0; }

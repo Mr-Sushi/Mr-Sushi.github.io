@@ -1,5 +1,853 @@
 [
   {
+    "id": "brazil",
+    "title": "Brazil",
+    "front": "/xinshu/covers/brazil-7f01435c.webp",
+    "painted": "/xinshu/covers/brazil-7f01435c.webp",
+    "url": "/albums/brazil",
+    "description": "Photographs by Xin Shu — Brazil.",
+    "techStack": [],
+    "photos": [
+      {
+        "src": "/xinshu/photos/brazil/001.webp",
+        "alt": "Brazil — photograph 1"
+      },
+      {
+        "src": "/xinshu/photos/brazil/002.webp",
+        "alt": "Brazil — photograph 2"
+      },
+      {
+        "src": "/xinshu/photos/brazil/003.webp",
+        "alt": "Brazil — photograph 3"
+      },
+      {
+        "src": "/xinshu/photos/brazil/004.webp",
+        "alt": "Brazil — photograph 4"
+      },
+      {
+        "src": "/xinshu/photos/brazil/005.webp",
+        "alt": "Brazil — photograph 5"
+      },
+      {
+        "src": "/xinshu/photos/brazil/006.webp",
+        "alt": "Brazil — photograph 6"
+      },
+      {
+        "src": "/xinshu/photos/brazil/007.webp",
+        "alt": "Brazil — photograph 7"
+      },
+      {
+        "src": "/xinshu/photos/brazil/008.webp",
+        "alt": "Brazil — photograph 8"
+      },
+      {
+        "src": "/xinshu/photos/brazil/009.webp",
+        "alt": "Brazil — photograph 9"
+      },
+      {
+        "src": "/xinshu/photos/brazil/010.webp",
+        "alt": "Brazil — photograph 10"
+      },
+      {
+        "src": "/xinshu/photos/brazil/011.webp",
+        "alt": "Brazil — photograph 11"
+      },
+      {
+        "src": "/xinshu/photos/brazil/012.webp",
+        "alt": "Brazil — photograph 12"
+      },
+      {
+        "src": "/xinshu/photos/brazil/013.webp",
+        "alt": "Brazil — photograph 13"
+      },
+      {
+        "src": "/xinshu/photos/brazil/014.webp",
+        "alt": "Brazil — photograph 14"
+      },
+      {
+        "src": "/xinshu/photos/brazil/015.webp",
+        "alt": "Brazil — photograph 15"
+      },
+      {
+        "src": "/xinshu/photos/brazil/016.webp",
+        "alt": "Brazil — photograph 16"
+      },
+      {
+        "src": "/xinshu/photos/brazil/017.webp",
+        "alt": "Brazil — photograph 17"
+      },
+      {
+        "src": "/xinshu/photos/brazil/018.webp",
+        "alt": "Brazil — photograph 18"
+      },
+      {
+        "src": "/xinshu/photos/brazil/019.webp",
+        "alt": "Brazil — photograph 19"
+      },
+      {
+        "src": "/xinshu/photos/brazil/020.webp",
+        "alt": "Brazil — photograph 20"
+      },
+      {
+        "src": "/xinshu/photos/brazil/021.webp",
+        "alt": "Brazil — photograph 21"
+      },
+      {
+        "src": "/xinshu/photos/brazil/022.webp",
+        "alt": "Brazil — photograph 22"
+      },
+      {
+        "src": "/xinshu/photos/brazil/023.webp",
+        "alt": "Brazil — photograph 23"
+      },
+      {
+        "src": "/xinshu/photos/brazil/024.webp",
+        "alt": "Brazil — photograph 24"
+      },
+      {
+        "src": "/xinshu/photos/brazil/025.webp",
+        "alt": "Brazil — photograph 25"
+      },
+      {
+        "src": "/xinshu/photos/brazil/026.webp",
+        "alt": "Brazil — photograph 26"
+      },
+      {
+        "src": "/xinshu/photos/brazil/027.webp",
+        "alt": "Brazil — photograph 27"
+      },
+      {
+        "src": "/xinshu/photos/brazil/028.webp",
+        "alt": "Brazil — photograph 28"
+      },
+      {
+        "src": "/xinshu/photos/brazil/029.webp",
+        "alt": "Brazil — photograph 29"
+      },
+      {
+        "src": "/xinshu/photos/brazil/030.webp",
+        "alt": "Brazil — photograph 30"
+      },
+      {
+        "src": "/xinshu/photos/brazil/031.webp",
+        "alt": "Brazil — photograph 31"
+      },
+      {
+        "src": "/xinshu/photos/brazil/032.webp",
+        "alt": "Brazil — photograph 32"
+      },
+      {
+        "src": "/xinshu/photos/brazil/033.webp",
+        "alt": "Brazil — photograph 33"
+      },
+      {
+        "src": "/xinshu/photos/brazil/034.webp",
+        "alt": "Brazil — photograph 34"
+      },
+      {
+        "src": "/xinshu/photos/brazil/035.webp",
+        "alt": "Brazil — photograph 35"
+      },
+      {
+        "src": "/xinshu/photos/brazil/036.webp",
+        "alt": "Brazil — photograph 36"
+      },
+      {
+        "src": "/xinshu/photos/brazil/037.webp",
+        "alt": "Brazil — photograph 37"
+      },
+      {
+        "src": "/xinshu/photos/brazil/038.webp",
+        "alt": "Brazil — photograph 38"
+      },
+      {
+        "src": "/xinshu/photos/brazil/039.webp",
+        "alt": "Brazil — photograph 39"
+      },
+      {
+        "src": "/xinshu/photos/brazil/040.webp",
+        "alt": "Brazil — photograph 40"
+      },
+      {
+        "src": "/xinshu/photos/brazil/041.webp",
+        "alt": "Brazil — photograph 41"
+      },
+      {
+        "src": "/xinshu/photos/brazil/042.webp",
+        "alt": "Brazil — photograph 42"
+      },
+      {
+        "src": "/xinshu/photos/brazil/043.webp",
+        "alt": "Brazil — photograph 43"
+      },
+      {
+        "src": "/xinshu/photos/brazil/044.webp",
+        "alt": "Brazil — photograph 44"
+      },
+      {
+        "src": "/xinshu/photos/brazil/045.webp",
+        "alt": "Brazil — photograph 45"
+      },
+      {
+        "src": "/xinshu/photos/brazil/046.webp",
+        "alt": "Brazil — photograph 46"
+      },
+      {
+        "src": "/xinshu/photos/brazil/047.webp",
+        "alt": "Brazil — photograph 47"
+      },
+      {
+        "src": "/xinshu/photos/brazil/048.webp",
+        "alt": "Brazil — photograph 48"
+      },
+      {
+        "src": "/xinshu/photos/brazil/049.webp",
+        "alt": "Brazil — photograph 49"
+      },
+      {
+        "src": "/xinshu/photos/brazil/050.webp",
+        "alt": "Brazil — photograph 50"
+      },
+      {
+        "src": "/xinshu/photos/brazil/051.webp",
+        "alt": "Brazil — photograph 51"
+      },
+      {
+        "src": "/xinshu/photos/brazil/052.webp",
+        "alt": "Brazil — photograph 52"
+      },
+      {
+        "src": "/xinshu/photos/brazil/053.webp",
+        "alt": "Brazil — photograph 53"
+      },
+      {
+        "src": "/xinshu/photos/brazil/054.webp",
+        "alt": "Brazil — photograph 54"
+      },
+      {
+        "src": "/xinshu/photos/brazil/055.webp",
+        "alt": "Brazil — photograph 55"
+      },
+      {
+        "src": "/xinshu/photos/brazil/056.webp",
+        "alt": "Brazil — photograph 56"
+      },
+      {
+        "src": "/xinshu/photos/brazil/057.webp",
+        "alt": "Brazil — photograph 57"
+      },
+      {
+        "src": "/xinshu/photos/brazil/058.webp",
+        "alt": "Brazil — photograph 58"
+      },
+      {
+        "src": "/xinshu/photos/brazil/059.webp",
+        "alt": "Brazil — photograph 59"
+      },
+      {
+        "src": "/xinshu/photos/brazil/060.webp",
+        "alt": "Brazil — photograph 60"
+      },
+      {
+        "src": "/xinshu/photos/brazil/061.webp",
+        "alt": "Brazil — photograph 61"
+      },
+      {
+        "src": "/xinshu/photos/brazil/062.webp",
+        "alt": "Brazil — photograph 62"
+      },
+      {
+        "src": "/xinshu/photos/brazil/063.webp",
+        "alt": "Brazil — photograph 63"
+      },
+      {
+        "src": "/xinshu/photos/brazil/064.webp",
+        "alt": "Brazil — photograph 64"
+      },
+      {
+        "src": "/xinshu/photos/brazil/065.webp",
+        "alt": "Brazil — photograph 65"
+      },
+      {
+        "src": "/xinshu/photos/brazil/066.webp",
+        "alt": "Brazil — photograph 66"
+      },
+      {
+        "src": "/xinshu/photos/brazil/067.webp",
+        "alt": "Brazil — photograph 67"
+      },
+      {
+        "src": "/xinshu/photos/brazil/068.webp",
+        "alt": "Brazil — photograph 68"
+      },
+      {
+        "src": "/xinshu/photos/brazil/069.webp",
+        "alt": "Brazil — photograph 69"
+      },
+      {
+        "src": "/xinshu/photos/brazil/070.webp",
+        "alt": "Brazil — photograph 70"
+      },
+      {
+        "src": "/xinshu/photos/brazil/071.webp",
+        "alt": "Brazil — photograph 71"
+      },
+      {
+        "src": "/xinshu/photos/brazil/072.webp",
+        "alt": "Brazil — photograph 72"
+      },
+      {
+        "src": "/xinshu/photos/brazil/073.webp",
+        "alt": "Brazil — photograph 73"
+      },
+      {
+        "src": "/xinshu/photos/brazil/074.webp",
+        "alt": "Brazil — photograph 74"
+      },
+      {
+        "src": "/xinshu/photos/brazil/075.webp",
+        "alt": "Brazil — photograph 75"
+      },
+      {
+        "src": "/xinshu/photos/brazil/076.webp",
+        "alt": "Brazil — photograph 76"
+      },
+      {
+        "src": "/xinshu/photos/brazil/077.webp",
+        "alt": "Brazil — photograph 77"
+      },
+      {
+        "src": "/xinshu/photos/brazil/078.webp",
+        "alt": "Brazil — photograph 78"
+      },
+      {
+        "src": "/xinshu/photos/brazil/079.webp",
+        "alt": "Brazil — photograph 79"
+      },
+      {
+        "src": "/xinshu/photos/brazil/080.webp",
+        "alt": "Brazil — photograph 80"
+      },
+      {
+        "src": "/xinshu/photos/brazil/081.webp",
+        "alt": "Brazil — photograph 81"
+      }
+    ],
+    "sourceFolder": "Brazil"
+  },
+  {
+    "id": "netherlands",
+    "title": "Netherlands",
+    "front": "/xinshu/covers/netherlands-f6c1bfbe.webp",
+    "painted": "/xinshu/covers/netherlands-f6c1bfbe.webp",
+    "url": "/albums/netherlands",
+    "description": "Photographs by Xin Shu — Netherlands.",
+    "techStack": [],
+    "photos": [
+      {
+        "src": "/xinshu/photos/netherlands/001.webp",
+        "alt": "Netherlands — photograph 1"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/002.webp",
+        "alt": "Netherlands — photograph 2"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/003.webp",
+        "alt": "Netherlands — photograph 3"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/004.webp",
+        "alt": "Netherlands — photograph 4"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/005.webp",
+        "alt": "Netherlands — photograph 5"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/006.webp",
+        "alt": "Netherlands — photograph 6"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/007.webp",
+        "alt": "Netherlands — photograph 7"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/008.webp",
+        "alt": "Netherlands — photograph 8"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/009.webp",
+        "alt": "Netherlands — photograph 9"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/010.webp",
+        "alt": "Netherlands — photograph 10"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/011.webp",
+        "alt": "Netherlands — photograph 11"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/012.webp",
+        "alt": "Netherlands — photograph 12"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/013.webp",
+        "alt": "Netherlands — photograph 13"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/014.webp",
+        "alt": "Netherlands — photograph 14"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/015.webp",
+        "alt": "Netherlands — photograph 15"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/016.webp",
+        "alt": "Netherlands — photograph 16"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/017.webp",
+        "alt": "Netherlands — photograph 17"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/018.webp",
+        "alt": "Netherlands — photograph 18"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/019.webp",
+        "alt": "Netherlands — photograph 19"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/020.webp",
+        "alt": "Netherlands — photograph 20"
+      },
+      {
+        "src": "/xinshu/photos/netherlands/021.webp",
+        "alt": "Netherlands — photograph 21"
+      }
+    ],
+    "sourceFolder": "Netherland"
+  },
+  {
+    "id": "south-korea",
+    "title": "South Korea",
+    "front": "/xinshu/covers/south-korea-24d6d8e7.webp",
+    "painted": "/xinshu/covers/south-korea-24d6d8e7.webp",
+    "url": "/albums/south-korea",
+    "description": "Photographs by Xin Shu — South Korea.",
+    "techStack": [],
+    "photos": [
+      {
+        "src": "/xinshu/photos/south-korea/001.webp",
+        "alt": "South Korea — photograph 1"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/002.webp",
+        "alt": "South Korea — photograph 2"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/003.webp",
+        "alt": "South Korea — photograph 3"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/004.webp",
+        "alt": "South Korea — photograph 4"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/005.webp",
+        "alt": "South Korea — photograph 5"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/006.webp",
+        "alt": "South Korea — photograph 6"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/007.webp",
+        "alt": "South Korea — photograph 7"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/008.webp",
+        "alt": "South Korea — photograph 8"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/009.webp",
+        "alt": "South Korea — photograph 9"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/010.webp",
+        "alt": "South Korea — photograph 10"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/011.webp",
+        "alt": "South Korea — photograph 11"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/012.webp",
+        "alt": "South Korea — photograph 12"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/013.webp",
+        "alt": "South Korea — photograph 13"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/014.webp",
+        "alt": "South Korea — photograph 14"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/015.webp",
+        "alt": "South Korea — photograph 15"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/016.webp",
+        "alt": "South Korea — photograph 16"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/017.webp",
+        "alt": "South Korea — photograph 17"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/018.webp",
+        "alt": "South Korea — photograph 18"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/019.webp",
+        "alt": "South Korea — photograph 19"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/020.webp",
+        "alt": "South Korea — photograph 20"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/021.webp",
+        "alt": "South Korea — photograph 21"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/022.webp",
+        "alt": "South Korea — photograph 22"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/023.webp",
+        "alt": "South Korea — photograph 23"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/024.webp",
+        "alt": "South Korea — photograph 24"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/025.webp",
+        "alt": "South Korea — photograph 25"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/026.webp",
+        "alt": "South Korea — photograph 26"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/027.webp",
+        "alt": "South Korea — photograph 27"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/028.webp",
+        "alt": "South Korea — photograph 28"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/029.webp",
+        "alt": "South Korea — photograph 29"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/030.webp",
+        "alt": "South Korea — photograph 30"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/031.webp",
+        "alt": "South Korea — photograph 31"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/032.webp",
+        "alt": "South Korea — photograph 32"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/033.webp",
+        "alt": "South Korea — photograph 33"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/034.webp",
+        "alt": "South Korea — photograph 34"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/035.webp",
+        "alt": "South Korea — photograph 35"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/036.webp",
+        "alt": "South Korea — photograph 36"
+      },
+      {
+        "src": "/xinshu/photos/south-korea/037.webp",
+        "alt": "South Korea — photograph 37"
+      }
+    ],
+    "sourceFolder": "South Korea"
+  },
+  {
+    "id": "spain",
+    "title": "Spain",
+    "front": "/xinshu/covers/spain-edc7904d.webp",
+    "painted": "/xinshu/covers/spain-edc7904d.webp",
+    "url": "/albums/spain",
+    "description": "Photographs by Xin Shu — Spain.",
+    "techStack": [],
+    "photos": [
+      {
+        "src": "/xinshu/photos/spain/001.webp",
+        "alt": "Spain — photograph 1"
+      },
+      {
+        "src": "/xinshu/photos/spain/002.webp",
+        "alt": "Spain — photograph 2"
+      },
+      {
+        "src": "/xinshu/photos/spain/003.webp",
+        "alt": "Spain — photograph 3"
+      },
+      {
+        "src": "/xinshu/photos/spain/004.webp",
+        "alt": "Spain — photograph 4"
+      },
+      {
+        "src": "/xinshu/photos/spain/005.webp",
+        "alt": "Spain — photograph 5"
+      },
+      {
+        "src": "/xinshu/photos/spain/006.webp",
+        "alt": "Spain — photograph 6"
+      },
+      {
+        "src": "/xinshu/photos/spain/007.webp",
+        "alt": "Spain — photograph 7"
+      },
+      {
+        "src": "/xinshu/photos/spain/008.webp",
+        "alt": "Spain — photograph 8"
+      },
+      {
+        "src": "/xinshu/photos/spain/009.webp",
+        "alt": "Spain — photograph 9"
+      },
+      {
+        "src": "/xinshu/photos/spain/010.webp",
+        "alt": "Spain — photograph 10"
+      },
+      {
+        "src": "/xinshu/photos/spain/011.webp",
+        "alt": "Spain — photograph 11"
+      },
+      {
+        "src": "/xinshu/photos/spain/012.webp",
+        "alt": "Spain — photograph 12"
+      },
+      {
+        "src": "/xinshu/photos/spain/013.webp",
+        "alt": "Spain — photograph 13"
+      },
+      {
+        "src": "/xinshu/photos/spain/014.webp",
+        "alt": "Spain — photograph 14"
+      },
+      {
+        "src": "/xinshu/photos/spain/015.webp",
+        "alt": "Spain — photograph 15"
+      },
+      {
+        "src": "/xinshu/photos/spain/016.webp",
+        "alt": "Spain — photograph 16"
+      },
+      {
+        "src": "/xinshu/photos/spain/017.webp",
+        "alt": "Spain — photograph 17"
+      },
+      {
+        "src": "/xinshu/photos/spain/018.webp",
+        "alt": "Spain — photograph 18"
+      },
+      {
+        "src": "/xinshu/photos/spain/019.webp",
+        "alt": "Spain — photograph 19"
+      },
+      {
+        "src": "/xinshu/photos/spain/020.webp",
+        "alt": "Spain — photograph 20"
+      },
+      {
+        "src": "/xinshu/photos/spain/021.webp",
+        "alt": "Spain — photograph 21"
+      },
+      {
+        "src": "/xinshu/photos/spain/022.webp",
+        "alt": "Spain — photograph 22"
+      },
+      {
+        "src": "/xinshu/photos/spain/023.webp",
+        "alt": "Spain — photograph 23"
+      },
+      {
+        "src": "/xinshu/photos/spain/024.webp",
+        "alt": "Spain — photograph 24"
+      },
+      {
+        "src": "/xinshu/photos/spain/025.webp",
+        "alt": "Spain — photograph 25"
+      },
+      {
+        "src": "/xinshu/photos/spain/026.webp",
+        "alt": "Spain — photograph 26"
+      },
+      {
+        "src": "/xinshu/photos/spain/027.webp",
+        "alt": "Spain — photograph 27"
+      },
+      {
+        "src": "/xinshu/photos/spain/028.webp",
+        "alt": "Spain — photograph 28"
+      },
+      {
+        "src": "/xinshu/photos/spain/029.webp",
+        "alt": "Spain — photograph 29"
+      },
+      {
+        "src": "/xinshu/photos/spain/030.webp",
+        "alt": "Spain — photograph 30"
+      },
+      {
+        "src": "/xinshu/photos/spain/031.webp",
+        "alt": "Spain — photograph 31"
+      },
+      {
+        "src": "/xinshu/photos/spain/032.webp",
+        "alt": "Spain — photograph 32"
+      },
+      {
+        "src": "/xinshu/photos/spain/033.webp",
+        "alt": "Spain — photograph 33"
+      },
+      {
+        "src": "/xinshu/photos/spain/034.webp",
+        "alt": "Spain — photograph 34"
+      },
+      {
+        "src": "/xinshu/photos/spain/035.webp",
+        "alt": "Spain — photograph 35"
+      },
+      {
+        "src": "/xinshu/photos/spain/036.webp",
+        "alt": "Spain — photograph 36"
+      },
+      {
+        "src": "/xinshu/photos/spain/037.webp",
+        "alt": "Spain — photograph 37"
+      },
+      {
+        "src": "/xinshu/photos/spain/038.webp",
+        "alt": "Spain — photograph 38"
+      },
+      {
+        "src": "/xinshu/photos/spain/039.webp",
+        "alt": "Spain — photograph 39"
+      },
+      {
+        "src": "/xinshu/photos/spain/040.webp",
+        "alt": "Spain — photograph 40"
+      },
+      {
+        "src": "/xinshu/photos/spain/041.webp",
+        "alt": "Spain — photograph 41"
+      },
+      {
+        "src": "/xinshu/photos/spain/042.webp",
+        "alt": "Spain — photograph 42"
+      },
+      {
+        "src": "/xinshu/photos/spain/043.webp",
+        "alt": "Spain — photograph 43"
+      },
+      {
+        "src": "/xinshu/photos/spain/044.webp",
+        "alt": "Spain — photograph 44"
+      },
+      {
+        "src": "/xinshu/photos/spain/045.webp",
+        "alt": "Spain — photograph 45"
+      },
+      {
+        "src": "/xinshu/photos/spain/046.webp",
+        "alt": "Spain — photograph 46"
+      },
+      {
+        "src": "/xinshu/photos/spain/047.webp",
+        "alt": "Spain — photograph 47"
+      },
+      {
+        "src": "/xinshu/photos/spain/048.webp",
+        "alt": "Spain — photograph 48"
+      },
+      {
+        "src": "/xinshu/photos/spain/049.webp",
+        "alt": "Spain — photograph 49"
+      },
+      {
+        "src": "/xinshu/photos/spain/050.webp",
+        "alt": "Spain — photograph 50"
+      },
+      {
+        "src": "/xinshu/photos/spain/051.webp",
+        "alt": "Spain — photograph 51"
+      },
+      {
+        "src": "/xinshu/photos/spain/052.webp",
+        "alt": "Spain — photograph 52"
+      },
+      {
+        "src": "/xinshu/photos/spain/053.webp",
+        "alt": "Spain — photograph 53"
+      },
+      {
+        "src": "/xinshu/photos/spain/054.webp",
+        "alt": "Spain — photograph 54"
+      },
+      {
+        "src": "/xinshu/photos/spain/055.webp",
+        "alt": "Spain — photograph 55"
+      },
+      {
+        "src": "/xinshu/photos/spain/056.webp",
+        "alt": "Spain — photograph 56"
+      },
+      {
+        "src": "/xinshu/photos/spain/057.webp",
+        "alt": "Spain — photograph 57"
+      },
+      {
+        "src": "/xinshu/photos/spain/058.webp",
+        "alt": "Spain — photograph 58"
+      },
+      {
+        "src": "/xinshu/photos/spain/059.webp",
+        "alt": "Spain — photograph 59"
+      },
+      {
+        "src": "/xinshu/photos/spain/060.webp",
+        "alt": "Spain — photograph 60"
+      },
+      {
+        "src": "/xinshu/photos/spain/061.webp",
+        "alt": "Spain — photograph 61"
+      }
+    ],
+    "sourceFolder": "Spain"
+  },
+  {
     "id": "finland",
     "title": "Finland",
     "front": "/xinshu/covers/finland.webp",
@@ -3665,853 +4513,5 @@
     ],
     "front": "/xinshu/photos/other-places-in-uk/001.webp",
     "painted": "/xinshu/photos/other-places-in-uk/001.webp"
-  },
-  {
-    "id": "brazil",
-    "title": "Brazil",
-    "front": "/xinshu/covers/brazil.webp",
-    "painted": "/xinshu/covers/brazil.webp",
-    "url": "/albums/brazil",
-    "description": "Photographs by Xin Shu — Brazil.",
-    "techStack": [],
-    "photos": [
-      {
-        "src": "/xinshu/photos/brazil/001.webp",
-        "alt": "Brazil — photograph 1"
-      },
-      {
-        "src": "/xinshu/photos/brazil/002.webp",
-        "alt": "Brazil — photograph 2"
-      },
-      {
-        "src": "/xinshu/photos/brazil/003.webp",
-        "alt": "Brazil — photograph 3"
-      },
-      {
-        "src": "/xinshu/photos/brazil/004.webp",
-        "alt": "Brazil — photograph 4"
-      },
-      {
-        "src": "/xinshu/photos/brazil/005.webp",
-        "alt": "Brazil — photograph 5"
-      },
-      {
-        "src": "/xinshu/photos/brazil/006.webp",
-        "alt": "Brazil — photograph 6"
-      },
-      {
-        "src": "/xinshu/photos/brazil/007.webp",
-        "alt": "Brazil — photograph 7"
-      },
-      {
-        "src": "/xinshu/photos/brazil/008.webp",
-        "alt": "Brazil — photograph 8"
-      },
-      {
-        "src": "/xinshu/photos/brazil/009.webp",
-        "alt": "Brazil — photograph 9"
-      },
-      {
-        "src": "/xinshu/photos/brazil/010.webp",
-        "alt": "Brazil — photograph 10"
-      },
-      {
-        "src": "/xinshu/photos/brazil/011.webp",
-        "alt": "Brazil — photograph 11"
-      },
-      {
-        "src": "/xinshu/photos/brazil/012.webp",
-        "alt": "Brazil — photograph 12"
-      },
-      {
-        "src": "/xinshu/photos/brazil/013.webp",
-        "alt": "Brazil — photograph 13"
-      },
-      {
-        "src": "/xinshu/photos/brazil/014.webp",
-        "alt": "Brazil — photograph 14"
-      },
-      {
-        "src": "/xinshu/photos/brazil/015.webp",
-        "alt": "Brazil — photograph 15"
-      },
-      {
-        "src": "/xinshu/photos/brazil/016.webp",
-        "alt": "Brazil — photograph 16"
-      },
-      {
-        "src": "/xinshu/photos/brazil/017.webp",
-        "alt": "Brazil — photograph 17"
-      },
-      {
-        "src": "/xinshu/photos/brazil/018.webp",
-        "alt": "Brazil — photograph 18"
-      },
-      {
-        "src": "/xinshu/photos/brazil/019.webp",
-        "alt": "Brazil — photograph 19"
-      },
-      {
-        "src": "/xinshu/photos/brazil/020.webp",
-        "alt": "Brazil — photograph 20"
-      },
-      {
-        "src": "/xinshu/photos/brazil/021.webp",
-        "alt": "Brazil — photograph 21"
-      },
-      {
-        "src": "/xinshu/photos/brazil/022.webp",
-        "alt": "Brazil — photograph 22"
-      },
-      {
-        "src": "/xinshu/photos/brazil/023.webp",
-        "alt": "Brazil — photograph 23"
-      },
-      {
-        "src": "/xinshu/photos/brazil/024.webp",
-        "alt": "Brazil — photograph 24"
-      },
-      {
-        "src": "/xinshu/photos/brazil/025.webp",
-        "alt": "Brazil — photograph 25"
-      },
-      {
-        "src": "/xinshu/photos/brazil/026.webp",
-        "alt": "Brazil — photograph 26"
-      },
-      {
-        "src": "/xinshu/photos/brazil/027.webp",
-        "alt": "Brazil — photograph 27"
-      },
-      {
-        "src": "/xinshu/photos/brazil/028.webp",
-        "alt": "Brazil — photograph 28"
-      },
-      {
-        "src": "/xinshu/photos/brazil/029.webp",
-        "alt": "Brazil — photograph 29"
-      },
-      {
-        "src": "/xinshu/photos/brazil/030.webp",
-        "alt": "Brazil — photograph 30"
-      },
-      {
-        "src": "/xinshu/photos/brazil/031.webp",
-        "alt": "Brazil — photograph 31"
-      },
-      {
-        "src": "/xinshu/photos/brazil/032.webp",
-        "alt": "Brazil — photograph 32"
-      },
-      {
-        "src": "/xinshu/photos/brazil/033.webp",
-        "alt": "Brazil — photograph 33"
-      },
-      {
-        "src": "/xinshu/photos/brazil/034.webp",
-        "alt": "Brazil — photograph 34"
-      },
-      {
-        "src": "/xinshu/photos/brazil/035.webp",
-        "alt": "Brazil — photograph 35"
-      },
-      {
-        "src": "/xinshu/photos/brazil/036.webp",
-        "alt": "Brazil — photograph 36"
-      },
-      {
-        "src": "/xinshu/photos/brazil/037.webp",
-        "alt": "Brazil — photograph 37"
-      },
-      {
-        "src": "/xinshu/photos/brazil/038.webp",
-        "alt": "Brazil — photograph 38"
-      },
-      {
-        "src": "/xinshu/photos/brazil/039.webp",
-        "alt": "Brazil — photograph 39"
-      },
-      {
-        "src": "/xinshu/photos/brazil/040.webp",
-        "alt": "Brazil — photograph 40"
-      },
-      {
-        "src": "/xinshu/photos/brazil/041.webp",
-        "alt": "Brazil — photograph 41"
-      },
-      {
-        "src": "/xinshu/photos/brazil/042.webp",
-        "alt": "Brazil — photograph 42"
-      },
-      {
-        "src": "/xinshu/photos/brazil/043.webp",
-        "alt": "Brazil — photograph 43"
-      },
-      {
-        "src": "/xinshu/photos/brazil/044.webp",
-        "alt": "Brazil — photograph 44"
-      },
-      {
-        "src": "/xinshu/photos/brazil/045.webp",
-        "alt": "Brazil — photograph 45"
-      },
-      {
-        "src": "/xinshu/photos/brazil/046.webp",
-        "alt": "Brazil — photograph 46"
-      },
-      {
-        "src": "/xinshu/photos/brazil/047.webp",
-        "alt": "Brazil — photograph 47"
-      },
-      {
-        "src": "/xinshu/photos/brazil/048.webp",
-        "alt": "Brazil — photograph 48"
-      },
-      {
-        "src": "/xinshu/photos/brazil/049.webp",
-        "alt": "Brazil — photograph 49"
-      },
-      {
-        "src": "/xinshu/photos/brazil/050.webp",
-        "alt": "Brazil — photograph 50"
-      },
-      {
-        "src": "/xinshu/photos/brazil/051.webp",
-        "alt": "Brazil — photograph 51"
-      },
-      {
-        "src": "/xinshu/photos/brazil/052.webp",
-        "alt": "Brazil — photograph 52"
-      },
-      {
-        "src": "/xinshu/photos/brazil/053.webp",
-        "alt": "Brazil — photograph 53"
-      },
-      {
-        "src": "/xinshu/photos/brazil/054.webp",
-        "alt": "Brazil — photograph 54"
-      },
-      {
-        "src": "/xinshu/photos/brazil/055.webp",
-        "alt": "Brazil — photograph 55"
-      },
-      {
-        "src": "/xinshu/photos/brazil/056.webp",
-        "alt": "Brazil — photograph 56"
-      },
-      {
-        "src": "/xinshu/photos/brazil/057.webp",
-        "alt": "Brazil — photograph 57"
-      },
-      {
-        "src": "/xinshu/photos/brazil/058.webp",
-        "alt": "Brazil — photograph 58"
-      },
-      {
-        "src": "/xinshu/photos/brazil/059.webp",
-        "alt": "Brazil — photograph 59"
-      },
-      {
-        "src": "/xinshu/photos/brazil/060.webp",
-        "alt": "Brazil — photograph 60"
-      },
-      {
-        "src": "/xinshu/photos/brazil/061.webp",
-        "alt": "Brazil — photograph 61"
-      },
-      {
-        "src": "/xinshu/photos/brazil/062.webp",
-        "alt": "Brazil — photograph 62"
-      },
-      {
-        "src": "/xinshu/photos/brazil/063.webp",
-        "alt": "Brazil — photograph 63"
-      },
-      {
-        "src": "/xinshu/photos/brazil/064.webp",
-        "alt": "Brazil — photograph 64"
-      },
-      {
-        "src": "/xinshu/photos/brazil/065.webp",
-        "alt": "Brazil — photograph 65"
-      },
-      {
-        "src": "/xinshu/photos/brazil/066.webp",
-        "alt": "Brazil — photograph 66"
-      },
-      {
-        "src": "/xinshu/photos/brazil/067.webp",
-        "alt": "Brazil — photograph 67"
-      },
-      {
-        "src": "/xinshu/photos/brazil/068.webp",
-        "alt": "Brazil — photograph 68"
-      },
-      {
-        "src": "/xinshu/photos/brazil/069.webp",
-        "alt": "Brazil — photograph 69"
-      },
-      {
-        "src": "/xinshu/photos/brazil/070.webp",
-        "alt": "Brazil — photograph 70"
-      },
-      {
-        "src": "/xinshu/photos/brazil/071.webp",
-        "alt": "Brazil — photograph 71"
-      },
-      {
-        "src": "/xinshu/photos/brazil/072.webp",
-        "alt": "Brazil — photograph 72"
-      },
-      {
-        "src": "/xinshu/photos/brazil/073.webp",
-        "alt": "Brazil — photograph 73"
-      },
-      {
-        "src": "/xinshu/photos/brazil/074.webp",
-        "alt": "Brazil — photograph 74"
-      },
-      {
-        "src": "/xinshu/photos/brazil/075.webp",
-        "alt": "Brazil — photograph 75"
-      },
-      {
-        "src": "/xinshu/photos/brazil/076.webp",
-        "alt": "Brazil — photograph 76"
-      },
-      {
-        "src": "/xinshu/photos/brazil/077.webp",
-        "alt": "Brazil — photograph 77"
-      },
-      {
-        "src": "/xinshu/photos/brazil/078.webp",
-        "alt": "Brazil — photograph 78"
-      },
-      {
-        "src": "/xinshu/photos/brazil/079.webp",
-        "alt": "Brazil — photograph 79"
-      },
-      {
-        "src": "/xinshu/photos/brazil/080.webp",
-        "alt": "Brazil — photograph 80"
-      },
-      {
-        "src": "/xinshu/photos/brazil/081.webp",
-        "alt": "Brazil — photograph 81"
-      }
-    ],
-    "sourceFolder": "Brazil"
-  },
-  {
-    "id": "netherlands",
-    "title": "Netherlands",
-    "front": "/xinshu/covers/netherlands.webp",
-    "painted": "/xinshu/covers/netherlands.webp",
-    "url": "/albums/netherlands",
-    "description": "Photographs by Xin Shu — Netherlands.",
-    "techStack": [],
-    "photos": [
-      {
-        "src": "/xinshu/photos/netherlands/001.webp",
-        "alt": "Netherlands — photograph 1"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/002.webp",
-        "alt": "Netherlands — photograph 2"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/003.webp",
-        "alt": "Netherlands — photograph 3"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/004.webp",
-        "alt": "Netherlands — photograph 4"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/005.webp",
-        "alt": "Netherlands — photograph 5"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/006.webp",
-        "alt": "Netherlands — photograph 6"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/007.webp",
-        "alt": "Netherlands — photograph 7"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/008.webp",
-        "alt": "Netherlands — photograph 8"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/009.webp",
-        "alt": "Netherlands — photograph 9"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/010.webp",
-        "alt": "Netherlands — photograph 10"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/011.webp",
-        "alt": "Netherlands — photograph 11"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/012.webp",
-        "alt": "Netherlands — photograph 12"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/013.webp",
-        "alt": "Netherlands — photograph 13"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/014.webp",
-        "alt": "Netherlands — photograph 14"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/015.webp",
-        "alt": "Netherlands — photograph 15"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/016.webp",
-        "alt": "Netherlands — photograph 16"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/017.webp",
-        "alt": "Netherlands — photograph 17"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/018.webp",
-        "alt": "Netherlands — photograph 18"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/019.webp",
-        "alt": "Netherlands — photograph 19"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/020.webp",
-        "alt": "Netherlands — photograph 20"
-      },
-      {
-        "src": "/xinshu/photos/netherlands/021.webp",
-        "alt": "Netherlands — photograph 21"
-      }
-    ],
-    "sourceFolder": "Netherland"
-  },
-  {
-    "id": "south-korea",
-    "title": "South Korea",
-    "front": "/xinshu/covers/south-korea.webp",
-    "painted": "/xinshu/covers/south-korea.webp",
-    "url": "/albums/south-korea",
-    "description": "Photographs by Xin Shu — South Korea.",
-    "techStack": [],
-    "photos": [
-      {
-        "src": "/xinshu/photos/south-korea/001.webp",
-        "alt": "South Korea — photograph 1"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/002.webp",
-        "alt": "South Korea — photograph 2"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/003.webp",
-        "alt": "South Korea — photograph 3"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/004.webp",
-        "alt": "South Korea — photograph 4"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/005.webp",
-        "alt": "South Korea — photograph 5"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/006.webp",
-        "alt": "South Korea — photograph 6"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/007.webp",
-        "alt": "South Korea — photograph 7"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/008.webp",
-        "alt": "South Korea — photograph 8"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/009.webp",
-        "alt": "South Korea — photograph 9"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/010.webp",
-        "alt": "South Korea — photograph 10"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/011.webp",
-        "alt": "South Korea — photograph 11"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/012.webp",
-        "alt": "South Korea — photograph 12"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/013.webp",
-        "alt": "South Korea — photograph 13"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/014.webp",
-        "alt": "South Korea — photograph 14"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/015.webp",
-        "alt": "South Korea — photograph 15"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/016.webp",
-        "alt": "South Korea — photograph 16"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/017.webp",
-        "alt": "South Korea — photograph 17"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/018.webp",
-        "alt": "South Korea — photograph 18"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/019.webp",
-        "alt": "South Korea — photograph 19"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/020.webp",
-        "alt": "South Korea — photograph 20"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/021.webp",
-        "alt": "South Korea — photograph 21"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/022.webp",
-        "alt": "South Korea — photograph 22"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/023.webp",
-        "alt": "South Korea — photograph 23"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/024.webp",
-        "alt": "South Korea — photograph 24"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/025.webp",
-        "alt": "South Korea — photograph 25"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/026.webp",
-        "alt": "South Korea — photograph 26"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/027.webp",
-        "alt": "South Korea — photograph 27"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/028.webp",
-        "alt": "South Korea — photograph 28"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/029.webp",
-        "alt": "South Korea — photograph 29"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/030.webp",
-        "alt": "South Korea — photograph 30"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/031.webp",
-        "alt": "South Korea — photograph 31"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/032.webp",
-        "alt": "South Korea — photograph 32"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/033.webp",
-        "alt": "South Korea — photograph 33"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/034.webp",
-        "alt": "South Korea — photograph 34"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/035.webp",
-        "alt": "South Korea — photograph 35"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/036.webp",
-        "alt": "South Korea — photograph 36"
-      },
-      {
-        "src": "/xinshu/photos/south-korea/037.webp",
-        "alt": "South Korea — photograph 37"
-      }
-    ],
-    "sourceFolder": "South Korea"
-  },
-  {
-    "id": "spain",
-    "title": "Spain",
-    "front": "/xinshu/covers/spain.webp",
-    "painted": "/xinshu/covers/spain.webp",
-    "url": "/albums/spain",
-    "description": "Photographs by Xin Shu — Spain.",
-    "techStack": [],
-    "photos": [
-      {
-        "src": "/xinshu/photos/spain/001.webp",
-        "alt": "Spain — photograph 1"
-      },
-      {
-        "src": "/xinshu/photos/spain/002.webp",
-        "alt": "Spain — photograph 2"
-      },
-      {
-        "src": "/xinshu/photos/spain/003.webp",
-        "alt": "Spain — photograph 3"
-      },
-      {
-        "src": "/xinshu/photos/spain/004.webp",
-        "alt": "Spain — photograph 4"
-      },
-      {
-        "src": "/xinshu/photos/spain/005.webp",
-        "alt": "Spain — photograph 5"
-      },
-      {
-        "src": "/xinshu/photos/spain/006.webp",
-        "alt": "Spain — photograph 6"
-      },
-      {
-        "src": "/xinshu/photos/spain/007.webp",
-        "alt": "Spain — photograph 7"
-      },
-      {
-        "src": "/xinshu/photos/spain/008.webp",
-        "alt": "Spain — photograph 8"
-      },
-      {
-        "src": "/xinshu/photos/spain/009.webp",
-        "alt": "Spain — photograph 9"
-      },
-      {
-        "src": "/xinshu/photos/spain/010.webp",
-        "alt": "Spain — photograph 10"
-      },
-      {
-        "src": "/xinshu/photos/spain/011.webp",
-        "alt": "Spain — photograph 11"
-      },
-      {
-        "src": "/xinshu/photos/spain/012.webp",
-        "alt": "Spain — photograph 12"
-      },
-      {
-        "src": "/xinshu/photos/spain/013.webp",
-        "alt": "Spain — photograph 13"
-      },
-      {
-        "src": "/xinshu/photos/spain/014.webp",
-        "alt": "Spain — photograph 14"
-      },
-      {
-        "src": "/xinshu/photos/spain/015.webp",
-        "alt": "Spain — photograph 15"
-      },
-      {
-        "src": "/xinshu/photos/spain/016.webp",
-        "alt": "Spain — photograph 16"
-      },
-      {
-        "src": "/xinshu/photos/spain/017.webp",
-        "alt": "Spain — photograph 17"
-      },
-      {
-        "src": "/xinshu/photos/spain/018.webp",
-        "alt": "Spain — photograph 18"
-      },
-      {
-        "src": "/xinshu/photos/spain/019.webp",
-        "alt": "Spain — photograph 19"
-      },
-      {
-        "src": "/xinshu/photos/spain/020.webp",
-        "alt": "Spain — photograph 20"
-      },
-      {
-        "src": "/xinshu/photos/spain/021.webp",
-        "alt": "Spain — photograph 21"
-      },
-      {
-        "src": "/xinshu/photos/spain/022.webp",
-        "alt": "Spain — photograph 22"
-      },
-      {
-        "src": "/xinshu/photos/spain/023.webp",
-        "alt": "Spain — photograph 23"
-      },
-      {
-        "src": "/xinshu/photos/spain/024.webp",
-        "alt": "Spain — photograph 24"
-      },
-      {
-        "src": "/xinshu/photos/spain/025.webp",
-        "alt": "Spain — photograph 25"
-      },
-      {
-        "src": "/xinshu/photos/spain/026.webp",
-        "alt": "Spain — photograph 26"
-      },
-      {
-        "src": "/xinshu/photos/spain/027.webp",
-        "alt": "Spain — photograph 27"
-      },
-      {
-        "src": "/xinshu/photos/spain/028.webp",
-        "alt": "Spain — photograph 28"
-      },
-      {
-        "src": "/xinshu/photos/spain/029.webp",
-        "alt": "Spain — photograph 29"
-      },
-      {
-        "src": "/xinshu/photos/spain/030.webp",
-        "alt": "Spain — photograph 30"
-      },
-      {
-        "src": "/xinshu/photos/spain/031.webp",
-        "alt": "Spain — photograph 31"
-      },
-      {
-        "src": "/xinshu/photos/spain/032.webp",
-        "alt": "Spain — photograph 32"
-      },
-      {
-        "src": "/xinshu/photos/spain/033.webp",
-        "alt": "Spain — photograph 33"
-      },
-      {
-        "src": "/xinshu/photos/spain/034.webp",
-        "alt": "Spain — photograph 34"
-      },
-      {
-        "src": "/xinshu/photos/spain/035.webp",
-        "alt": "Spain — photograph 35"
-      },
-      {
-        "src": "/xinshu/photos/spain/036.webp",
-        "alt": "Spain — photograph 36"
-      },
-      {
-        "src": "/xinshu/photos/spain/037.webp",
-        "alt": "Spain — photograph 37"
-      },
-      {
-        "src": "/xinshu/photos/spain/038.webp",
-        "alt": "Spain — photograph 38"
-      },
-      {
-        "src": "/xinshu/photos/spain/039.webp",
-        "alt": "Spain — photograph 39"
-      },
-      {
-        "src": "/xinshu/photos/spain/040.webp",
-        "alt": "Spain — photograph 40"
-      },
-      {
-        "src": "/xinshu/photos/spain/041.webp",
-        "alt": "Spain — photograph 41"
-      },
-      {
-        "src": "/xinshu/photos/spain/042.webp",
-        "alt": "Spain — photograph 42"
-      },
-      {
-        "src": "/xinshu/photos/spain/043.webp",
-        "alt": "Spain — photograph 43"
-      },
-      {
-        "src": "/xinshu/photos/spain/044.webp",
-        "alt": "Spain — photograph 44"
-      },
-      {
-        "src": "/xinshu/photos/spain/045.webp",
-        "alt": "Spain — photograph 45"
-      },
-      {
-        "src": "/xinshu/photos/spain/046.webp",
-        "alt": "Spain — photograph 46"
-      },
-      {
-        "src": "/xinshu/photos/spain/047.webp",
-        "alt": "Spain — photograph 47"
-      },
-      {
-        "src": "/xinshu/photos/spain/048.webp",
-        "alt": "Spain — photograph 48"
-      },
-      {
-        "src": "/xinshu/photos/spain/049.webp",
-        "alt": "Spain — photograph 49"
-      },
-      {
-        "src": "/xinshu/photos/spain/050.webp",
-        "alt": "Spain — photograph 50"
-      },
-      {
-        "src": "/xinshu/photos/spain/051.webp",
-        "alt": "Spain — photograph 51"
-      },
-      {
-        "src": "/xinshu/photos/spain/052.webp",
-        "alt": "Spain — photograph 52"
-      },
-      {
-        "src": "/xinshu/photos/spain/053.webp",
-        "alt": "Spain — photograph 53"
-      },
-      {
-        "src": "/xinshu/photos/spain/054.webp",
-        "alt": "Spain — photograph 54"
-      },
-      {
-        "src": "/xinshu/photos/spain/055.webp",
-        "alt": "Spain — photograph 55"
-      },
-      {
-        "src": "/xinshu/photos/spain/056.webp",
-        "alt": "Spain — photograph 56"
-      },
-      {
-        "src": "/xinshu/photos/spain/057.webp",
-        "alt": "Spain — photograph 57"
-      },
-      {
-        "src": "/xinshu/photos/spain/058.webp",
-        "alt": "Spain — photograph 58"
-      },
-      {
-        "src": "/xinshu/photos/spain/059.webp",
-        "alt": "Spain — photograph 59"
-      },
-      {
-        "src": "/xinshu/photos/spain/060.webp",
-        "alt": "Spain — photograph 60"
-      },
-      {
-        "src": "/xinshu/photos/spain/061.webp",
-        "alt": "Spain — photograph 61"
-      }
-    ],
-    "sourceFolder": "Spain"
   }
 ]

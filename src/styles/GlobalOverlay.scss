@@ -267,3 +267,12 @@
         }
     }
 }
+.studio-publication {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    font-family: Arial, sans-serif;
+    img { display: block; width: 100%; max-height: 23dvh; object-fit: contain; }
+    .studio-action-button { margin-top: 1rem; font-size: 1rem; box-sizing: border-box; }
+}

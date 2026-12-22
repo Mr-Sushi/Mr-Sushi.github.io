@@ -36,12 +36,13 @@ export function getInitialRoomFromUrl() {
 }
 
 export function useDocumentMeta() {
-    const { currentRoom, teleportTo, hasEntered } = useScene();
+    const { currentRoom, initialRoom, teleportTo, hasEntered } = useScene();
     const isHandlingPopState = useRef(false);
     const lastPushedRoom = useRef(undefined); // Track what we last pushed to avoid duplicates
 
     // Update document meta and URL when room changes
     useEffect(() => {
+        if (!currentRoom && lastPushedRoom.current === undefined && ['studio', 'gallery'].includes(initialRoom)) return;
         const roomKey = currentRoom === null ? 'null' : currentRoom;
         const meta = ROOM_META[roomKey] || ROOM_META['null'];
 
@@ -82,7 +83,7 @@ export function useDocumentMeta() {
         }
 
         isHandlingPopState.current = false;
-    }, [currentRoom]);
+    }, [currentRoom, initialRoom]);
 
     // Handle browser back/forward buttons
     useEffect(() => {

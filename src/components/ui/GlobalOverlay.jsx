@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useScene } from '../../context/SceneContext';
 import gsap from 'gsap';
 import { TextPlugin } from 'gsap/TextPlugin';
+import PublicationDetails from '../../PublicationDetails.jsx';
 import '../../styles/GlobalOverlay.scss';
 
 gsap.registerPlugin(TextPlugin);
@@ -311,6 +312,11 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                         fontFamily: "'Cabin Sketch', cursive", // Hand-drawn vibe
                         pointerEvents: 'auto', // Re-enable clicks for the card
                         ...cardStyle,
+                        ...(content.venueCode && {
+                            maxHeight: '80dvh', gap: '0.3rem',
+                            padding: isMobile ? '1.5rem' : '2rem',
+                            ...(isMobile ? {bottom: '6dvh'} : {width: 'clamp(360px, 36vw, 480px)'})
+                        }),
                         // Override styles for grid layout to be centered and wider
                         ...(content.layout === 'certificate_grid' ? {
                             // Make it centered and wide on desktop
@@ -385,11 +391,11 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                                 {label}
                             </span>
                             <h2 style={{
-                                fontSize: '1.8rem',
+                                fontSize: content.venueCode ? 'clamp(18px, 2vw, 24px)' : '1.8rem',
                                 margin: 0,
                                 lineHeight: 1.1,
                                 fontWeight: 800,
-                                fontFamily: "'Rubik Scribble', cursive", // Clean, bold
+                                fontFamily: content.venueCode ? "'Cabin Sketch', sans-serif" : "'Rubik Scribble', cursive",
                             }}>
                                 {content.title}
                             </h2>
@@ -407,7 +413,14 @@ const ContentCard = ({ content, isOpen, onClose, isMobile }) => {
                     </div>
 
                     {/* === LAYOUT: CERTIFICATE GRID === */}
-                    {content.layout === 'certificate_grid' ? (
+                    {content.venueCode ? (
+                        <div className="studio-publication" key={content.id}>
+                            <img src={content.figure} alt={content.title} />
+                            <PublicationDetails paper={content} />
+                            {content.url && <a className="studio-action-button" href={content.url}
+                                target="_blank" rel="noopener noreferrer">View publication ↗︎</a>}
+                        </div>
+                    ) : content.layout === 'certificate_grid' ? (
                         <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
                             <div
                                 ref={scrollContainerRef}

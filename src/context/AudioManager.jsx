@@ -78,7 +78,8 @@ export const AudioProvider = ({ children }) => {
     }, [audioEnabled]);
 
     const play = useCallback((soundName, { loop = false, volume = 1.0, from = 0 } = {}) => {
-        // Graceful degradation if files missing
+        // These optional preloader sounds are absent in this edition.
+        if (soundName === 'pencil' || soundName === 'tear') return {stop() {}};
         const soundPaths = {
             'szumwiatru': '/sounds/szumwiatru.mp3', // Szum wiatru w pokoju About
             'szummiasta': '/sounds/szummiasta.mp3', // Szum miasta w pokoju The Gallery
