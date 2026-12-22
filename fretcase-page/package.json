@@ -1,0 +1,13 @@
+{
+  "name": "fretcase-page",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild stage.js --bundle --format=iife --target=es2020 --minify --outfile=../public/fretcase/stage.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2",
+    "three": "0.188.0"
+  }
+}

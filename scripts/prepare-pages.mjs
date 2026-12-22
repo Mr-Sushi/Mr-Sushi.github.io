@@ -10,6 +10,7 @@ for(const [old,to] of Object.entries({'insights.html':'/albums/','about.html':'/
 await writeFile('dist/404.html',html);
 await writeFile('dist/.nojekyll','');
 await writeFile('dist/CNAME','xinshu.info\n');
-await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...paths].map(p=>'<url><loc>https://xinshu.info/'+p+'</loc></url>').join('')+'</urlset>');
+// /fretcase/ is a page of its own and comes from public/fretcase as it is, so it is only named in the sitemap.
+await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...paths,'fretcase/'].map(p=>'<url><loc>https://xinshu.info/'+p+'</loc></url>').join('')+'</urlset>');
 for(const p of ['fonts/ArialUnicode.ttf','xinshu/Xin-Shu-CV.pdf'])await rm('dist/'+p,{force:true});
 console.log('Prepared '+paths.length+' direct routes, redirects, sitemap and domain.');

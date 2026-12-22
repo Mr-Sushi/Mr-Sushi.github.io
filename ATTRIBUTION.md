@@ -5,3 +5,5 @@ Room experience adapted from ITomPoland/portfolio-itom by Tomasz Szmajda, https:
 Album layout reference: João Franco, https://github.com/JoaoFranco03/photography-portfolio. MIT license copied to PHOTOGRAPHY-REFERENCE-LICENSE. The React gallery and lightbox are implemented locally; no sample photographer images or identity are used.
 
 Personal photographs and project content: https://xinshu.info/, https://xinshu.info/projects.html, https://xinshu.info/insights.html and https://xinshu.info/cv.html, imported at the owner's request on 2026-11-01.
+
+FretCase page (`public/fretcase`): instrument recordings from the Salamander Grand Piano by Alexander Holm, https://archive.org/details/SalamanderGrandPianoV3, and from tonejs-instruments, https://github.com/nbrosowsky/tonejs-instruments, both CC BY 3.0, https://creativecommons.org/licenses/by/3.0/, cut to a few notes each and tuned. Background sounds from the collection of Moodist, https://github.com/remvze/moodist, which gives them under the Pixabay Content License or CC0, shortened and filtered. Fraunces and Inter under the SIL Open Font License, see `public/fretcase/fonts`. three.js under the MIT License.

@@ -14,11 +14,11 @@ import { BAR, BARS, LOOP, mouthAt, noteAt } from './melody';
  *
  * Awake: lies flat on two little feet, hops in waltz time and opens its lid like a mouth to hum.
  * Clicked: shuts its mouth, flips upright and leans quietly by the wall, an ordinary suitcase.
- *
- * Once the FretCase article exists, put its address here (e.g. '/projects#fretcase').
- * Clicking the resting suitcase then opens it. While this is empty, that click wakes the suitcase again.
+ * Once it stands still, its own page opens. It is awake again when the visitor comes back.
  */
-export const FRETCASE_ARTICLE_URL = '';
+export const FRETCASE_PAGE = '/fretcase/'; // public/fretcase, see fretcase-page/README.md
+const PAGE_COLOUR = '#d9b9a1'; // the ground of that page, so that one picture fades into the next
+const FADE = 450; // ms
 
 const T = '/textures/corridor/fretcase/';
 export const FRETCASE_TEXTURES = ['lid', 'lid-side', 'lid-inside', 'base-side', 'base-inside', 'tag', 'note-1', 'note-2', 'shadow']
@@ -45,7 +45,37 @@ const HOPS = [
 const TWIRL_BAR = 7;
 
 // The corridor repeats, so all its suitcases share one mood
-const shared = { resting: false };
+const shared = { resting: false, leaving: false, fetched: false };
+
+// The page is on its way while the suitcase still settles
+const fetchPage = () => {
+    if (shared.fetched) return;
+    shared.fetched = true;
+    ['', 'stage.js'].forEach((file) => {
+        document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: FRETCASE_PAGE + file }));
+    });
+};
+
+const openPage = () => {
+    if (shared.leaving) return;
+    shared.leaving = true;
+    const curtain = document.createElement('div');
+    curtain.style.cssText = `position:fixed;inset:0;z-index:2147483647;background:${PAGE_COLOUR};opacity:0;transition:opacity ${FADE}ms ease`;
+    document.body.append(curtain);
+    void curtain.offsetWidth; // the fade needs a first frame to start from
+    curtain.style.opacity = 1;
+    setTimeout(() => window.location.assign(FRETCASE_PAGE), FADE + 30);
+    // Lifted when the Back button brings this page back as it was left, or when the next page never came
+    const lift = () => {
+        clearTimeout(late);
+        window.removeEventListener('pageshow', lift);
+        curtain.remove();
+        shared.leaving = false;
+        shared.resting = false;
+    };
+    const late = setTimeout(lift, 8000);
+    window.addEventListener('pageshow', lift);
+};
 
 const { clamp, lerp, damp, smoothstep } = THREE.MathUtils;
 const AWAKE = { rest: 0, stand: 0, feet: 1, eyes: 1, alive: 1, jump: 0, squash: 0, gulp: 0 };
@@ -113,7 +143,13 @@ const FretCase = ({ home, resting }) => {
     const settle = () => {
         const p = pose.current;
         timeline.current?.kill();
-        const tl = timeline.current = gsap.timeline();
+        const tl = timeline.current = gsap.timeline({
+            onComplete: () => {
+                // Only the suitcase that was clicked leads on, and only while its visitor is still in the corridor
+                if (state.current.clicked && flags.current.canSing) openPage();
+                state.current.clicked = false;
+            },
+        });
         // Caught! Mouth shut, a gulp, then a somersault to the wall
         tl.to(p, { alive: 0, duration: 0.16, ease: 'power2.out' }, 0)
             .to(p, { gulp: 1, squash: 0.16, duration: 0.14, ease: 'power2.out' }, 0)
@@ -292,9 +328,10 @@ const FretCase = ({ home, resting }) => {
     const onClick = (e) => {
         e.stopPropagation();
         if (e.delta > 8 || timeline.current?.isActive()) return;
-        if (!shared.resting) shared.resting = true;
-        else if (FRETCASE_ARTICLE_URL) window.location.assign(FRETCASE_ARTICLE_URL);
-        else shared.resting = false;
+        fetchPage();
+        if (shared.resting) { openPage(); return; }
+        state.current.clicked = true;
+        shared.resting = true;
     };
     const onEnter = (e) => {
         e.stopPropagation();

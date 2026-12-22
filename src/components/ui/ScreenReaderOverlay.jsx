@@ -57,6 +57,11 @@ const ScreenReaderOverlay = () => {
                                     The Studio — Research projects and publications
                                 </button>
                             </li>
+                            <li>
+                                <a href="/fretcase/">
+                                    FretCase — The singing suitcase by the cabinet, a musical sketchbook to open and try in 3D
+                                </a>
+                            </li>
                         </ul>
                     </>
                 )}
