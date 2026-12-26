@@ -5,7 +5,7 @@ const tellAll=(k,...d)=>window.CASE_ON&&window.CASE_ON(k,...d);
 // the finger, as a part of an element's width and height. The page stands in a tilted plane, so the 3D side works out the place on it
 const where=(e,el)=>{if(e.at)return e.at;const [x,y]=window.CASE_AT(e.clientX,e.clientY);let l=0,t=0;for(let n=el;n&&n.id!=='app';n=n.offsetParent){l+=n.offsetLeft+(n===el?0:n.clientLeft);t+=n.offsetTop+(n===el?0:n.clientTop)}return[(x-l)/el.offsetWidth,(y-t)/el.offsetHeight]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LET=['S','M','K','B'], GR=['tune','band','place'], KC=['var(--k0)','var(--k1)','var(--k2)'];
+const LET=['S','M','K','B'], OWN=4, GR=['tune','band','place'], KC=['var(--k0)','var(--k1)','var(--k2)'];
 // every slider: name, what pushing up gives, what pulling down gives
 const DIALS={look:[['Speed','fast','slow'],['Players','all','one'],['Place','loud','quiet']],
  tune:[['Notes','many','few'],['Height','high','low'],['Length','long','short']],
@@ -16,27 +16,29 @@ const GN={tune:['Tune','Draw on the photo'],band:['Band','Tap on the photo'],pla
 const LOOK=[['band','c'],['band','a'],['place','a']]; // the three sliders of the first page are three of the nine in Music
 
 /* ---------- state ---------- */
-const fresh=()=>({v:8,step:'look',p:0,hand:'tune',out:{a:65,b:80,c:78},s:STOPS.map((t,i)=>{const b=PIECES[i].base9;return{shot:0,say:0,off:{},turn:0,
- tune:{...b.tune,own:null,my:0,only:0},band:{...b.band,style:0,taps:[]},place:{...b.place,kind:t.sound,wash:null},story:null}})});
+// every photo has music of its own. all: one record for each photo of each stop, s: the photo that is in view at each stop. piece: which of the twelve bands
+const record=(t,k)=>{const b=t.shots[k].band;return{shot:k,pts:t.shots[k].line,piece:b.piece,say:Math.min(k,t.said.length-1),off:{},turn:0,
+ tune:{...b.tune,own:null,my:0,only:0},band:{key:0,style:0,taps:[],...b.band},place:{...b.place,wash:null},story:null}};
+const fresh=()=>{const all=STOPS.map(t=>{const l=t.shots.map((_,k)=>record(t,k));l.forEach(relay);return l});return{v:9,step:'look',p:0,hand:'tune',out:{a:65,b:80,c:78},all,s:all.map(l=>l[0])}};
 let S=fresh();
-const cur=()=>S.s[S.p], stop=()=>STOPS[S.p], ctx=()=>S.step==='make'?S.hand:S.step;
-const caseLine=p=>Music.colsFromPoints(STOPS[p].shots[S.s[p].shot].line); // the edge in the photo
-function relay(p){const q=S.s[p].tune,c=caseLine(p),o=q.my?q.own:null;q.line=c.map((y,i)=>o&&o[i]!=null?o[i]:o&&q.only?null:y);q.mine=c.map((y,i)=>o&&o[i]!=null?1:0)}
+const cur=()=>S.s[S.p], stop=()=>STOPS[S.p], ctx=()=>S.step==='make'?S.hand:S.step, pc=()=>cur().piece, PC=()=>PIECES[cur().piece];
+function caseLine(q=cur()){return Music.colsFromPoints(q.pts)} // the edge in the photo
+function relay(q){const t=q.tune,c=caseLine(q),o=t.my?t.own:null;t.line=c.map((y,i)=>o&&o[i]!=null?o[i]:o&&t.only?null:y);t.mine=c.map((y,i)=>o&&o[i]!=null?1:0)}
 const get=(c,i)=>c==='look'?cur()[LOOK[i][0]][LOOK[i][1]]:c==='tell'?S.out[ABC[i]]:cur()[c][ABC[i]];
 function set(c,i,v){v=clamp(Math.round(v),0,100);tellAll('set',i,v);const q=cur();
  if(c==='tell')S.out[ABC[i]]=v;else{const [g,k]=c==='look'?LOOK[i]:[c,ABC[i]];q[g][k]=v;if(g==='band'&&k==='a')for(const n of ['ch','bs','bt','st'])delete q.off[n];if(g==='place'&&k==='a')delete q.off.place}
  changed()}
 // one step back, one step forward: the big knob in Music
-const H=STOPS.map(()=>({l:[],i:-1}));
+const HS=new WeakMap(),past=()=>{const q=cur();let h=HS.get(q);if(!h)HS.set(q,h={l:[],i:-1});return h};
 const snap=()=>{const {off,tune,band,place}=cur(),{line,mine,...t}=tune;return JSON.stringify({off,tune:t,band,place})};
-function commit(){const h=H[S.p],s=snap();if(h.l[h.i]===s)return;h.l=h.l.slice(Math.max(0,h.i-60),h.i+1);h.l.push(s);h.i=h.l.length-1;tools()}
-function travel(d){const h=H[S.p],i=h.i+d;if(i<0||i>=h.l.length)return toast(d<0?'That is where you started':'That is the newest');h.i=i;Object.assign(cur(),JSON.parse(h.l[i]));relay(S.p);changed();paint();toast(d<0?'One step back':'One step forward')}
-const tools=()=>{const h=H[S.p],m=S.step==='make';$('#undo').hidden=$('#redo').hidden=!m;$('#undo').disabled=h.i<=0;$('#redo').disabled=h.i>=h.l.length-1};
+function commit(){const h=past(),s=snap();if(h.l[h.i]===s)return;h.l=h.l.slice(Math.max(0,h.i-60),h.i+1);h.l.push(s);h.i=h.l.length-1;tools()}
+function travel(d){const h=past(),i=h.i+d;if(i<0||i>=h.l.length)return toast(d<0?'That is where you started':'That is the newest');h.i=i;Object.assign(cur(),JSON.parse(h.l[i]));relay(cur());changed();paint();toast(d<0?'One step back':'One step forward')}
+const tools=()=>{const h=past(),m=S.step==='make';$('#undo').hidden=$('#redo').hidden=!m;$('#undo').disabled=h.i<=0;$('#redo').disabled=h.i>=h.l.length-1};
 let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1500)};
 
 /* ---------- sound ---------- */
 let ac,M,ok={},drawing=null,brush=null,solo=null;
-const need=p=>[...new Set([S.s[p].tune.by,PIECES[p].chords[0],PIECES[p].bass[0],PIECES[p].extra[0],'p_'+S.s[p].place.kind])], ready=p=>!!M&&need(p).every(n=>ok[n]);
+const need=p=>{const q=S.s[p],P=PIECES[q.piece];return[...new Set([q.tune.by,P.chords[0],P.bass[0],P.extra[0],'p_'+q.place.kind])]}, ready=p=>!!M&&need(p).every(n=>ok[n]);
 const file=async n=>{const r=await fetch(n+'.mp3');if(!r.ok)throw 0;return r.arrayBuffer()};
 const grab=async l=>{await Promise.all(l.filter(n=>!ok[n]).map(async n=>{try{await M.load([n],file);ok[n]=1}catch(e){console.warn('sample missing',n)}}));paintPlay()};
 function wake(){
@@ -46,8 +48,8 @@ function wake(){
  grab(need(S.p)).then(()=>{mix();return grab([...Object.keys(SOUNDS).map(k=>'p_'+k),...Object.keys(Music.SETS)])}).then(()=>mix());return true}
 const T={on:false,g:0,next:0,pass:0,marks:[],log:[],mode:'loop',held:false};
 const SCALE=[{ch:.75,bs:.25,bt:.2,st:.6,place:1.25},{},{ch:.55,bs:.7,bt:.35,st:1.15,place:1.35},{tune:1.05,ch:1.05,st:1.1}];
-const mix=quick=>{if(!M)return;const t=S.step==='tell';M.mix(S.p,cur(),{quick,solo:S.step==='make'?solo:null,hush:!!drawing,scale:T.mode==='tell'?SCALE[clamp(now().pass,0,3)]:T.mode==='print'?SCALE[3]:null,vol:t?Math.pow(S.out.b/80,1.4):S.step==='look'?.85:1})};
-let nk='',nv=[];const notes=()=>{const q=cur(),k=S.p+'|'+q.band.style+'|'+q.tune.a+'|'+q.tune.b+'|'+(q.place.b<42)+'|'+q.tune.line.map(y=>y==null?'':Math.round(y*40)).join();if(k!==nk){nk=k;nv=Music.melody(S.p,q)}return nv};
+const mix=quick=>{if(!M)return;const t=S.step==='tell';M.mix(pc(),cur(),{quick,solo:S.step==='make'?solo:null,hush:!!drawing,scale:T.mode==='tell'?SCALE[clamp(now().pass,0,3)]:T.mode==='print'?SCALE[3]:null,vol:t?Math.pow(S.out.b/80,1.4):S.step==='look'?.85:1})};
+let nk='',nv=[];const notes=()=>{const q=cur(),k=S.p+'.'+q.shot+'|'+q.piece+'|'+q.band.style+'|'+q.tune.a+'|'+q.tune.b+'|'+(q.place.b<42)+'|'+q.tune.line.map(y=>y==null?'':Math.round(y*40)).join();if(k!==nk){nk=k;nv=Music.melody(q.piece,q)}return nv};
 function start(g=0,mode='loop'){if(!M)return;free();M.cut();T.g=g;T.pass=0;T.mode=mode;T.on=true;T.next=ac.currentTime+.09;T.marks=[];T.log=[];mix(true);paintPlay()}
 /* the play key. While it holds, the sound's own clock stands still, and with it everything that goes by the music. vt is the clock of
    the rest of the story: the two of them walking, the drawing, the paper. It stops too, and so does the scent */
@@ -62,14 +64,27 @@ function toggle(){tellAll('toggle');const first=wake();if(first)start(0);else if
 const lat=()=>ac?(ac.outputLatency||ac.baseLatency||0):0;
 const now=()=>{if(!ac||!T.marks.length)return{g:T.g,pass:T.pass};const ct=ac.currentTime-lat();while(T.marks.length>1&&T.marks[1].t<=ct)T.marks.shift();const m=T.marks[0];return{g:m.g+clamp((ct-m.t)/m.dt,0,.999),pass:m.pass}};
 setInterval(()=>{
- if(!T.on||T.held||!ready(S.p))return;const q=cur(),P=PIECES[S.p];if(T.next<ac.currentTime)T.next=ac.currentTime+.03;
+ if(!T.on||T.held||!ready(S.p))return;const q=cur(),P=PC();if(T.next<ac.currentTime)T.next=ac.currentTime+.03;
  while(T.next<ac.currentTime+(T.mode==='tell'||T.mode==='print'?.4:.12)){ // while the case tells and prints nothing is played by hand, so it may look further ahead
   if(T.g>=P.L){T.g=0;T.pass++;
-   if(T.mode==='print'){T.on=false;M.ending(S.p,q,T.next);T.log.push({t:T.next,k:'end'});return}
+   if(T.mode==='print'){T.on=false;M.ending(q.piece,q,T.next);T.log.push({t:T.next,k:'end'});return}
    if(T.mode==='hear'&&Tell.story){T.mode='tell';T.pass=0;T.log.push({t:T.next,k:'begin'})}}
-  const dt=60/Music.bpmOf(S.p,q)/4,mode=T.mode,pass=T.pass;T.marks.push({t:T.next,g:T.g,dt,pass});
-  M.step(S.p,q,T.g,T.next,dt,drawing?[]:notes(),{pass,fill:pass%2===1,star:mode==='tell'&&pass<4?pass:null,flat:S.step==='look',brush:!!brush,fx:e=>T.log.push({...e,pass,mode})});
+  const dt=60/Music.bpmOf(q.piece,q)/4,mode=T.mode,pass=T.pass;T.marks.push({t:T.next,g:T.g,dt,pass});
+  M.step(q.piece,q,T.g,T.next,dt,drawing?[]:notes(),{pass,fill:pass%2===1,star:mode==='tell'&&pass<4?pass:null,flat:S.step==='look',brush:!!brush,fx:e=>T.log.push({...e,pass,mode})});
   T.next+=dt;T.g++}},25);
+
+/* ---------- a photo of one's own ----------
+   The way every photo goes in the real case: outline.js finds the line in it, band.js chooses who plays, ink.js draws the five pictures for the joke.
+   All of it happens here, in the browser. The photo is not sent anywhere */
+async function own(file){
+ const u=URL.createObjectURL(file),im=new Image();im.src=u;try{await im.decode()}catch(e){URL.revokeObjectURL(u);throw e}
+ const found=Outline.fromImage(im),[w,h]=Outline.size(im),c=found.cut,cv=Paper.canvas(1200,750),g=cv.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,c[0]*w,c[1]*h,c[2]*w,c[3]*h,0,0,1200,750);
+ const wide=l=>l.reduce((s,q,i)=>s+(i&&q&&l[i-1]?q[0]-l[i-1][0]:0),0),line=wide(found.line)>.5?found.line:([...found.others.map(o=>o.line)].find(l=>wide(l)>.5)||found.line);
+ const band=Band.fromPhoto(im,{found}),src=URL.createObjectURL(await new Promise(r=>cv.toBlob(r,'image/jpeg',.9))),was=STOPS[OWN];
+ const t={id:'own',name:'Your photo',time:'',sound:band.place.kind,look:'a photo of their own',said:['I nearly walked past this.','I took far too many pictures of it.','It looked bigger when I was there.'],shots:[{src,line,band}],views:{},art:{}};
+ t.ready=Ink.fromPhoto(im,{found,each:r=>{t.views[r.name]=r.about;t.art[r.name]=r.data}}).catch(e=>console.warn('drawing',e)).finally(()=>URL.revokeObjectURL(u));
+ const q=record(t,0);relay(q);STOPS[OWN]=t;S.all[OWN]=[q];S.s[OWN]=q;own.at=OWN;if(was)setTimeout(()=>URL.revokeObjectURL(was.shots[0].src),4000);if(S.p===OWN){Tell.job++;paint()}return{at:OWN,src}}
+own.at=null;
 
 /* ---------- drawing helpers ---------- */
 const runs=(a,f)=>{const o=[];let r=null;for(let i=0;i<COLS;i++){if(f(a[i],i)){if(!r)o.push(r=[]);r.push(i)}else r=null}return o};
@@ -83,28 +98,28 @@ function buildMap(){const m=$('#map'),r={width:m.parentNode.clientWidth,height:m
  <text x="1330" y="1072" font-size="${15*u}" font-family="Fraunces,Georgia,serif" font-style="italic" fill="#4F7F96" transform="rotate(-14 1330 1072)">River Tyne</text>
  ${WalkMap.legs.map((l,i)=>`<g transform="translate(${l[0]} ${l[1]})"><rect x="${-23*u}" y="${-10*u}" width="${46*u}" height="${20*u}" rx="${10*u}" fill="#fff"/><text text-anchor="middle" y="${4.5*u}" font-size="${13*u}" font-weight="600" fill="#5B5F4E">${[8,9,12][i]} min</text></g>`).join('')}
  <g id="pins"></g><g id="wk"></g>`;
- const pt=$('#rt1'),L=pt.getTotalLength();let bi=0;stops=WalkMap.at.map(a=>{let b=0,bd=1e9;for(let k=0;k<=240;k++){const d=k/240*L,q=pt.getPointAtLength(d),e=Math.hypot(q.x-a[0],q.y-a[1]);if(e<bd&&d>=bi){bd=e;b=d}}bi=b;return b});pt.style.strokeDasharray=L;wl.u=u;wl.k=clamp(Math.min(r.width/470,r.height/400),.68,1);wl.L=L;wl.d=wl.to=stops[S.p];pins();walker()}
-const OFF=[[0,-1],[0,-1],[-1,0],[0,-1]], ALL=STOPS.flatMap((x,p)=>x.shots.map((_,k)=>[p,k]));
-function pins(){const u=wl.u*wl.k;if(!u)return;const W=88*u,Hh=80*u,b=4*u;$('#pins').innerHTML=WalkMap.at.map((a,i)=>{const o=OFF[i],x=a[0]+o[0]*(W/2+14*u)-W/2,y=a[1]+o[1]*(Hh/2+14*u)-Hh/2,on=i===S.p,q=S.s[i];
- return`<g class="pin" data-p="${i}" tabindex="0" role="button" aria-label="${esc(STOPS[i].name)}" aria-pressed="${on}"><circle cx="${a[0]}" cy="${a[1]}" r="${(on?9:7)*u}" fill="#C9552B" stroke="#fff" stroke-width="${3*u}"/>
+ const pt=$('#rt1'),L=pt.getTotalLength();let bi=0;stops=WalkMap.at.map(a=>{let b=0,bd=1e9;for(let k=0;k<=240;k++){const d=k/240*L,q=pt.getPointAtLength(d),e=Math.hypot(q.x-a[0],q.y-a[1]);if(e<bd&&d>=bi){bd=e;b=d}}bi=b;return b});pt.style.strokeDasharray=L;wl.u=u;wl.k=clamp(Math.min(r.width/470,r.height/400),.68,1);wl.L=L;wl.d=wl.to=stops[S.p]??Math.min(wl.to||0,L);pins();walker()}
+const OFF=[[0,-1],[0,-1],[-1,0],[0,-1]], ASIDE=[190,905], ALL=()=>STOPS.flatMap((x,p)=>x.shots.map((_,k)=>[p,k])); // a photo of one's own lies on the map, at no place of the walk
+function pins(){const u=wl.u*wl.k;if(!u)return;const W=88*u,Hh=80*u,b=4*u;$('#pins').innerHTML=STOPS.map((_,i)=>{const a=WalkMap.at[i]||ASIDE,o=OFF[i]||[0,0],x=a[0]+o[0]*(W/2+14*u)-W/2,y=a[1]+o[1]*(Hh/2+14*u)-Hh/2,on=i===S.p,q=S.s[i];
+ return`<g class="pin" data-p="${i}" tabindex="0" role="button" aria-label="${esc(STOPS[i].name)}" aria-pressed="${on}">${WalkMap.at[i]?`<circle cx="${a[0]}" cy="${a[1]}" r="${(on?9:7)*u}" fill="#C9552B" stroke="#fff" stroke-width="${3*u}"/>`:''}
  <rect x="${x}" y="${y}" width="${W}" height="${Hh}" rx="${3*u}" style="filter:drop-shadow(0 ${1*u}px ${3*u}px rgba(35,40,28,.4))" ${on?`stroke="#C9552B" stroke-width="${4*u}"`:''}/><svg x="${x+b}" y="${y+b}" width="${W-2*b}" height="${52*u}" viewBox="0 0 160 104" preserveAspectRatio="xMidYMid slice"><image href="${STOPS[i].shots[q.shot].src}" width="166" height="104"/></svg>
  <svg x="${x+b}" y="${y+58*u}" width="${W-2*b}" height="${18*u}" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="${lineD(q.tune.line,100,20)}" ${NS} stroke="${on?'#C9552B':'#8a8c78'}" stroke-width="2.4"/></svg></g>`}).join('')}
 function walker(){const pt=$('#rt1');if(!pt||!wl.u)return;const q=pt.getPointAtLength(wl.d),f=pt.getPointAtLength(Math.min(wl.L,wl.d+4)),u=wl.u,mv=Math.abs(wl.to-wl.d)>1,flip=(wl.to<wl.d)?-1:1,s=.29*u;pt.style.strokeDashoffset=wl.L-wl.d;
  $('#wk').innerHTML=`<g transform="translate(${q.x+(mv?-20*u*flip:12*u)} ${q.y+(mv?0:16*u)+(mv?Math.sin(performance.now()/70)*2*u:0)}) scale(${s*flip} ${s})"><g class="hl">${Draw.CASE[mv?'walk':'stand']}</g><g transform="translate(92 0)"><g class="hl">${Draw.YOU[mv?'walk':'stand']}</g>${Draw.YOU[mv?'walk':'stand']}</g>${Draw.CASE[mv?'walk':'stand']}</g>`}
 $('#map').onclick=e=>{const g=e.target.closest('.pin');if(g){wake();visit(+g.dataset.p)}};
 $('#map').onkeydown=e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();wake();visit(+g.dataset.p)}};
-function visit(p,k){const q=S.s[p],same=p===S.p&&(k==null||k===q.shot);if(same&&T.on)return;S.p=p;if(k!=null&&k!==q.shot){q.shot=k;q.say=Math.min(k,STOPS[p].said.length-1);relay(p)}wl.to=stops[p]??0;paint();if(M){if(T.held){M.cut();T.anew=true;T.g=0;T.marks=[]}else start(0);if(!ready(p))grab(need(p))}}
-const onward=d=>{const i=ALL.findIndex(([p,k])=>p===S.p&&k===cur().shot)+d;if(!ALL[i])return toast(d<0?'That is where the walk began':'That is the last photo');visit(...ALL[i])};
-function paintLook(){const q=cur(),s=stop(),P=PIECES[S.p];
+function visit(p,k){const q=S.s[p],same=p===S.p&&(k==null||k===q.shot);if(same&&T.on)return;S.p=p;if(k!=null&&k!==q.shot)S.s[p]=S.all[p][k];wl.to=stops[p]??wl.to;paint();if(M){if(T.held){M.cut();T.anew=true;T.g=0;T.marks=[]}else start(0);if(!ready(p))grab(need(p))}}
+const onward=d=>{const l=ALL(),i=l.findIndex(([p,k])=>p===S.p&&k===cur().shot)+d;if(!l[i])return toast(d<0?'That is where the walk began':'That is the last photo');visit(...l[i])};
+function paintLook(){const q=cur(),s=stop(),P=PC();
  const im=$('#shotimg'),src=s.shots[q.shot].src;if(im.getAttribute('src')!==src)im.src=src;im.alt='Photo of '+s.name;
  const d=lineD(q.tune.line,100,100);$('#shotline').innerHTML=`<path d="${d}" ${NS} stroke="rgba(20,22,16,.55)" stroke-width="7"/><path d="${d}" ${NS} stroke="#FFD66B" stroke-width="3.5" stroke-dasharray="${q.tune.my?'':'.1 8'}"/>`;
- $('#pname').textContent=s.name;$('#when').textContent=`${s.time}, stop ${S.p+1} of 4${S.p===TRIP.pick?'. The case likes this one best.':''}`;
- $('#shots').innerHTML=s.shots.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===q.shot}" aria-label="Photo ${i+1}"><img alt="" src="${x.src}"></button>`).join('')+`<span>${s.shots.length} photos here</span>`;
- $('#said').innerHTML='<small>What you said. The story will be about the marked one.</small>'+s.said.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===q.say}">${esc(t)}</button>`).join('');
+ $('#pname').textContent=s.name;$('#when').textContent=S.p===OWN?'It stays in this browser.':`${s.time}, stop ${S.p+1} of 4${S.p===TRIP.pick?'. The case likes this one best.':''}`;
+ $('#shots').innerHTML=s.shots.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===q.shot}" aria-label="Photo ${i+1}"><img alt="" src="${x.src}"></button>`).join('')+(s.shots.length>1?`<span>${s.shots.length} photos here</span>`:'');
+ $('#said').innerHTML=`<small>${S.p===OWN?'What would you say about it? The story will be about the marked one.':'What you said. The story will be about the marked one.'}</small>`+s.said.map((t,i)=>`<button data-i="${i}" aria-pressed="${i===q.say}">${esc(t)}</button>`).join('');
 
  band();pins()}
 // what a slider or a key of the first page changes: the three names, and who of the band is in
-function band(){const q=cur(),P=PIECES[S.p],e=Music.enter(q);[0,1,2].forEach(n=>$(`.nx[data-n="${n}"] span`).textContent=pickName(n));
+function band(){const q=cur(),P=PC(),e=Music.enter(q);[0,1,2].forEach(n=>$(`.nx[data-n="${n}"] span`).textContent=pickName(n));
  const nm={ch:P.chords[1],bs:P.bass[1],bt:P.beat,st:P.extra[1]};$('#in').innerHTML=Object.keys(e).map(k=>`<em class="${isOn(q,k)?'on':''}" style="bottom:${e[k]+7}%">${nm[k]}</em>`).join('')}
 /* one key, one kind of thing: the next instrument, the next way to play along, the next background */
 const KINDS=[()=>Object.keys(LEADS),()=>[0,1,2],()=>{const own=stop().sound;return[own,...Object.keys(SOUNDS).filter(k=>k!==own)]}];
@@ -123,7 +138,7 @@ $('#desk').innerHTML=GR.map((g,n)=>`<div class="grp" data-g="${g}" style="--c:${
 $('#desk').addEventListener('pointerdown',e=>{const g=e.target.closest('.grp');if(g&&S.hand!==g.dataset.g){S.hand=g.dataset.g;tellAll('hand',S.hand);if(!e.target.closest('.chip'))paint()}},true); // a chip repaints on its own click
 $('#desk').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;wake();const q=cur(),g=S.hand=b.closest('.grp').dataset.g,i=b.dataset.i; // from the keyboard no hand has come down on the group before
  if(b.dataset.x==='taps')q.band.taps=[];else if(b.dataset.x==='wash')q.place.wash=null;else{choose(GR.indexOf(g),i);if(!e.detail)$(`.grp[data-g="${g}"] .chip[data-i="${i}"]`)?.focus();return}changed();commit();paint();heard()};
-const names=p=>{const P=PIECES[p],q=S.s[p];return[['tune',LEADS[q.tune.by].name,0],['ch',P.chords[1],1],['bs',P.bass[1],1],['bt',P.beat,1],['st',P.extra[1],1],['place',SOUNDS[q.place.kind].name,2]]};
+const names=p=>{const q=S.s[p],P=PIECES[q.piece];return[['tune',LEADS[q.tune.by].name,0],['ch',P.chords[1],1],['bs',P.bass[1],1],['bt',P.beat,1],['st',P.extra[1],1],['place',SOUNDS[q.place.kind].name,2]]};
 const isOn=(q,k)=>k==='tune'?!q.off.tune:k==='place'?!q.off.place&&q.place.a>3:q.off[k]!=null?!q.off[k]:q.band.a>Music.enter(q)[k]+2;
 function paintMake(){const q=cur(),s=stop(),src=s.shots[q.shot].src,im=$('#pimg');if(im.getAttribute('src')!==src)im.src=src;$('#mname').textContent=s.name;
  $('#lines').innerHTML=`<button class="chip" data-i="photo" aria-pressed="${!q.tune.my}">The edge in the photo</button><button class="chip" data-i="my" aria-pressed="${!!q.tune.my}">Mine</button>`+(q.tune.my&&q.tune.own.some(v=>v==null)?`<button class="chip" data-i="only" aria-pressed="${!!q.tune.only}">Silence the rest</button>`:'');
@@ -131,9 +146,9 @@ function paintMake(){const q=cur(),s=stop(),src=s.shots[q.shot].src,im=$('#pimg'
  const chips=Object.fromEntries(GR.map((g,n)=>[g,KINDS[n]().map(k=>[k,nameOf(n,k).replace('phone',''),k===has(n),n===2&&k===s.sound])]));
  $$('.grp').forEach((e,n)=>{const g=GR[n];e.classList.toggle('on',g===S.hand);e.querySelector('.chips').innerHTML=chips[g].map(([i,t,on,own])=>`<button class="chip${own?' own':''}" data-i="${i}" aria-pressed="${on}"${own?' title="Recorded here" aria-label="'+t+', recorded here"':''}>${t}</button>`).join('')+(g==='band'&&q.band.taps.length?'<button class="chip" data-x="taps" aria-pressed="false">Clear taps</button>':'')+(g==='place'&&q.place.wash?'<button class="chip" data-x="wash" aria-pressed="false">Clear brush</button>':'')});
  $('#photo').style.cursor=S.hand==='band'?'pointer':S.hand==='place'?'ew-resize':'crosshair';ink()}
-$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();const q=cur().tune,i=b.dataset.i;if(i==='only')q.only=q.only?0:1;else if(i==='my'){if(!q.own)return toast('Draw on the photo first');q.my=1}else q.my=0;relay(S.p);changed();commit();paint()};
+$('#lines').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();const q=cur().tune,i=b.dataset.i;if(i==='only')q.only=q.only?0:1;else if(i==='my'){if(!q.own)return toast('Draw on the photo first');q.my=1}else q.my=0;relay(cur());changed();commit();paint()};
 $('#players').onclick=e=>{const b=e.target.closest('button');if(!b)return;wake();const q=cur(),k=b.dataset.k,on=isOn(q,k);if(k==='tune'||k==='place'){if(on)q.off[k]=1;else{delete q.off[k];if(k==='place'&&q.place.a<=3)q.place.a=45}}else q.off[k]=on?1:0;changed();commit();paint();heard()};
-function ink(){const q=cur(),t=q.tune,c=caseLine(S.p),h=S.hand,W=1000,Y=625;let o='';
+function ink(){const q=cur(),t=q.tune,c=caseLine(),h=S.hand,W=1000,Y=625;let o='';
  const wash=brush?brush.cols:q.place.wash;
  if(wash){const m=Draw.MARK[q.place.kind],z=2.5;for(const r of runs(wash,v=>v)){const x=r[0]/COLS*W,w=r.length/COLS*W;let v='';for(let y=60,k=0;y<Y+20;y+=78,k++)for(let a=x-(k%2)*m.step*z/2;a<x+w+m.step*z;a+=m.step*z)v+=`<path d="${m.d}" transform="translate(${a.toFixed(0)} ${y}) scale(${z})"/>`;
   o+=`<clipPath id="cw${r[0]}"><rect x="${x}" y="0" width="${w}" height="${Y}"/></clipPath><g clip-path="url(#cw${r[0]})" opacity="${h==='place'?1:.6}"><rect x="${x}" y="0" width="${w}" height="${Y}" fill="#8CB6D2" opacity=".38"/><g ${NS} stroke="#E9F5FC" stroke-width="2.6" opacity=".85">${v}</g></g>`}}
@@ -141,7 +156,7 @@ function ink(){const q=cur(),t=q.tune,c=caseLine(S.p),h=S.hand,W=1000,Y=625;let 
  if(cd)o+=`<g opacity="${op}"><path d="${cd}" ${NS} stroke="rgba(20,22,16,.6)" stroke-width="7"/><path d="${cd}" ${NS} stroke="#FFF3CF" stroke-width="3.5" stroke-dasharray=".1 8"/></g>`;
  if(own){const d=lineD(own,W,Y);o+=`<g opacity="${op}"><path d="${d}" ${NS} stroke="rgba(20,22,16,.55)" stroke-width="13"/><path d="${d}" ${NS} stroke="#FFD66B" stroke-width="7"/></g>`}
  if(drawing){const d='M'+drawing.pts.map(a=>`${(a[0]*W).toFixed(1)} ${(a[1]*Y).toFixed(1)}`).join('L');o+=`<path d="${d}" ${NS} stroke="rgba(20,22,16,.5)" stroke-width="13"/><path d="${d}" ${NS} stroke="#FFE9A8" stroke-width="7"/>`}
- $('#ink').innerHTML=o;const L=PIECES[S.p].L;
+ $('#ink').innerHTML=o;const L=PC().L;
  $('#dots').innerHTML=q.band.taps.map((a,i)=>`<div class="tap" data-i="${i}" style="left:${(a.s+.5)/L*100}%;top:${a.y*100}%;opacity:${h==='band'?1:.75}"></div>`).join('')+'<div id="bead" style="position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;border:4px solid var(--now);left:-99px"></div>';
  const none=h==='tune'?!own:h==='band'?!q.band.taps.length:!q.place.wash;$('#hint').textContent=!none||drawing||brush?'':h==='tune'?'Draw a line across the photo. That is your tune.':h==='band'?'Tap the photo in time. High, middle and low sound different.':`Brush across the photo where ${SOUNDS[q.place.kind].the} should come forward.`}
 
@@ -153,17 +168,17 @@ function ink(){const q=cur(),t=q.tune,c=caseLine(S.p),h=S.hand,W=1000,Y=625;let 
  d.onpointerdown=e=>{if(id!=null)return;const first=wake();if(!ready(S.p)){grab(need(S.p));if(first)start(0);return toast('Tuning up, one moment')}
   heard();id=e.pointerId;try{d.setPointerCapture(id)}catch(x){}const q=cur(),a=xy(e);
   if(S.hand==='tune'){drawing={pts:[a],cols:Array(COLS).fill(null),last:null,a};paintCols(drawing.cols,a,a);sing(a);mix(true);ink()}
-  else if(S.hand==='band'){const z=a[1]<.33?0:a[1]<.67?1:2;M.drum(['c','w','k'][z],ac.currentTime,.9,M.N.live);const n=now(),L=PIECES[S.p].L;let s=Math.round(n.g/2)*2,skip=n.pass;if(s>=L){s=0;skip=n.pass+1}
+  else if(S.hand==='band'){const z=a[1]<.33?0:a[1]<.67?1:2;M.drum(['c','w','k'][z],ac.currentTime,.9,M.N.live);const n=now(),L=PC().L;let s=Math.round(n.g/2)*2,skip=n.pass;if(s>=L){s=0;skip=n.pass+1}
    q.band.taps=q.band.taps.filter(t=>!(t.s===s&&t.z===z));q.band.taps.push({s,z,y:a[1],skip});if(q.band.taps.length>40)q.band.taps.shift();tellAll('tap',q.band.taps.length);if(q.band.taps.length===1)toast('It loops. Keep tapping');changed();commit();paint()}
   else{const o=q.place.wash?[...q.place.wash]:Array(COLS).fill(0),i=Math.floor(a[0]*COLS);brush={cols:o,a:i,was:o[i],moved:0};ink()}};
- function sing(a){const n=Math.floor(a[0]*32)+'-'+Music.degOf(a[1]);if(n===drawing.last)return;drawing.last=n;const P=PIECES[S.p],q=cur(),L=LEADS[q.tune.by],oct=12*Math.round((L.mid-(P.base+12))/12);M.note(q.tune.by,Music.pitch(P,Music.degOf(a[1])+Math.round((q.tune.b-50)/50*6))+oct,ac.currentTime,.3,L.v*.8,M.N.live,L.pluck?0:.015,.2)}
+ function sing(a){const n=Math.floor(a[0]*32)+'-'+Music.degOf(a[1]);if(n===drawing.last)return;drawing.last=n;const P=PC(),q=cur(),L=LEADS[q.tune.by],oct=12*Math.round((L.mid-(P.base+12))/12);M.note(q.tune.by,Music.pitch(P,Music.degOf(a[1])+Math.round((q.tune.b-50)/50*6))+oct,ac.currentTime,.3,L.v*.8,M.N.live,L.pluck?0:.015,.2)}
  d.onpointermove=e=>{if(e.pointerId!==id)return;for(const c of (e.getCoalescedEvents&&!e.at?e.getCoalescedEvents():[]).concat(e)){const a=xy(c);
    if(drawing){const b=drawing.pts[drawing.pts.length-1];if(Math.hypot(a[0]-b[0],a[1]-b[1])<.002)continue;paintCols(drawing.cols,b,a);drawing.pts.push(a)}
    if(brush){const i=Math.floor(a[0]*COLS),[l,r]=i<brush.a?[i,brush.a]:[brush.a,i];if(r-l>2)brush.moved=1;if(brush.moved)for(let k=l;k<=r;k++)brush.cols[k]=1}}
   if(drawing)sing(xy(e));ink()};
  d.onpointerup=d.onpointercancel=e=>{if(e.pointerId!==id)return;id=null;const q=cur();
-  if(drawing){const c=drawing.cols;if(c.filter(v=>v!=null).length<3){const i=Math.floor(drawing.a[0]*COLS),w=COLS/(PIECES[S.p].L/2),k=Math.floor(i/w)*w;for(let j=Math.floor(k);j<k+w&&j<COLS;j++)c[j]=drawing.a[1]}
-   const s=Music.smooth(c),o=q.tune.my&&q.tune.own||Array(COLS).fill(null),first=!q.tune.my;q.tune.my=1;q.tune.own=close(o.map((v,i)=>s[i]!=null?s[i]:v));delete q.off.tune;drawing=null;relay(S.p);tellAll('drew');if(first)toast('That is your tune now')}
+  if(drawing){const c=drawing.cols;if(c.filter(v=>v!=null).length<3){const i=Math.floor(drawing.a[0]*COLS),w=COLS/(PC().L/2),k=Math.floor(i/w)*w;for(let j=Math.floor(k);j<k+w&&j<COLS;j++)c[j]=drawing.a[1]}
+   const s=Music.smooth(c),o=q.tune.my&&q.tune.own||Array(COLS).fill(null),first=!q.tune.my;q.tune.my=1;q.tune.own=close(o.map((v,i)=>s[i]!=null?s[i]:v));delete q.off.tune;drawing=null;relay(cur());tellAll('drew');if(first)toast('That is your tune now')}
   if(brush){if(!brush.moved){let i=brush.a;if(brush.was){let l=i,r=i;while(l>0&&brush.cols[l-1])l--;while(r<COLS-1&&brush.cols[r+1])r++;for(let k=l;k<=r;k++)brush.cols[k]=0}else for(let k=Math.max(0,i-6);k<=Math.min(COLS-1,i+6);k++)brush.cols[k]=1}q.place.wash=brush.cols.some(Boolean)?brush.cols:null;brush=null;tellAll('brush')}
   changed();commit();paint()}}
 
@@ -177,19 +192,21 @@ async function write(p,h,again){const q=S.s[p],st=STOPS[p],old=q.story;
  const ask=await Promise.race([sampleP,new Promise(r=>setTimeout(()=>r(null),7000))]);if(!ask)return plain();
  try{const d=Story.clean(await ask.json(Story.prompt(st,st.said[q.say],h,again&&old?old.panels.map(x=>x.line).join(' / '):''),{cache:false}),st,h);if(d)return{...d,by:'claude'}}catch(e){console.warn('no story from Claude:',e&&e.code)}
  return plain()}
+const arts={};async function art(p,v){const t=STOPS[p];if(t.ready){await t.ready;return t.art[v]||t.art.wide}
+ const src=`i_${LET[p]}_${v}.png`;return arts[src]||(arts[src]=(async()=>{const im=await pic(src),c=Paper.canvas(1228,608),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,1228,608).data,r=new Uint8Array(1228*608);for(let n=0;n<r.length;n++)r[n]=d[n*4];return r})().catch(e=>{delete arts[src];throw e}))}
 const pics={},pic=src=>pics[src]||(pics[src]=(async()=>{const im=new Image();im.src=src;await im.decode();return im})().catch(e=>{delete pics[src];throw e}));
-function hear(again){const p=S.p,q=cur(),s=sig(),job=++Tell.job;Tell.h=Story.listen(p,q);Tell.state='hear';Tell.part=-1;Tell.story=null;Tell.run=null;
- for(const v in stop().views)pic(`i_${LET[p]}_${v}.png`).catch(()=>0); // the drawings, while it listens
+function hear(again){const p=S.p,q=cur(),s=sig(),job=++Tell.job;Tell.h=Story.listen(q.piece,q);Tell.state='hear';Tell.part=-1;Tell.story=null;Tell.run=null;
+ if(p!==OWN)for(const v in stop().views)pic(`i_${LET[p]}_${v}.png`).catch(()=>0); // the drawings, while it listens
  const e=$('#ear'),c=q.tune.line,d=lineD(c,1000,625);e.innerHTML=`<img alt="" src="${stop().shots[q.shot].src}"><svg viewBox="0 0 1000 625" preserveAspectRatio="xMidYMid slice"><path d="${d}" ${NS} stroke="rgba(255,255,255,.3)" stroke-width="5"/><clipPath id="earc"><rect id="earr" x="0" y="0" width="0" height="625"/></clipPath><path clip-path="url(#earc)" d="${d}" ${NS} stroke="#FFD66B" stroke-width="7"/></svg><h1>The case is listening<small>${Tell.h.pace}, ${Tell.h.light}, ${Tell.h.far}</small></h1><div class="heard">${Tell.h.parts.map(x=>`<p>${esc(x.words)}</p>`).join('')}</div><button id="skip" hidden>Use the simple version</button>`;
  e.hidden=false;$('#skip').onclick=()=>{if(Tell.job===job)Tell.story=q.story={...Story.simple(stop(),Tell.h,q.say),by:'simple',sig:s}};
  setTimeout(()=>{const b=$('#skip');if(b&&Tell.job===job&&!Tell.story)b.hidden=false},9000);
  start(0,'hear');paint();
  write(p,Tell.h,again).then(r=>{if(Tell.job!==job)return;r.sig=s;S.s[p].story=r;Tell.story=r})}
-function perform(i=0){tellAll('perform',Tell.state);const q=cur();Tell.job++;Tell.story=q.story;Tell.h=Story.listen(S.p,q);start(0,'tell');T.pass=i;showTell(i)}
+function perform(i=0){tellAll('perform',Tell.state);const q=cur();Tell.job++;Tell.story=q.story;Tell.h=Story.listen(q.piece,q);start(0,'tell');T.pass=i;showTell(i)}
 
 /* the paper: at first it holds only the line. The case draws around it, page by page */
 const scentOf=x=>SCENTS.find(s=>s.id===x.scent);
-function showTell(first=0){const y=Tell.story,q=cur(),made=Tell.made=(Tell.made||0)+1,L=PIECES[S.p].L,rd=Tell.rd=Paper.road(q.tune.line,q.tune.mine),pl=Tell.pl=y.panels.map((x,i)=>Paper.place(rd,x,i));
+function showTell(first=0){const y=Tell.story,q=cur(),made=Tell.made=(Tell.made||0)+1,L=PC().L,rd=Tell.rd=Paper.road(q.tune.line,q.tune.mine),pl=Tell.pl=y.panels.map((x,i)=>Paper.place(rd,x,i));
  Tell.state='tell';Tell.part=-1;Tell.run=null;Tell.ends=null;slip();$('#ear').hidden=true;$('#run').hidden=$('#zn').hidden=true;$('#strip').hidden=false;$('#ttl').textContent=y.title;$('#felt').textContent=`You said: \u201c${stop().said[q.say]}\u201d`;
  $('#strip').innerHTML=[0,1,2,3,4,5].map(i=>{const x=y.panels[i-1],k=x&&scentOf(x),f=x&&Paper.fit(x.line,k&&k.name);return`<div class="pg" data-i="${i-1}" style="left:${i*61.4}em">${x?`<canvas width="1228" height="608"></canvas><p>${f.lines.map(l=>`<span style="font-size:${f.z/10}em">${esc(l)}</span>`).join('')}</p><em class="nm" style="--l:${f.lines.length};--z:${f.z}">${scentOf(x)?`<svg viewBox="0 0 22 20"><path d="M3 18q-5 -4 0 -8t0 -8M11 18q-5 -4 0 -8t0 -8M19 18q-5 -4 0 -8t0 -8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>${scentOf(x).name}`:''}</em>`:''}</div>`}).join('')
   +`<svg id="road" viewBox="0 0 ${Paper.LEN} ${Paper.A}" aria-hidden="true">${Paper.marks(rd,q,L)}</svg>`
@@ -200,9 +217,9 @@ function showTell(first=0){const y=Tell.story,q=cur(),made=Tell.made=(Tell.made|
  Tell.pg=[...$$('.pg canvas')].map(c=>{const g=c.getContext('2d');return{g,im:g.createImageData(1228,608),t:null,was:-1,t0:null}});Tell.act={you:{x:-60,to:-60,pose:'',f:1,s:Paper.ME},case:{x:-150,to:-150,pose:'',f:1,s:Paper.ME}};Tell.here=false;
  fitTable();cam(first,false);part(first);paint();
  (async()=>{ // one drawing at a time, so the sound keeps its time
-  await Paper.fonts();const s=stop(),photo=await pic(s.shots[q.shot].src),o={photo,line:q.tune.line,mine:q.tune.mine,title:y.title,sub:`${s.name}, ${s.time}`,said:s.said[q.say],felt:y.felt,taps:q.band.taps.length,wash:!!q.place.wash,kind:q.place.kind,short:SOUNDS[q.place.kind].the};if(Tell.made!==made)return;
+  await Paper.fonts();const s=stop(),photo=await pic(s.shots[q.shot].src),o={photo,line:q.tune.line,mine:q.tune.mine,title:y.title,sub:s.time?`${s.name}, ${s.time}`:s.name,said:s.said[q.say],felt:y.felt,taps:q.band.taps.length,wash:!!q.place.wash,kind:q.place.kind,short:SOUNDS[q.place.kind].the};if(Tell.made!==made)return;
   const e=$$('.pg');e[0].replaceChildren(Paper.cover(2,o));
-  for(let k=0;k<4;k++){const i=(first+k)%4,im=await pic(`i_${LET[S.p]}_${y.panels[i].view}.png`);if(Tell.made!==made)return;const c=Paper.canvas(1228,608),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,1228,608).data,r=new Uint8Array(1228*608);for(let n=0;n<r.length;n++)r[n]=d[n*4];Tell.pg[i].grown=Paper.grow(r,rd,i,pl[i].boxes);Tell.pg[i].t=Tell.pg[i].grown.big;await new Promise(r=>setTimeout(r,30))}
+  for(let k=0;k<4;k++){const i=(first+k)%4,r=await art(S.p,y.panels[i].view);if(Tell.made!==made)return;Tell.pg[i].grown=Paper.grow(r,rd,i,pl[i].boxes);Tell.pg[i].t=Tell.pg[i].grown.big;await new Promise(r=>setTimeout(r,30))}
   Tell.ends=[Paper.cover(1,o),Paper.back(1,o)];e[5].replaceChildren(Paper.back(2,o))})().catch(e=>console.warn('drawing',e))}
 function fitTable(){const e=$('#table'),r={width:e.clientWidth,height:e.clientHeight};if(!r.width)return;V.w=r.width;V.h=r.height;V.u=Math.min(r.width*.77/614,r.height*.95/384);$('#strip').style.fontSize=V.u*10+'px';cam(V.i,false);if(Tell.state==='done')fold(Tell.fold)}
 function cam(i,slow=true){V.i=i;const e=$('#strip'),all=i==='all',s=all?Math.min(1,V.w/(2540*V.u)):1,x=all?(V.w-3684*V.u*s)/2:V.w/2-(i+.5)*614*V.u;if(!slow){e.style.transition='none';void e.offsetWidth}e.style.transform=`translate(${x}px,${(V.h-384*V.u*s)/2}px) scale(${s})`;if(!slow){void e.offsetWidth;e.style.transition=''}}
@@ -228,10 +245,10 @@ $('#strip').onclick=e=>{const p=e.target.closest('.pg');if(p&&p.dataset.i>=0&&p.
 /* it prints: the tune once through, and the paper runs out of the case at the speed of the music. Whatever the sliders say, the paper keeps */
 async function print(){if(!/tell|ready|done/.test(Tell.state))return;tellAll('print');const job=++Tell.job,q=cur(),y=Tell.story;free();T.on=false;T.marks=[];M&&M.cut();puff(-1);if(M)M.N.place.gain.setTargetAtTime(0,ac.currentTime,.1);Tell.state='print';Tell.part=5;for(const k in Tell.act)Tell.act[k].show=false;paint();
  for(let n=0;n<100&&!(Tell.ends&&Tell.pg.every(g=>g.grown));n++)await new Promise(r=>setTimeout(r,60));
- const run=await Paper.press({rd:Tell.rd,q,L:PIECES[S.p].L,panels:y.panels,places:Tell.pl,scents:y.panels.map(scentOf),grown:Tell.pg.map(g=>g.grown),cover:Tell.ends[0],back:Tell.ends[1]});if(Tell.job!==job)return;
+ const run=await Paper.press({rd:Tell.rd,q,L:PC().L,panels:y.panels,places:Tell.pl,scents:y.panels.map(scentOf),grown:Tell.pg.map(g=>g.grown),cover:Tell.ends[0],back:Tell.ends[1]});if(Tell.job!==job)return;
  Tell.run=run;run.phase='cover';run.t0=vt;$('#strip').hidden=$('#zn').hidden=true;const r=$('#run');r.querySelector('canvas')?.remove();r.prepend(run.cv);r.hidden=false}
 function runs3(t){const r=Tell.run;let x=r.x;if(r.phase==='cover'){x=614*clamp((t-r.t0)/1500,0,1);if(x>=614){r.phase='tune';start(0,'print')}}
- else if(r.phase==='tune')x=614+(T.on||T.marks.length?now().g/PIECES[S.p].L*Paper.LEN:0);
+ else if(r.phase==='tune')x=614+(T.on||T.marks.length?now().g/PC().L*Paper.LEN:0);
  else if(r.phase==='back'){x=3070+614*clamp((t-r.t0)/1400,0,1);if(x>=3684&&!r.cut){r.cut=1;setTimeout(()=>{if(Tell.run===r)done()},900)}}
  if(r.phase==='tune'&&x<r.x)x=r.x;r.to(x,S.out.c/100,S.out.b/100,S.out.a/100);
  const s=Math.min(V.h*.74/384,V.w*.62/614),X=V.w*.8,Y=(V.h-384*s)/2,c=r.cv;c.style.width=3684*s+'px';c.style.height=384*s+'px';c.style.setProperty('--n',r.x*s+'px');c.style.transform=`translate(${X-r.x*s-(r.cut?clamp((t-r.t0-1400)/700,0,1)*60:0)}px,${Y}px)`;
@@ -320,20 +337,20 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function sheet(t,d){const st=Tell.state,rd=Tell.rd,u=V.u;
  if(st==='tell'||st==='ready'){const see=S.out.c/100;let n=0;
   Tell.pg.forEach((g,i)=>{if(!g.t)return;const k=g.t0==null?0:clamp((t-g.t0-700)/4600,0,1),v=see*(1-Math.pow(1-k,2.2));if(Math.abs(v-g.was)>.004||(v!==g.was&&(k===1||!v))){if(n++>1&&st==='tell')return;g.was=v;Paper.inkIn(g.g,g.im,g.t,v)}});
-  const A=Tell.act,P=PIECES[S.p],beat=P.bar===12?6:4,b=T.on?now().g%beat/beat:1,i=Tell.part;let gone=0;
+  const A=Tell.act,P=PC(),beat=P.bar===12?6:4,b=T.on?now().g%beat/beat:1,i=Tell.part;let gone=0;
   for(const k of ['you','case']){const m=A[k],e=$('#a-'+k);if(!e)return;const mv=m.show&&m.x<m.to;
    if(mv){const s=(rd.at(Math.max(0,m.x)+6)-rd.at(Math.max(0,m.x)-6))/12;m.x=Math.min(m.to,m.x+d*(m.pose==='run'?.42:.3)/Math.sqrt(1+s*s));if(m.x<m.to)gone=1}
    const x=m.x,on=i<4&&Tell.here&&m.end,y=on?m.end.y:rd.top(Math.max(0,x),6)-4,j=(mv?Math.abs(Math.sin(t/(k==='you'?95:70)))*7:0)+(k==='case'&&t-Tell.hop<260?Math.sin((t-Tell.hop)/260*Math.PI)*20:0);
    e.style.transform=`translate(${x*u}px,${(y-j)*u}px) rotate(${mv?Math.sin(t/(k==='you'?95:70))*2.5:0}deg) scale(${on?m.f*m.s:Paper.ME},${(on?m.s:Paper.ME)*(on&&!still?1-.035*Math.exp(-b*5):1)})`;e.style.opacity=m.show&&see>.04?1:0}
   if(st==='tell'&&i>=0&&i<4&&!Tell.here&&!gone)arrive();
-  const dot=$('#dot');if(dot){const x=now().g/PIECES[S.p].L*Paper.LEN;dot.style.opacity=T.on&&rd.kind(x)?1:0;dot.style.transform=`translate(${x*u}px,${rd.at(x)*u}px)`}}
+  const dot=$('#dot');if(dot){const x=now().g/PC().L*Paper.LEN;dot.style.opacity=T.on&&rd.kind(x)?1:0;dot.style.transform=`translate(${x*u}px,${rd.at(x)*u}px)`}}
  if(st==='print'&&Tell.run)runs3(t);
  if(st==='done'&&t>Tell.wait){const g=Tell.to-Tell.fold;if(Math.abs(g)>.001){Tell.fold+=Math.sign(g)*Math.min(Math.abs(g),d*.00055,.004+Math.abs(g)*.12);fold(Tell.fold)}else if(Tell.auto===1){Tell.auto=2;Tell.to=.34;Tell.wait=t+900}}}
 
 /* ---------- every frame ---------- */
 let t0=performance.now(),fr=[],dt=0;const lb=document.createElement('div');lb.style.cssText='position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:#fff;border:4px solid var(--now);left:-99px';$('#shot').append(lb);
 const yAt=x=>{const l=cur().tune.line,i=Math.floor(x*COLS);return l&&l[clamp(i,0,COLS-1)]};
-function frame(t){const step=t-t0;if(!T.held)vt+=step;fr.push(step);t0=t;if(fr.length>90)fr.shift();const P=PIECES[S.p];
+function frame(t){const step=t-t0;if(!T.held)vt+=step;fr.push(step);t0=t;if(fr.length>90)fr.shift();const P=PC();
  if(S.step==='look'&&wl.L&&Math.abs(wl.to-wl.d)>.5){wl.d+=(wl.to-wl.d)*.075+Math.sign(wl.to-wl.d)*.8;if(Math.abs(wl.to-wl.d)<=1.2)wl.d=wl.to;walker()}
  if(ac){const ct=ac.currentTime-lat();while(T.log.length&&T.log[0].t<=ct){const e=T.log.shift();
    if(e.k==='begin'){if(S.step==='tell'&&Tell.state==='hear')showTell()}
@@ -348,13 +365,12 @@ function frame(t){const step=t-t0;if(!T.held)vt+=step;fr.push(step);t0=t;if(fr.l
   if(S.step==='tell'&&Tell.state==='hear'){const r=$('#earr');if(r)r.setAttribute('width',now().pass?1000:x*1000)}}
  if(S.step==='tell'&&Tell.rd)sheet(vt,T.held?0:Math.min(60,step||16));
  }
-STOPS.forEach((_,i)=>relay(i)); // the lines exist before anything is drawn; the viewer may start the page a moment later
 const ro=new ResizeObserver(()=>{if(S.step==='look')buildMap();if(S.step==='tell')fitTable()});ro.observe($('#walk'));ro.observe($('#table'));
 
-window.__fc={get S(){return S},T,Tell,toggle,pause,resume,get M(){return M},get ac(){return ac},now,notes,ready,go,hear,perform,print,whole,jump,fold,H,SCENTS,Paper,start,wake,mix,paint,heard,commit,key,turn,press,get,set,ctx,DIALS,isOn,names,
- face:()=>S.step==='tell'&&FT[Tell.state]||FACE[S.step],pick:n=>pickName(n).replace('phone',''),kc:i=>S.step==='make'?KC[GR.indexOf(ctx())]:S.step==='look'?KC[i]:'#8FA35F',running,get vt(){return vt},get solo(){return solo},hand:$('#photo'),drop(){drawing=brush=null;if(S.step==='make'&&M)mix(true);if(S.step==='make')ink()},hush(){T.on=false;T.marks=[];if(M)M.cut();paintPlay()},steps:()=>PIECES[S.p].L,bpm:()=>Music.bpmOf(S.p,cur()),all:()=>[...Object.keys(SOUNDS).map(k=>'p_'+k),...Object.keys(Music.SETS)].every(n=>ok[n]),beats(){const L=PIECES[S.p].L,b=PIECES[S.p].bar===12?6:4;return[[0,.8],[b,.5],[b*2,.8],[b*3-2,.5],[b*3,.2]].filter(x=>x[0]<L)},fresh(){S=fresh();STOPS.forEach((_,i)=>relay(i));H.forEach(h=>{h.l=[];h.i=-1});Tell.job++;Tell.state='none';Tell.run=null;wl.to=wl.d=stops[0]||0;$('#ear').hidden=true;paint();commit();buildMap()},set S_(v){S=v}};
+window.__fc={get S(){return S},T,Tell,toggle,pause,resume,get M(){return M},get ac(){return ac},now,notes,ready,go,hear,perform,print,whole,jump,fold,visit,own,SCENTS,Paper,start,wake,mix,paint,heard,commit,key,turn,press,get,set,ctx,DIALS,isOn,names,
+ face:()=>S.step==='tell'&&FT[Tell.state]||FACE[S.step],pick:n=>pickName(n).replace('phone',''),kc:i=>S.step==='make'?KC[GR.indexOf(ctx())]:S.step==='look'?KC[i]:'#8FA35F',running,get vt(){return vt},get solo(){return solo},hand:$('#photo'),drop(){drawing=brush=null;if(S.step==='make'&&M)mix(true);if(S.step==='make')ink()},hush(){T.on=false;T.marks=[];if(M)M.cut();paintPlay()},steps:()=>PC().L,bpm:()=>Music.bpmOf(pc(),cur()),all:()=>[...Object.keys(SOUNDS).map(k=>'p_'+k),...Object.keys(Music.SETS)].every(n=>ok[n]),beats(){const L=PC().L,b=PC().bar===12?6:4;return[[0,.8],[b,.5],[b*2,.8],[b*3-2,.5],[b*3,.2]].filter(x=>x[0]<L)},fresh(){STOPS.length=OWN;own.at=null;S=fresh();Tell.job++;Tell.state='none';Tell.run=null;wl.to=wl.d=stops[0]||0;$('#ear').hidden=true;paint();commit();buildMap()},set S_(v){S=v}};
 const hot=null;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));
-const boot=d=>{try{if(d&&d.S&&d.S.v===8)S=d.S}catch(e){}if(S.step==='tell')S.step='make';STOPS.forEach((_,i)=>relay(i));paint();commit();buildMap();window.__fc.frame=frame;tellAll('ready')};
+const boot=()=>{paint();commit();buildMap();window.__fc.frame=frame;tellAll('ready')};
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
 }

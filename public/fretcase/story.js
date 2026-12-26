@@ -69,7 +69,21 @@ const BOOK={
   {title:'Some for later',panels:[J('The river was very quiet.','wide','sit','sit',{thing:'boat'}),J('The case packed some for later.','deck','stand','open',{fc:1,fy:1,scent:'sea',why:'river, and nobody talking'}),J('It was heavier than it looked.','curve','carry','none')],
    up:J('At home we let it out.','old','wow','open',{thing:'gull',scent:'sea',why:'it came with the gull'}),
    down:J('We opened it at bedtime.','arch','sleep','open',{order:'cy',sky:'moon',scent:'sea',why:'the river, all night'}),
-   level:J('The neighbours came to complain.','arch','shrug','shh',{order:'tcy',thing:'queue',scent:'coffee',why:'they brought their cups'})}]};
+   level:J('The neighbours came to complain.','arch','shrug','shh',{order:'tcy',thing:'queue',scent:'coffee',why:'they brought their cups'})}],
+ // for a photo of one's own, whatever is in it
+ own:[
+  {title:'Past it',panels:[J('I nearly walked past it.','wide','point','stand'),J('The case tried walking past it.','close1','stand','walk'),J('Then it came back and tried again.','close2','sit','run',{order:'cy'})],
+   up:J('By six there was a queue.','close3','shrug','proud',{order:'yct',thing:'queue',scent:'coffee',why:'somebody had started selling it'}),
+   down:J('The last time, it stayed.','close4','sit','sit',{sky:'moon',scent:'smoke',why:'an evening, not far off'}),
+   level:J('It can be done, it says. Just about.','close3','think','duty',{order:'cy',scent:'coffee',why:'after the ninth time round'})},
+  {title:'One more',panels:[J('I took one more picture.','wide','point','stand',{order:'cy'}),J('The case wanted to be in it.','close1','point','proud'),J('Then in the next one. And the next.','close2','stand','jump',{order:'cy'})],
+   up:J('Then everybody did.','close3','wow','proud',{order:'yct',thing:'crowd',scent:'coffee',why:'they made an afternoon of it'}),
+   down:J('In the last one it is asleep.','close4','sit','sleep',{sky:'moon',scent:'smoke',why:'the day, cooling down'}),
+   level:J('None of them shows the view.','close3','shrug','stand',{order:'cy',near:1,scent:'coffee',why:'my other hand was busy'})},
+  {title:'For scale',panels:[J('It looked bigger on the day.','wide','think','look'),J('The case stood in front, for scale.','close1','stand','proud',{order:'cy'}),J('Then it made itself smaller.','close2','shrug','sit',{order:'cy'})],
+   up:J('Then it asked a whale.','close3','wow','point',{order:'yct',thing:'whale',scent:'sea',why:'it came straight from work'}),
+   down:J('I said it was big enough.','close4','sit','sit',{sky:'moon',scent:'smoke',why:'somebody lit a fire near there'}),
+   level:J('It is four cases high.','close3','stand','point',{order:'ytc',thing:'sign',sign:'4 CASES',scent:'coffee',why:'measuring is thirsty work'})}]};
 function simple(stop,h,say=0,turn=0){
  const B=BOOK[stop.id][say]||BOOK[stop.id][0],E=['up','down','level'],end=E[(E.indexOf(h.end)+turn)%3],own={rain:'rain',birds:'flock',wind:'wind'}[h.kind];
  const panels=[...B.panels,B[end]].map((x,i)=>({...x,line:h.parts[i].shape==='gap'&&i<3?'':x.line,sky:x.sky==='none'&&own&&h.parts[i].wash?own:x.sky}));

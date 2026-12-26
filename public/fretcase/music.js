@@ -1,5 +1,5 @@
 /* FretCase, the sound.
-   Four small pieces, one for each place. A piece is four bars long and loops.
+   Twelve small pieces: one for each of the four places of the prototype, and eight in common styles, from pop to disco. A piece is four bars long and loops.
    The line on the photo is the tune: left to right is time, low to high is pitch.
    Every note is played when its moment comes, so a slider is heard at once. Only the background is a recording. */
 const Music=(()=>{
@@ -36,11 +36,19 @@ const SOUNDS={wind:{name:'Wind',the:'the wind'},people:{name:'People',the:'the p
    As a beat: short and hard, on the beat, the drum first.
    In the patterns one character is a sixteenth.
    chords: 0-5 one note of the chord, * strum, + the upper notes, # held, ! open fifth
-   bass: R root, 5 fifth, 8 octave · beat: 1-9 how hard */
+   bass: R root, 3 third, 5 fifth, 8 octave, a a step before the next root · beat: 1-9 how hard */
 const WAYS=['All along','In gaps','As a beat'];
 const ST={
  held16:{ch:['#...............','#.......#.......','#.......+...+...','#...+...#...+...'],bs:['R...............','R.......R.......','R.......5...R...']},
  picked16:{ch:['0.......3.......','0...2...3...2...','0.2.3.4.3.2.3.2.','0232432302324323'],bs:['R...............','R.......5.......','R.....R.5.....R.']},
+ strum16:{ch:['*...............','*.......*.....+.','*...*.+...+.*.+.','*.+.*.++..+.*.++'],bs:['R...............','R.....R.R.......','R.....R.R...5.R.']},
+ ballad16:{ch:['#...............','0...2...4...2...','0.2.4.3.5.3.4.2.','0.2345430.234543'],bs:['R...............','R.......5.......','R.....R.8...5...']},
+ travis16:{ch:['0.......2.......','0...3...1...3...','0.3.1.4.0.5.1.3.','0.3514.30.5314.3'],bs:['R...............','R.......5.......','R...5...R...5...']},
+ lofi16:{ch:['#...............','#.......+.......','#.....+...#.....','#..+..+...#..+..'],bs:['R...............','R.........R.....','R.....5...R..8..']},
+ bossa16:{ch:['#.......#.......','#.....#...#.....','#..#..#...#..#..','#.+#.+#.+.#.+#.+'],bs:['R.......5.......','R...5...R...5...','R..55..RR..55..R']},
+ waltz12:{ch:['..#.....#...','..#.#...#.#.','..#.#.0.#.#.','0.#.#.2.#.#+'],bs:['R...........','R.....5.....','R.....5...R.']},
+ swing16:{ch:['#...............','#.....#.........','#.....#...#.....','..#...#...#...#.'],bs:['R.......5.......','R...5...8...5...','R...3...5...a...']},
+ disco16:{ch:['....+.......+...','..+...+...+...+.','..++..+...++..+.','+.++.++.+.++.++.'],bs:['R.......R.......','R...8...R...8...','R.8.R.8.R.8.R.8.']},
  water16:{ch:['0...2...4.......','0.2.4...5...4...','0.2.4.5.4.2.4.2.','0245424502454245'],bs:['R...............','R.........5.....','R.....5...R.....']},
  roll12:{ch:['0.....3.....','0.2.3.4.....','0.2.3.4.3.2.','023432023432'],bs:['R...........','R.....5.....','R...R.5...R.']},
  beat16:{ch:['#...#...#...#...','#..#..#.#..#..#.','#.##.##.#.##.##.','#.##.#####.#.##.'],bs:['R.......R.......','R..R..5.R..R..5.','R.RR.R5.R.RR.R8.']},
@@ -48,7 +56,11 @@ const ST={
 /* the drums of the beat; x is the piece's own voice */
 const HARD={16:[{k:'9.......8.......',x:'....8.......8...'},{k:'......6...6.....',h:'4.5.4.5.4.5.4.5.'},{x:'...3..4....3..45'}],12:[{x:'9.....7.....'},{x:'....5.....5.',b:'..4...4.4...'},{x:'...4.....4.4'}]};
 
-/* ---------- the four pieces ---------- */
+/* ---------- the twelve pieces ----------
+   0 to 3 belong to the four places of the prototype, 4 to 11 are common styles for any photo.
+   home: the chord it ends on, bright and dark, where that is not the first one
+   swing: how late the off-beats come, in sixteenths. every: which ones, the sixteenths or the eighths
+   clip: the longest a chord may ring, in seconds */
 const ch=(bass,...n)=>({b:bass,n,pc:new Set(n.map(x=>x%12))});
 const PIECES=[
  {id:'stadium',bpm:72,bar:16,base:55,steps:[0,2,5,7,9],feel:'even',
@@ -82,8 +94,99 @@ const PIECES=[
   along:'water16',hit:'b',
   kit:[{b:'3.......3.......'},{b:'3...4...3...4...',k:'5...............'},{b:'3.243.243.243.24',k:'5.........4.....'}],
   mix:{tune:.95,ch:.78,bs:.72,bt:.98,st:.44,place:1},
-  base9:{tune:{a:50,b:54,c:70,by:'flute'},band:{a:80,b:54,c:50},place:{a:48,b:86,c:46}}}];
+  base9:{tune:{a:50,b:54,c:70,by:'flute'},band:{a:80,b:54,c:50},place:{a:48,b:86,c:46}}},
+ {id:'pop',bpm:100,bar:16,base:62,steps:[0,2,4,7,9],feel:'push',
+  bright:[ch(43,43,50,55,59,62,67),ch(45,45,52,57,61,64,69),ch(42,42,49,54,57,61,66),ch(35,47,54,59,62,66,71)],
+  dark:[ch(35,47,54,59,62,66,71),ch(43,43,50,55,59,62,67),ch(40,40,52,55,59,64,67),ch(42,42,49,54,57,61,66)],
+  home:[ch(38,50,57,62,66,69,74),ch(35,47,54,59,62,66,71)],
+  chords:['gtr','Guitar'],bass:['ebass','Bass'],beat:'Drums',extra:['cello','Strings'],
+  along:'strum16',hit:'c',
+  kit:[{k:'7...............',c:'........5.......'},{k:'7.......7.......',c:'....6.......6...'},{k:'7.....4.7.4.....',c:'....7.......7...',h:'4.3.4.3.4.3.4.32'}],
+  mix:{tune:.95,ch:.6,bs:.8,bt:.8,st:.34,place:1.1},
+  base9:{tune:{a:56,b:50,c:46,by:'piano'},band:{a:88,b:60,c:50},place:{a:48,b:74,c:26}}},
+ {id:'ballad',bpm:72,bar:16,base:53,steps:[0,2,4,7,9],feel:'even',
+  bright:[ch(41,53,57,60,65,69,72),ch(38,50,57,62,65,69,74),ch(34,46,53,58,62,65,70),ch(36,48,55,60,64,67,72)],
+  dark:[ch(38,50,57,62,65,69,74),ch(34,46,53,58,62,65,70),ch(43,43,50,55,58,62,67),ch(33,45,52,57,60,64,69)],
+  chords:['piano','Piano'],bass:['ebass','Bass'],beat:'Soft drums',extra:['organ','Organ'],
+  along:'ballad16',hit:'w',
+  kit:[{k:'6.......4.......'},{k:'6.......4.......',w:'....5.......5...'},{k:'6.....3.5.......',w:'....5.......5...',h:'3.2.3.2.3.2.3.2.'}],
+  mix:{tune:.95,ch:.96,bs:.78,bt:.85,st:.4,place:1.05},
+  base9:{tune:{a:46,b:46,c:80,by:'cello'},band:{a:84,b:56,c:50},place:{a:46,b:60,c:58}}},
+ {id:'folk',bpm:96,bar:16,base:64,steps:[0,2,4,7,9],feel:'even',
+  bright:[ch(40,40,47,52,56,59,64),ch(33,45,52,57,61,64,69),ch(40,40,47,52,56,59,64),ch(35,47,54,59,63,66,71)],
+  dark:[ch(37,49,52,56,61,64,68),ch(33,45,52,57,61,64,69),ch(42,42,49,54,57,61,66),ch(44,44,51,56,59,63,68)],
+  chords:['gtr','Guitar'],bass:['cbass','Bass'],beat:'Taps',extra:['cello','Strings'],
+  along:'travis16',hit:'w',
+  kit:[{k:'5...............'},{k:'5.......5.......',w:'....4.......4...'},{k:'5.......5.......',w:'....4.......4.2.',h:'..3...3...3...3.'}],
+  mix:{tune:1.1,ch:.78,bs:.7,bt:.8,st:.34,place:1.1},
+  base9:{tune:{a:54,b:44,c:58,by:'flute'},band:{a:84,b:60,c:50},place:{a:44,b:80,c:34}}},
+ {id:'lofi',bpm:78,bar:16,base:63,steps:[0,2,4,7,9],feel:'push',swing:.24,every:'16',
+  bright:[ch(32,44,51,55,60,63,67),ch(31,43,50,53,58,62,65),ch(36,48,55,58,63,67,70),ch(39,46,51,55,58,62,67)],
+  dark:[ch(36,48,55,58,63,67,70),ch(32,44,51,55,60,63,67),ch(29,41,48,51,56,60,63),ch(31,43,50,53,58,62,65)],
+  home:[ch(39,46,51,55,58,62,67),ch(36,48,55,58,63,67,70)],
+  chords:['piano','Keys'],bass:['ebass','Bass'],beat:'Drums',extra:['organ','Organ'],
+  along:'lofi16',hit:'w',
+  kit:[{k:'7.........5.....'},{k:'7.........5.....',c:'....5.......5...'},{k:'7..3......5.....',c:'....5.......5...',h:'4.3.4.324.3.4.32'}],
+  mix:{tune:1.12,ch:.86,bs:.82,bt:.82,st:.38,place:1.05},
+  base9:{tune:{a:44,b:40,c:54,by:'xyl'},band:{a:88,b:60,c:50},place:{a:56,b:50,c:44}}},
+ {id:'bossa',bpm:74,bar:16,base:65,steps:[0,2,4,7,9],feel:'push',
+  bright:[ch(41,41,48,52,57,60,64),ch(38,45,50,57,60,65,69),ch(43,43,50,53,58,62,65),ch(36,48,52,58,62,64,67)],
+  dark:[ch(38,45,50,57,60,65,69),ch(43,43,50,53,58,62,65),ch(34,46,53,57,62,65,69),ch(33,45,52,55,60,64,67)],
+  chords:['gtr','Guitar'],bass:['cbass','Bass'],beat:'Shaker',extra:['cello','Strings'],
+  along:'bossa16',hit:'w',clip:.5,
+  kit:[{h:'3.3.3.3.3.3.3.3.'},{h:'3.3.3.3.3.3.3.3.',w:'5..5..5...5..5..'},{h:'4232423242324232',w:'5..5..5...5..5..',k:'4..34..34..34..3'}],
+  mix:{tune:1.05,ch:.72,bs:.78,bt:.72,st:.36,place:1.05},
+  base9:{tune:{a:58,b:42,c:56,by:'flute'},band:{a:86,b:60,c:50},place:{a:46,b:78,c:30}}},
+ {id:'waltz',bpm:66,bar:12,base:58,steps:[0,2,4,7,9],feel:'even',
+  bright:[ch(34,46,53,58,62,65,70),ch(31,43,50,55,58,62,67),ch(36,48,55,60,63,67,72),ch(41,41,48,53,57,60,65)],
+  dark:[ch(31,43,50,55,58,62,67),ch(36,48,55,60,63,67,72),ch(39,51,55,58,63,67,70),ch(38,50,53,57,62,65,69)],
+  chords:['piano','Piano'],bass:['cbass','Bass'],beat:'Brushes',extra:['cello','Strings'],
+  along:'waltz12',hit:'b',clip:.34,
+  kit:[{k:'5.....4.....'},{k:'5.....4.....',b:'..4.3...4.3.'},{k:'6.....5.....',b:'..5.4...5.42',h:'2.2.2.2.2.2.'}],
+  mix:{tune:1,ch:.82,bs:.82,bt:.9,st:.44,place:1.05},
+  base9:{tune:{a:56,b:52,c:62,by:'harp'},band:{a:88,b:46,c:50},place:{a:46,b:74,c:46}}},
+ {id:'swing',bpm:112,bar:16,base:60,steps:[0,2,4,7,9],feel:'swing',swing:.62,every:'8',
+  bright:[ch(38,50,53,57,60,64,69),ch(31,43,53,57,59,64,67),ch(36,48,52,55,59,62,67),ch(33,45,55,60,64,67,69)],
+  dark:[ch(33,45,55,60,64,67,69),ch(38,50,53,57,60,64,69),ch(29,41,52,57,60,64,69),ch(28,40,50,55,59,62,67)],
+  home:[ch(36,48,52,55,59,62,67),ch(33,45,55,60,64,67,69)],
+  chords:['piano','Piano'],bass:['ebass','Walking bass'],beat:'Brushes',extra:['organ','Organ'],
+  along:'swing16',hit:'b',clip:.42,
+  kit:[{h:'4...4...4...4...'},{h:'5...5.3.5...5.3.',b:'....5.......5...'},{h:'5...5.3.5...5.3.',b:'....6.......6.2.',k:'4.......3.....2.'}],
+  mix:{tune:.86,ch:.78,bs:.84,bt:1,st:.32,place:1},
+  base9:{tune:{a:62,b:46,c:40,by:'xyl'},band:{a:86,b:62,c:50},place:{a:40,b:72,c:32}}},
+ {id:'disco',bpm:112,bar:16,base:64,steps:[0,3,5,7,10],feel:'push',
+  bright:[ch(28,40,47,52,55,59,64),ch(33,45,52,57,60,64,69),ch(26,50,57,62,66,69,74),ch(31,43,50,55,59,62,67)],
+  dark:[ch(28,40,47,52,55,59,64),ch(36,48,55,60,64,67,72),ch(33,45,52,57,60,64,69),ch(35,47,54,59,62,66,71)],
+  chords:['gtr','Guitar'],bass:['ebass','Bass'],beat:'Drums',extra:['cello','Strings'],
+  along:'disco16',hit:'c',clip:.13,
+  kit:[{k:'8...8...8...8...'},{k:'8...8...8...8...',h:'..5...5...5...5.'},{k:'8...8...8...8...',h:'3.523.523.523.52',c:'....7.......7...'}],
+  mix:{tune:1.08,ch:.68,bs:.7,bt:.64,st:.5,place:1},
+  base9:{tune:{a:60,b:46,c:40,by:'horn'},band:{a:90,b:62,c:50},place:{a:42,b:80,c:20}}}];
 PIECES.forEach(p=>p.L=p.bar*4);
+
+/* ---------- which piece suits a photo ----------
+   Every mood word counts 4, the first sound 2, the time of day 1. The highest wins; pop where nothing fits.
+   Equal: the mood word that was named first decides, then the lower number.
+   used: the pieces this walk has had already. One of those gives way only to another that has a mood word of its own,
+   so the same piece can come twice: then give the second photo a band.key and another leader. */
+const FITS=[
+ ['grand vast epic awe majestic open empty monument strong proud','wind birds',''],
+ ['lively busy excited energetic playful joy happy fun cheerful loud bustling vibrant','people','noon'],
+ ['wistful moody melancholy nostalgic mysterious lonely sad eerie dark reflective solemn','train fire','evening night'],
+ ['calm peaceful serene still quiet gentle soft relaxed dreamy light fresh curious','water rain','dawn morning'],
+ ['hopeful friendly optimistic casual charming sunny content youthful','','afternoon'],
+ ['romantic tender sweet sentimental grateful touching intimate loving','rain','evening'],
+ ['warm rustic homely simple earthy humble honest pastoral','fire birds','morning'],
+ ['cozy mellow lazy sleepy chill rainy tired slow','rain','night'],
+ ['breezy carefree easygoing leisurely tropical refreshing summery airy','water','noon'],
+ ['elegant graceful delicate whimsical magical enchanting ornate old-fashioned','',''],
+ ['stylish sophisticated witty cheeky vintage smoky classy urban','people','evening night'],
+ ['festive party funky colorful glamorous dazzling retro wild','','']].map(r=>r.map(x=>x.split(' ').filter(Boolean)));
+function bandFor({mood=[],sounds=[],daypart=''}={},used=[]){
+ const low=x=>String(x||'').trim().toLowerCase(),words=[].concat(mood).map(low);
+ const all=FITS.map(([m,s,d],n)=>{const hit=words.map((w,i)=>m.includes(w)?i:-1).filter(i=>i>=0);return{n,own:hit.length,first:hit[0]??99,pts:hit.length*4+(s.includes(low(sounds[0]))?2:0)+(d.includes(low(daypart))?1:0)}}).sort((a,b)=>b.pts-a.pts||a.first-b.first||a.n-b.n);
+ if(!all[0].pts)return 4;
+ return(used.includes(all[0].n)&&all.find(x=>x.own&&!used.includes(x.n))||all[0]).n}
 
 /* ---------- from a line to a tune ---------- */
 const COLS=128; // the line is kept as 128 heights from left to right, null where nothing was drawn
@@ -92,6 +195,10 @@ const RH={
  even16b:[['0c','c4'],['0c','c4'],['04','44','88'],['06','62','88'],['04','42','62','86','e2'],['02','22','42','62','86','e2'],['02','22','42','62','82','a2','c4'],['02','22','41','51','62','82','a2','c4']],
  lilt16:[['0f'],['06','68'],['06','62','88'],['03','33','62','84','c4'],['03','33','62','83','b3','e2'],['02','21','33','62','83','b3','e2'],['02','22','42','62','82','a2','c2','e2'],['02','21','31','42','62','81','91','a2','c2','e2']],
  lilt16b:[['08','88'],['08','88'],['04','44','88'],['06','62','88'],['03','35','84','c4'],['02','22','44','82','a2','c4'],['02','22','42','62','82','a2','c4'],['02','22','42','62','82','a1','b1','c4']],
+ push16:[['0f'],['06','6a'],['06','64','a6'],['03','33','64','a6'],['03','33','62','84','c4'],['03','33','62','83','b3','e2'],['02','21','33','62','83','b3','e2'],['02','21','31','42','62','81','91','a2','c2','e2']],
+ push16b:[['0a','a4'],['06','68'],['06','62','86'],['03','33','66','c2'],['03','33','62','86'],['03','33','62','82','a4'],['02','21','33','62','82','a4'],['02','21','31','42','62','82','a2','c2']],
+ swing16:[['0f'],['06','6a'],['04','42','6a'],['04','42','64','a6'],['02','22','42','64','a6'],['02','22','42','62','82','a4','e2'],['02','22','42','62','82','a2','c2','e2'],['02','21','31','42','62','82','a2','c2','e2']],
+ swing16b:[['0c'],['06','66'],['04','42','66'],['04','42','64','a2'],['02','22','42','66'],['02','22','42','62','84'],['02','22','42','62','82','a2'],['02','22','42','62','82','a2','c2']],
  even12:[['0c'],['0c'],['06','66'],['04','42','66'],['04','42','64','a2'],['02','22','42','64','a2'],['02','22','42','62','82','a2'],['02','21','31','42','62','82','a2']],
  even12b:[['06','66'],['06','66'],['06','64','a2'],['06','62','82','a2'],['04','42','66'],['02','22','42','66'],['02','22','42','62','82','a2'],['02','22','42','61','71','82','a2']]};
 const rh=(P,bar,lv)=>RH[(P.bar===12?'even':P.feel)+P.bar+(bar%2?'b':'')][lv].map(c=>[parseInt(c[0],36),parseInt(c[1],36)]);
@@ -120,6 +227,7 @@ function melody(p,st){
  for(let g=0;g<P.L;g++)if(!sing[g]){let a=g,z=g+1;while(a%P.bar&&!sing[a-1])a--;while(z%P.bar&&!sing[z])z++;if(z-a>1)out.room[g]=[g-a,z-g]}
  return out}
 const lift=st=>Math.round((st.tune.b-50)/50*6);
+const late=(P,s)=>!P.swing?0:P.every==='8'?(s%4===2?P.swing:s%2?P.swing/2:0):s%2?P.swing:0;
 /* from which point of the Players slider each of the band is in. The beat brings the drum first */
 const ENTER=[{ch:4,bs:28,bt:50,st:74},{ch:4,bs:28,bt:50,st:74},{bt:4,bs:28,ch:50,st:74}],enter=st=>ENTER[st.band.style];
 const LOUD=[{ch:1,bs:1,bt:1,st:1},{ch:1,bs:1,bt:1,st:1},{ch:1,bs:1,bt:1,st:1}];
@@ -151,8 +259,9 @@ function make(ac,dest){
   for(let i=0;i<L;i++)q[i]=d[a+i];for(let i=0;i<x;i++){const k=i/x*Math.PI/2;q[i]=d[a+i]*Math.sin(k)+d[a+L+i]*Math.cos(k)}
   const s=ac.createBufferSource(),g=G(0,N.wash);s.buffer=o;s.loop=true;s.connect(g);s.start();N.pl[n]=g}
 
+ let key=0; // semitones up or down: st.band.key, for a walk with two photos that share a piece
  function note(set,m,t,dur,vel,to,att=0,rel=.2,skip=0){
-  const b=N.buf[set],S=SETS[set];if(!b)return;let k=0,bd=99;S.s.forEach((q,i)=>{const e=Math.abs(q[0]-m);if(e<bd){bd=e;k=i}});
+  const b=N.buf[set],S=SETS[set];if(!b)return;m+=key;let k=0,bd=99;S.s.forEach((q,i)=>{const e=Math.abs(q[0]-m);if(e<bd){bd=e;k=i}});
   const q=S.s[k],r=Math.pow(2,(m-q[0]-q[1]/100)/12),max=S.len/r-.05;dur=Math.min(dur,Math.max(.05,max-rel*2));
   const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=r;
   if(att){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vel,t+Math.min(att,dur*.6))}else g.gain.setValueAtTime(vel,t);
@@ -165,7 +274,7 @@ function make(ac,dest){
  /* the play key: down in a blink, and back */
  const hold=on=>N.master.gain.setTargetAtTime(on?0:.57,ac.currentTime,on?.014:.012);
  /* the last chord of a performance */
- function ending(p,st,t){const P=PIECES[p],c=chordsOf(p,st)[0],L=LEADS[st.tune.by],oct=12*Math.round((L.mid-(P.base+12))/12);
+ function ending(p,st,t){key=st.band.key||0;const P=PIECES[p],c=P.home?P.home[st.place.b<42?1:0]:chordsOf(p,st)[0],L=LEADS[st.tune.by],oct=12*Math.round((L.mid-(P.base+12))/12);
   c.n.forEach((m,i)=>note(P.chords[0],m,t+i*.05,2.6,P.chords[0]==='organ'?.3:.6,N.ch,.03,.9));note(P.bass[0],c.b,t,2.6,.6,N.bs,.03,.8);
   const top=[...Array(11).keys()].map(d=>pitch(P,d)).filter(m=>c.pc.has(m%12));note(st.tune.by,top[top.length>>1]+oct,t+.12,2.4,L.v*.8,N.tune,.05,.9)}
  const stab=(set,m,t,dur,vel,to)=>note(set,m,t,dur,vel,to,.006,.07,{organ:.16,cbass:.09,cello:.1}[set]||0); // short notes leave out a slow start
@@ -189,7 +298,7 @@ function make(ac,dest){
   if(k==='tune')return st.off.tune?0:1;if(k==='place')return st.off.place?0:Math.pow(st.place.a/100,1.5);
   if(st.off[k]!=null)return st.off[k]?0:1;return clamp((st.band.a-enter(st)[k])/10,0,1)};
  function mix(p,st,o={}){
-  const t=ac.currentTime,P=PIECES[p],to=(n,v,k=.04)=>{n.setTargetAtTime(v,t,k)},solo=o.solo,f=o.scale||{},q=o.quick?.02:.05;
+  key=st.band.key||0;const t=ac.currentTime,P=PIECES[p],to=(n,v,k=.04)=>{n.setTargetAtTime(v,t,k)},solo=o.solo,f=o.scale||{},q=o.quick?.02:.05;
   const pick={tune:solo&&solo!=='tune'?0:1,band:solo&&solo!=='band'?0:1,place:solo&&solo!=='place'?0:1};
   to(N.tune.gain,o.hush?0:lev(p,st,'tune')*P.mix.tune*pick.tune*(f.tune??1),q);
   for(const k of ['ch','bs','bt','st'])to(N[k].gain,lev(p,st,k)*P.mix[k]*LOUD[st.band.style][k]*pick.band*(f[k]??1),q);
@@ -201,10 +310,12 @@ function make(ac,dest){
   to(N.dry.gain,1-.62*far,.06);to(N.send.gain,.05+.68*Math.pow(far,1.3),.06);to(N.tapsWet.gain,.05+.6*far,.06);
   to(N.master.gain,.57*(o.vol??1),.06)}
 
- /* one sixteenth. fx tells the page what was just heard */
+ /* one sixteenth. fx tells the page what was just heard.
+    st.band.shape: four numbers, how much busier or quieter each bar is than the Busy slider says. band.js takes them from the photo */
  function step(p,st,g,t,dt,notes,o={}){
-  const P=PIECES[p],bar=Math.floor(g/P.bar),s=g%P.bar,c=chordsOf(p,st)[bar],busy=clamp(Math.floor(st.band.b/25.01),0,3),way=st.band.style,S=ST[way===2?'beat'+P.bar:P.along],fx=o.fx||(()=>{}),h=k=>1+.09*hum(g,k),jit=k=>t+Math.max(0,.006*(1+hum(g,k+9)));
-  const len=(pat,i)=>{let n=1;while(i+n<pat.length&&pat[i+n]==='.')n++;return n},A=P.chords[0],B=P.bass[0],E=P.extra[0],sus=A==='organ';
+  key=st.band.key||0;const P=PIECES[p],bar=Math.floor(g/P.bar),s=g%P.bar,cs=chordsOf(p,st),c=cs[bar],busy=clamp(Math.floor(clamp(st.band.b+(st.band.shape?st.band.shape[bar]:0),0,100)/25.01),0,3),way=st.band.style,S=ST[way===2?'beat'+P.bar:P.along],fx=o.fx||(()=>{}),h=k=>1+.09*hum(g,k),jit=k=>t+Math.max(0,.006*(1+hum(g,k+9)));
+  const len=(pat,i)=>{let n=1;while(i+n<pat.length&&pat[i+n]==='.')n++;return n},A=P.chords[0],B=P.bass[0],E=P.extra[0],sus=A==='organ',most=P.clip||9;
+  t+=late(P,s)*dt;
   // tune
   const L=LEADS[st.tune.by],oct=12*Math.round((L.mid-(P.base+12))/12),hold=.28+.92*st.tune.c/100;
   for(const n of notes){if(n.g!==g)continue;
@@ -216,13 +327,13 @@ function make(ac,dest){
   // chords
   let pat=S.ch[busy],x=pat[s];
   if(x!=='.'){const k=A,own=len(pat,s)*dt,ring=sus?own*.98:(P.bar-s)*dt,vv=(sus?.42:.78)*h(2),nn=c.n;
-   if(x>='0'&&x<='5')note(k,nn[+x],jit(2),ring,vv*(x==='0'?1:.86),N.ch,sus?.05:0,.3);
+   if(x>='0'&&x<='5')note(k,nn[+x],jit(2),Math.min(ring,most),vv*(x==='0'?1:.86),N.ch,sus?.05:0,.3);
    else{const set=x==='*'?nn:x==='+'?[nn[2],nn[3],nn[4]]:x==='#'?[nn[1],nn[2],nn[3],nn[4]]:[nn[0],nn[1],nn[3]],down=(s/2|0)%2===0;
-    (down?set:[...set].reverse()).forEach((m,i)=>note(k,m,t+i*(x==='*'?.012:sus?0:.007),(sus?own*.98:own*1.05),vv*(set.length>4?.62:.74),N.ch,sus?.08:0,sus?.35:.25))}
+    (down?set:[...set].reverse()).forEach((m,i)=>note(k,m,t+i*(x==='*'?.012:sus?0:.007),Math.min(most,sus?own*.98:own*1.05),vv*(set.length>4?.62:.74),N.ch,sus?.08:0,sus?.35:.25))}
    fx({t,k:'ch'})}
   // bass
   pat=S.bs[Math.min(2,busy)];x=pat[s];
-  if(x!=='.'){const k=B,m=c.b+(x==='5'?(c.b>=40?-5:7):x==='8'?12:0),own=len(pat,s)*dt;note(k,m,jit(3),own*.94,(k==='cbass'?.62:.8)*(x==='R'?1:.86),N.bs,k==='cbass'?.03:0,.12);fx({t,k:'bs'})}
+  if(x!=='.'){const k=B,to=cs[(bar+1)%4].b,m=x==='a'?to+(to<c.b?1:-1):c.b+(x==='5'?(c.b>=40?-5:7):x==='8'?12:x==='3'?(c.pc.has((c.b+3)%12)?3:4):0),own=len(pat,s)*dt;note(k,m,jit(3),own*.94,(k==='cbass'?.62:.8)*(x==='R'?1:.86),N.bs,k==='cbass'?.03:0,.12);fx({t,k:'bs'})}
   // beat
   const kit=P.kit,lv=busy===0?1:busy===1?2:3;let hit=false;const row={};
   for(let i=0;i<lv;i++)for(const v in kit[i])row[v]=kit[i][v];
@@ -256,5 +367,5 @@ function make(ac,dest){
  return{N,load,note,drum,mix,step,lev,cut,hold,ending}}
 
 const bpmOf=(p,st)=>PIECES[p].bpm*(.6+.8*st.band.c/100);
-return{PIECES,LEADS,SETS,SOUNDS,WAYS,COLS,make,melody,enter,chordsOf,colsFromPoints,smooth,bpmOf,degOf,pitch,clamp}})();
+return{PIECES,LEADS,SETS,SOUNDS,WAYS,COLS,bandFor,FITS,make,melody,enter,chordsOf,colsFromPoints,smooth,bpmOf,degOf,pitch,clamp}})();
 if(typeof module!=='undefined')module.exports=Music;
