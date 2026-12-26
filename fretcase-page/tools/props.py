@@ -42,12 +42,12 @@ def tube(pts,r,col,rough=.5,n=12):
         b=ref-q*(ref@q); b/=np.linalg.norm(b); c=np.cross(q,b); a=np.linspace(0,2*np.pi,n+1); nn=np.cos(a)[:,None]*b+np.sin(a)[:,None]*c; P.append(p+np.cos(a)[:,None]*b*rr[0]+np.sin(a)[:,None]*c*rr[1]); N.append(nn)
     P=np.array(P);N=np.array(N); m=len(pts); i,j=np.meshgrid(np.arange(m-1),np.arange(n),indexing='ij'); A=(i*(n+1)+j).ravel(); B=A+n+1; return [(P.reshape(-1,3),N.reshape(-1,3),np.concatenate([np.stack([A,A+1,B],1),np.stack([A+1,B+1,B],1)]),col,rough)]
 def book(w,d,h,cover,page='#efe6d2',band=None):
-    m=rbox(w,d,2.6,1.0,cover,.75)+put(rbox(w,d,2.6,1.0,cover,.75),(0,0,h-2.6)); pg=rbox(w-9,d-10,h-5,.4,page,.95); m+=put(pg,(-1.5,0,2.5)); m+=put(rbox(h-1,d,h,min(h/2-.6,9),cover,.75),(0,0,0),0,None) if False else []
+    m=rbox(w,d,2.6,1.0,cover,.75)+put(rbox(w,d,2.6,1.0,cover,.75),(0,0,h-2.6)); pg=rbox(w-7,d-10,h-5,.4,page,.95); m+=put(pg,(-2.5,0,2.5))
     # the round back, on the left
     a=np.linspace(np.pi/2,3*np.pi/2,15); r=h/2; q=np.stack([-w/2+4+np.cos(a)*r*.62-2,np.zeros(15),h/2+np.sin(a)*r],1); P=[];N=[]
     for y in(-d/2,d/2):
         x=q.copy(); x[:,1]=y; P.append(x); N.append(np.stack([np.cos(a),0*a,np.sin(a)],1))
-    i=np.arange(14); t=np.concatenate([np.stack([i,i+1,i+15],1),np.stack([i+1,i+16,i+15],1)]); m+=[(np.concatenate(P),np.concatenate(N),t,cover,.75)]
+    i=np.arange(14); t=np.concatenate([np.stack([i,i+1,i+15],1),np.stack([i+1,i+16,i+15],1)]); m+=[(np.concatenate(P),np.concatenate(N),t,cover,.75),(np.concatenate(P)-np.concatenate(N)*.5,-np.concatenate(N),t,'#5b4a3a',.9)]
     for y in(-d/2,d/2):
         c=np.array([[-w/2+2,y,h/2]]); x=q.copy(); x[:,1]=y; k=np.arange(1,15); s=np.sign(y); tt=np.stack([0*k,k,k+1],1); m+=[(np.concatenate([c,x]),np.tile([0,s,0.],(16,1)),tt if s<0 else tt[:,::-1],cover,.75)]
     if band:

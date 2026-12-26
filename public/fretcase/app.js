@@ -194,6 +194,9 @@ async function write(p,h,again){const q=S.s[p],st=STOPS[p],old=q.story;
  return plain()}
 const arts={};async function art(p,v){const t=STOPS[p];if(t.ready){await t.ready;return t.art[v]||t.art.wide}
  const src=`i_${LET[p]}_${v}.png`;return arts[src]||(arts[src]=(async()=>{const im=await pic(src),c=Paper.canvas(1228,608),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const d=g.getImageData(0,0,1228,608).data,r=new Uint8Array(1228*608);for(let n=0;n<r.length;n++)r[n]=d[n*4];return r})().catch(e=>{delete arts[src];throw e}))}
+// one page of a story as the printer would leave it, for a zine that is not from this visit
+async function leaf(p,say,line,i=0){await Paper.fonts();const y=Story.BOOK[STOPS[p].id][say],mine=line.map(()=>1),q={tune:{line,mine},band:{taps:[]},place:{wash:null,kind:STOPS[p].sound}},rd=Paper.road(line,mine),panels=[...y.panels,y.up],places=panels.map((x,k)=>Paper.place(rd,x,k)),g=Paper.grow(await art(p,panels[i].view),rd,i,places[i].boxes);
+ const run=await Paper.press({rd,q,L:16,panels,places,scents:panels.map(()=>null),grown:panels.map(()=>g),back:Paper.canvas(614,384)});run.to(614*(i+1),1,.6,0);const c=Paper.canvas(614,384);c.getContext('2d').drawImage(run.cv,-614*i,0);return c}
 const pics={},pic=src=>pics[src]||(pics[src]=(async()=>{const im=new Image();im.src=src;await im.decode();return im})().catch(e=>{delete pics[src];throw e}));
 function hear(again){const p=S.p,q=cur(),s=sig(),job=++Tell.job;Tell.h=Story.listen(q.piece,q);Tell.state='hear';Tell.part=-1;Tell.story=null;Tell.run=null;
  if(p!==OWN)for(const v in stop().views)pic(`i_${LET[p]}_${v}.png`).catch(()=>0); // the drawings, while it listens
@@ -207,23 +210,23 @@ function perform(i=0){tellAll('perform',Tell.state);const q=cur();Tell.job++;Tel
 /* the paper: at first it holds only the line. The case draws around it, page by page */
 const scentOf=x=>SCENTS.find(s=>s.id===x.scent);
 function showTell(first=0){const y=Tell.story,q=cur(),made=Tell.made=(Tell.made||0)+1,L=PC().L,rd=Tell.rd=Paper.road(q.tune.line,q.tune.mine),pl=Tell.pl=y.panels.map((x,i)=>Paper.place(rd,x,i));
- Tell.state='tell';Tell.part=-1;Tell.run=null;Tell.ends=null;slip();$('#ear').hidden=true;$('#run').hidden=$('#zn').hidden=true;$('#strip').hidden=false;$('#ttl').textContent=y.title;$('#felt').textContent=`You said: \u201c${stop().said[q.say]}\u201d`;
- $('#strip').innerHTML=[0,1,2,3,4,5].map(i=>{const x=y.panels[i-1],k=x&&scentOf(x),f=x&&Paper.fit(x.line,k&&k.name);return`<div class="pg" data-i="${i-1}" style="left:${i*61.4}em">${x?`<canvas width="1228" height="608"></canvas><p>${f.lines.map(l=>`<span style="font-size:${f.z/10}em">${esc(l)}</span>`).join('')}</p><em class="nm" style="--l:${f.lines.length};--z:${f.z}">${scentOf(x)?`<svg viewBox="0 0 22 20"><path d="M3 18q-5 -4 0 -8t0 -8M11 18q-5 -4 0 -8t0 -8M19 18q-5 -4 0 -8t0 -8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>${scentOf(x).name}`:''}</em>`:''}</div>`}).join('')
+ Tell.state='tell';Tell.part=-1;Tell.run=null;Tell.last=null;slip();$('#ear').hidden=true;$('#run').hidden=$('#zn').hidden=true;$('#strip').hidden=false;$('#ttl').textContent=y.title;$('#felt').textContent=`You said: \u201c${stop().said[q.say]}\u201d`;
+ $('#strip').innerHTML=[0,1,2,3,4].map(i=>{const x=y.panels[i],k=x&&scentOf(x),f=x&&Paper.fit(x.line,k&&k.name);return`<div class="pg" data-i="${i}" style="left:${i*61.4}em">${x?`<canvas width="1228" height="608"></canvas><p>${f.lines.map(l=>`<span style="font-size:${f.z/10}em">${esc(l)}</span>`).join('')}</p><em class="nm" style="--l:${f.lines.length};--z:${f.z}">${scentOf(x)?`<svg viewBox="0 0 22 20"><path d="M3 18q-5 -4 0 -8t0 -8M11 18q-5 -4 0 -8t0 -8M19 18q-5 -4 0 -8t0 -8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>${scentOf(x).name}`:''}</em>`:''}</div>`}).join('')
   +`<svg id="road" viewBox="0 0 ${Paper.LEN} ${Paper.A}" aria-hidden="true">${Paper.marks(rd,q,L)}</svg>`
-  +y.panels.map((x,i)=>{const k=scentOf(x);return`<svg class="bits" data-i="${i}" viewBox="${i*614} 0 614 304" style="left:${(i+1)*61.4}em" role="img" aria-label="${esc(x.line)}">${k?`<g class="b s">${Paper.wisps(rd,i,pl[i],k.c)}</g>`:''}<g class="b t">${Paper.thing(rd,x,i,pl[i])}</g><g class="b f">${Paper.figure(rd,x,i,pl[i])}</g></svg>`}).join('')
+  +y.panels.map((x,i)=>{const k=scentOf(x);return`<svg class="bits" data-i="${i}" viewBox="${i*614} 0 614 304" style="left:${i*61.4}em" role="img" aria-label="${esc(x.line)}">${k?`<g class="b s">${Paper.wisps(rd,i,pl[i],k.c)}</g>`:''}<g class="b t">${Paper.thing(rd,x,i,pl[i])}</g><g class="b f">${Paper.figure(rd,x,i,pl[i])}</g></svg>`}).join('')
   +['you','case'].map(k=>`<svg class="act" id="a-${k}" viewBox="-110 -165 220 180" aria-hidden="true"></svg>`).join('')
-  +y.panels.map((x,i)=>`<svg class="bits" data-i="${i}" viewBox="${i*614} 0 614 304" style="left:${(i+1)*61.4}em" aria-hidden="true"><g class="b r">${Paper.thing(rd,x,i,pl[i],1)}</g></svg>`).join('')
+  +y.panels.map((x,i)=>`<svg class="bits" data-i="${i}" viewBox="${i*614} 0 614 304" style="left:${i*61.4}em" aria-hidden="true"><g class="b r">${Paper.thing(rd,x,i,pl[i],1)}</g></svg>`).join('')
   +`<i id="dot"></i>`;
  Tell.pg=[...$$('.pg canvas')].map(c=>{const g=c.getContext('2d');return{g,im:g.createImageData(1228,608),t:null,was:-1,t0:null}});Tell.act={you:{x:-60,to:-60,pose:'',f:1,s:Paper.ME},case:{x:-150,to:-150,pose:'',f:1,s:Paper.ME}};Tell.here=false;
- fitTable();cam(first,false);part(first);paint();
+ fitTable();cam(first-.4,false);part(first);paint();
  (async()=>{ // one drawing at a time, so the sound keeps its time
-  await Paper.fonts();const s=stop(),photo=await pic(s.shots[q.shot].src),o={photo,line:q.tune.line,mine:q.tune.mine,title:y.title,sub:s.time?`${s.name}, ${s.time}`:s.name,said:s.said[q.say],felt:y.felt,taps:q.band.taps.length,wash:!!q.place.wash,kind:q.place.kind,short:SOUNDS[q.place.kind].the};if(Tell.made!==made)return;
-  const e=$$('.pg');e[0].replaceChildren(Paper.cover(2,o));
+  await Paper.fonts();const s=stop(),o={line:q.tune.line,mine:q.tune.mine,sub:s.time?`${s.name}, ${s.time}`:s.name,said:s.said[q.say],felt:y.felt,taps:q.band.taps.length,wash:!!q.place.wash,kind:q.place.kind,short:SOUNDS[q.place.kind].the};if(Tell.made!==made)return;
+  const e=$$('.pg');e[4].replaceChildren(Paper.back(2,o));
   for(let k=0;k<4;k++){const i=(first+k)%4,r=await art(S.p,y.panels[i].view);if(Tell.made!==made)return;Tell.pg[i].grown=Paper.grow(r,rd,i,pl[i].boxes);Tell.pg[i].t=Tell.pg[i].grown.big;await new Promise(r=>setTimeout(r,30))}
-  Tell.ends=[Paper.cover(1,o),Paper.back(1,o)];e[5].replaceChildren(Paper.back(2,o))})().catch(e=>console.warn('drawing',e))}
+  Tell.last=Paper.back(1,o)})().catch(e=>console.warn('drawing',e))}
 function fitTable(){const e=$('#table'),r={width:e.clientWidth,height:e.clientHeight};if(!r.width)return;V.w=r.width;V.h=r.height;V.u=Math.min(r.width*.77/614,r.height*.95/384);$('#strip').style.fontSize=V.u*10+'px';cam(V.i,false);if(Tell.state==='done')fold(Tell.fold)}
-function cam(i,slow=true){V.i=i;const e=$('#strip'),all=i==='all',s=all?Math.min(1,V.w/(2540*V.u)):1,x=all?(V.w-3684*V.u*s)/2:V.w/2-(i+.5)*614*V.u;if(!slow){e.style.transition='none';void e.offsetWidth}e.style.transform=`translate(${x}px,${(V.h-384*V.u*s)/2}px) scale(${s})`;if(!slow){void e.offsetWidth;e.style.transition=''}}
-function part(i){if(Tell.part===i)return;const was=Tell.part;Tell.part=i;Tell.here=false;const x=Tell.story.panels[i],t=vt,pl=Tell.pl[i],A=Tell.act;cam(i+1);
+function cam(i,slow=true){V.i=i;const e=$('#strip'),all=i==='all',s=all?Math.min(1,V.w/(3130*V.u)):1,x=all?(V.w-3070*V.u*s)/2:V.w/2-(i+.5)*614*V.u;if(!slow){e.style.transition='none';void e.offsetWidth}e.style.transform=`translate(${x}px,${(V.h-384*V.u*s)/2}px) scale(${s})`;if(!slow){void e.offsetWidth;e.style.transition=''}}
+function part(i){if(Tell.part===i)return;const was=Tell.part;Tell.part=i;Tell.here=false;const x=Tell.story.panels[i],t=vt,pl=Tell.pl[i],A=Tell.act;cam(i);
  Tell.pg.forEach((g,j)=>{if(j<i)g.t0=g.t0??-1e6;else if(j===i&&g.t0==null)g.t0=t});
  // they walk on from the page before, or in from its edge. Whoever is carried walks up first
  const lead=pl.case&&pl.you?(pl.case.x>pl.you.x?'case':'you'):'you';
@@ -244,20 +247,19 @@ $('#strip').onclick=e=>{const p=e.target.closest('.pg');if(p&&p.dataset.i>=0&&p.
 
 /* it prints: the tune once through, and the paper runs out of the case at the speed of the music. Whatever the sliders say, the paper keeps */
 async function print(){if(!/tell|ready|done/.test(Tell.state))return;tellAll('print');const job=++Tell.job,q=cur(),y=Tell.story;free();T.on=false;T.marks=[];M&&M.cut();puff(-1);if(M)M.N.place.gain.setTargetAtTime(0,ac.currentTime,.1);Tell.state='print';Tell.part=5;for(const k in Tell.act)Tell.act[k].show=false;paint();
- for(let n=0;n<100&&!(Tell.ends&&Tell.pg.every(g=>g.grown));n++)await new Promise(r=>setTimeout(r,60));
- const run=await Paper.press({rd:Tell.rd,q,L:PC().L,panels:y.panels,places:Tell.pl,scents:y.panels.map(scentOf),grown:Tell.pg.map(g=>g.grown),cover:Tell.ends[0],back:Tell.ends[1]});if(Tell.job!==job)return;
- Tell.run=run;run.phase='cover';run.t0=vt;$('#strip').hidden=$('#zn').hidden=true;const r=$('#run');r.querySelector('canvas')?.remove();r.prepend(run.cv);r.hidden=false}
-function runs3(t){const r=Tell.run;let x=r.x;if(r.phase==='cover'){x=614*clamp((t-r.t0)/1500,0,1);if(x>=614){r.phase='tune';start(0,'print')}}
- else if(r.phase==='tune')x=614+(T.on||T.marks.length?now().g/PC().L*Paper.LEN:0);
- else if(r.phase==='back'){x=3070+614*clamp((t-r.t0)/1400,0,1);if(x>=3684&&!r.cut){r.cut=1;setTimeout(()=>{if(Tell.run===r)done()},900)}}
+ for(let n=0;n<900&&!(Tell.last&&Tell.pg.every(g=>g.grown));n++)await new Promise(r=>setTimeout(r,60));
+ const run=await Paper.press({rd:Tell.rd,q,L:PC().L,panels:y.panels,places:Tell.pl,scents:y.panels.map(scentOf),grown:Tell.pg.map(g=>g.grown),back:Tell.last});if(Tell.job!==job)return;
+ Tell.run=run;run.phase='tune';$('#strip').hidden=$('#zn').hidden=true;const r=$('#run');r.querySelector('canvas')?.remove();r.prepend(run.cv);r.hidden=false;start(0,'print')}
+function runs3(t){const r=Tell.run;let x=r.x;if(r.phase==='tune')x=T.on||T.marks.length?now().g/PC().L*Paper.LEN:0;
+ else if(r.phase==='last'){x=2456+614*clamp((t-r.t0)/1400,0,1);if(x>=3070&&!r.cut){r.cut=1;setTimeout(()=>{if(Tell.run===r)done()},900)}}
  if(r.phase==='tune'&&x<r.x)x=r.x;r.to(x,S.out.c/100,S.out.b/100,S.out.a/100);
- const s=Math.min(V.h*.74/384,V.w*.62/614),X=V.w*.8,Y=(V.h-384*s)/2,c=r.cv;c.style.width=3684*s+'px';c.style.height=384*s+'px';c.style.setProperty('--n',r.x*s+'px');c.style.transform=`translate(${X-r.x*s-(r.cut?clamp((t-r.t0-1400)/700,0,1)*60:0)}px,${Y}px)`;
- const l=$('#lip');l.style.left=X-6+'px';l.style.top=Y-14+'px';l.style.height=384*s+28+'px';const n=$('#pen'),on=r.phase==='tune'&&Tell.rd.kind(r.x-614);n.style.opacity=on?1:0;n.style.transform=`translate(${X}px,${Y+Tell.rd.at(r.x-614)*s}px)`;slip()}
+ const s=Math.min(V.h*.74/384,V.w*.62/614),X=V.w*.8,Y=(V.h-384*s)/2,c=r.cv;c.style.width=3070*s+'px';c.style.height=384*s+'px';c.style.setProperty('--n',r.x*s+'px');c.style.transform=`translate(${X-r.x*s-(r.cut?clamp((t-r.t0-1400)/700,0,1)*60:0)}px,${Y}px)`;
+ const l=$('#lip');l.style.left=X-6+'px';l.style.top=Y-14+'px';l.style.height=384*s+28+'px';const n=$('#pen'),on=r.phase==='tune'&&Tell.rd.kind(r.x);n.style.opacity=on?1:0;n.style.transform=`translate(${X}px,${Y+Tell.rd.at(r.x)*s}px)`;slip()}
 // the same paper, coming out of the printer on the case
 function slip(){const c=$('#pp'),r=Tell.run,b=c.parentNode.getBoundingClientRect();if(!b.height)return;const k=devicePixelRatio>1?2:1,w=Math.round((b.width-28)*k),h=Math.round(b.height*k);if(c.width!==w||c.height!==h){c.width=w;c.height=h}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);if(!r)return;const s=w/384;g.setTransform(0,-s,s,0,0,r.x*s);g.fillStyle='#fff';g.fillRect(0,0,r.x,384);g.drawImage(r.cv,0,0)}
-function done(){free();Tell.state='done';tellAll('done');$('#run').hidden=true;$('#zn').hidden=false;const cv=Tell.run.cv,leaf=i=>i>5?null:(()=>{const d=document.createElement('div'),c=Paper.canvas(614,384);d.className='leaf';c.getContext('2d').drawImage(cv,-i*614,0);d.append(c,document.createElement('i'),document.createElement('b'));const n=leaf(i+1);if(n)d.append(n);return d})();
+function done(){free();Tell.state='done';tellAll('done');$('#run').hidden=true;$('#zn').hidden=false;const cv=Tell.run.cv,leaf=i=>i>4?null:(()=>{const d=document.createElement('div'),c=Paper.canvas(614,384);d.className='leaf';c.getContext('2d').drawImage(cv,-i*614,0);d.append(c,document.createElement('i'),document.createElement('b'));const n=leaf(i+1);if(n)d.append(n);return d})();
  $('#rig').replaceChildren(leaf(0));Tell.fold=0;Tell.to=1;Tell.wait=vt+1300;Tell.auto=1;fold(0);paint()}
-// 0 is the open strip, 1 the closed zine: the cover outside, the pages in between, the back outside
+// 0 is the open strip, 1 the closed zine: the first page of the story in front, the page with the QR code last
 function fold(f){const a=f*176,k=f*f*(3-2*f),R=-a/2*(1-k),cos=x=>Math.cos(x/57.296),e=$$('#rig .leaf');let x=0,lo=0,hi=0;e.forEach((d,i)=>{const w=i%2?R+a:R;d.style.transform=i?`rotateY(${i%2?a:-a}deg)`:'';x+=cos(w);lo=Math.min(lo,x);hi=Math.max(hi,x);d.children[2].style.opacity=clamp(Math.abs(Math.sin(w/57.296))*.3*(i%2?1:.6),0,.3)});
  const s=Math.min(V.w*.92/307/(hi-lo),V.h*.8/192,2.2);$('#rig').style.transform=`scale(${s}) rotateX(${-10*Math.sin(f*Math.PI)}deg) translate(${-(lo+hi)/2*307}px,-96px) rotateY(${R}deg)`}
 
@@ -273,7 +275,7 @@ $('#pr').onclick=()=>{wake();print()};
 /* the file a thermal printer can take */
 const saver=Promise.resolve(null);
 saver.then(d=>{Tell.saver=d;paint()});
-$('#sv').onclick=async()=>{const r=Tell.run;if(!r||r.x<3684)return;const b=await new Promise(k=>Paper.turned(r.cv).toBlob(k,'image/png'));try{await Tell.saver.save({filename:`FretCase_zine_${stop().id}_384.png`,data:b})}catch(e){if(e&&e.code!=='declined')toast('It could not be saved here')}};
+$('#sv').onclick=async()=>{const r=Tell.run;if(!r||r.x<3070)return;const b=await new Promise(k=>Paper.turned(r.cv).toBlob(k,'image/png'));try{await Tell.saver.save({filename:`FretCase_zine_${stop().id}_384.png`,data:b})}catch(e){if(e&&e.code!=='declined')toast('It could not be saved here')}};
 
 /* ---------- the case: three sliders, three keys, one knob ---------- */
 $('#outs').innerHTML=SCENTS.map(s=>`<div class="out" style="--c:${s.c}"><i></i>${s.name}</div>`).join('');
@@ -354,7 +356,7 @@ function frame(t){const step=t-t0;if(!T.held)vt+=step;fr.push(step);t0=t;if(fr.l
  if(S.step==='look'&&wl.L&&Math.abs(wl.to-wl.d)>.5){wl.d+=(wl.to-wl.d)*.075+Math.sign(wl.to-wl.d)*.8;if(Math.abs(wl.to-wl.d)<=1.2)wl.d=wl.to;walker()}
  if(ac){const ct=ac.currentTime-lat();while(T.log.length&&T.log[0].t<=ct){const e=T.log.shift();
    if(e.k==='begin'){if(S.step==='tell'&&Tell.state==='hear')showTell()}
-   else if(e.k==='end'){const r=Tell.run;if(r&&r.phase==='tune'){r.to(3070,S.out.c/100,S.out.b/100,S.out.a/100);r.phase='back';r.t0=vt}}
+   else if(e.k==='end'){const r=Tell.run;if(r&&r.phase==='tune'){r.to(2456,S.out.c/100,S.out.b/100,S.out.a/100);r.phase='last';r.t0=vt}}
    else if(e.k==='bar'){if(e.mode==='tell'&&S.step==='tell'&&Tell.state==='tell'&&e.bar===0){if(e.pass<4)part(e.pass);else whole();mix()}if(e.mode==='hear'&&Tell.state==='hear'){const h=$$('#ear .heard p');if(e.pass===0||h[e.bar]&&!h[e.bar].classList.contains('on'))h[e.bar]&&h[e.bar].classList.add('on')}if(S.step==='make')$$('#bars span').forEach((b,i)=>b.classList.toggle('on',i===e.bar))}
    else if(e.k==='tap'&&S.step==='tell'&&Tell.state==='tell')Tell.hop=vt; // the case hops on your taps
    else if(S.step==='make'&&ct-e.t<.3){const b=$(`#players [data-k="${e.k}"].on`);if(b){b.classList.add('beat');setTimeout(()=>b.classList.remove('beat'),90)}
@@ -367,7 +369,7 @@ function frame(t){const step=t-t0;if(!T.held)vt+=step;fr.push(step);t0=t;if(fr.l
  }
 const ro=new ResizeObserver(()=>{if(S.step==='look')buildMap();if(S.step==='tell')fitTable()});ro.observe($('#walk'));ro.observe($('#table'));
 
-window.__fc={get S(){return S},T,Tell,toggle,pause,resume,get M(){return M},get ac(){return ac},now,notes,ready,go,hear,perform,print,whole,jump,fold,visit,own,SCENTS,Paper,start,wake,mix,paint,heard,commit,key,turn,press,get,set,ctx,DIALS,isOn,names,
+window.__fc={get S(){return S},T,Tell,toggle,pause,resume,get M(){return M},get ac(){return ac},now,notes,ready,go,hear,perform,print,whole,jump,fold,visit,own,leaf,SCENTS,Paper,start,wake,mix,paint,heard,commit,key,turn,press,get,set,ctx,DIALS,isOn,names,
  face:()=>S.step==='tell'&&FT[Tell.state]||FACE[S.step],pick:n=>pickName(n).replace('phone',''),kc:i=>S.step==='make'?KC[GR.indexOf(ctx())]:S.step==='look'?KC[i]:'#8FA35F',running,get vt(){return vt},get solo(){return solo},hand:$('#photo'),drop(){drawing=brush=null;if(S.step==='make'&&M)mix(true);if(S.step==='make')ink()},hush(){T.on=false;T.marks=[];if(M)M.cut();paintPlay()},steps:()=>PC().L,bpm:()=>Music.bpmOf(pc(),cur()),all:()=>[...Object.keys(SOUNDS).map(k=>'p_'+k),...Object.keys(Music.SETS)].every(n=>ok[n]),beats(){const L=PC().L,b=PC().bar===12?6:4;return[[0,.8],[b,.5],[b*2,.8],[b*3-2,.5],[b*3,.2]].filter(x=>x[0]<L)},fresh(){STOPS.length=OWN;own.at=null;S=fresh();Tell.job++;Tell.state='none';Tell.run=null;wl.to=wl.d=stops[0]||0;$('#ear').hidden=true;paint();commit();buildMap()},set S_(v){S=v}};
 const hot=null;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S:JSON.parse(JSON.stringify(S))}));

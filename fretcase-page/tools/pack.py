@@ -10,8 +10,8 @@ enc=lambda l: np.clip(np.sqrt(np.clip(l*WB/LMAX,0,1))*255+.5,0,255).astype('u1')
 lin=lambda h:[(x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4) for x in [int(h[i:i+2],16)/255 for i in (1,3,5)]]
 off=0; O=[];nodes={}; blobs=[]
 for k in b['ks']+['inside']:
-    X,J=b['M'][k]; n=len(X); p=P(X[:,:3]); q=N(X[:,3:6]); lo=p.min(0); sz=(p.max(0)-lo).max()+1e-6
-    v=np.zeros(n,dtype=[('p','<u2',4),('n','i1',4),('a','u1',4),('b','u1',4)]); v['p'][:,:3]=np.round((p-lo)/sz*65535); v['p'][:,3]=X[:,12].astype(int); v['n'][:,:3]=np.round(q/(np.linalg.norm(q,axis=1,keepdims=True)+1e-9)*127)
+    X,J=b['M'][k]; n=len(X); p=P(X[:,:3]); q=N(X[:,3:6]); look=N(b['N'][k]) if k in b['N'] else q; lo=p.min(0); sz=(p.max(0)-lo).max()+1e-6
+    v=np.zeros(n,dtype=[('p','<u2',4),('n','i1',4),('a','u1',4),('b','u1',4)]); v['p'][:,:3]=np.round((p-lo)/sz*65535); v['p'][:,3]=X[:,12].astype(int); v['n'][:,:3]=np.round(look/(np.linalg.norm(look,axis=1,keepdims=True)+1e-9)*127)
     if k!='inside':
         la,lb=(l[off:off+n] for l in b['L']); off+=n; v['a'][:,:3]=enc(la[:,:3]); v['a'][:,3]=np.round(la[:,3]*255); v['b'][:,:3]=enc(lb[:,:3]); v['b'][:,3]=np.round(lb[:,3]*255)
     else: v['a'][:]=[176,170,163,255]; v['b'][:]=[176,170,163,255]
@@ -24,7 +24,8 @@ print(subprocess.run(['node',HERE+'/pack.mjs',WORK,OUT+'/case.bin'],capture_outp
 def soft(a,s):
     m=(a[...,:3].max(-1)>.012).astype('f4'); w=cv2.GaussianBlur(m,(0,0),s); o=a[...,:3].astype('f4')*m[...,None]; o=cv2.GaussianBlur(o,(0,0),s)/np.maximum(w,1e-3)[...,None]
     return o,m
-def fill(a,s,it=10): # what lies under a part takes the light from around it, so that no dark edge shows
+def fill(a,s,it=10,rim=0): # what lies under a part takes the light from around it, so that no dark edge shows. rim: and what lies that close to it
+    if rim: a=a.copy(); a[cv2.dilate((a[...,:3].max(-1)<=.012).astype('u1'),np.ones((3,3),'u1'),iterations=rim)>0]=0
     o,m=soft(a,s); k=o.copy(); w=(cv2.GaussianBlur(m,(0,0),s)>.35).astype('f4'); acc=k*w[...,None]
     for i in range(it): nb=cv2.blur(acc,(3,3)); nw=cv2.blur(w,(3,3)); q=(w<.5)&(nw>1e-3); acc[q]=nb[q]/nw[q][:,None]; w=np.where(q,1,w)
     return np.where(w[...,None]>.5,acc,0)
@@ -32,7 +33,7 @@ d0,d1=(cv2.GaussianBlur(b['D'][i][...,:3].astype('f4'),(0,0),.9) for i in(0,1))
 # all pictures into one, a rim of two pixels round each
 items=[('desk0',d0),('desk1',d1)]
 for f,m in b['maps'].items():
-    for i,q in enumerate(m): items.append((f+str(i),cv2.GaussianBlur(fill(q,.8),(0,0),.55)))
+    for i,q in enumerate(m): items.append((f+str(i),cv2.GaussianBlur(fill(q,.8,rim=0 if b['field'][f]['inner'] else 2),(0,0),.55)))
 items.sort(key=lambda t:-t[1].shape[0]); WD=d0.shape[1]+4; x=y=row=0; at={}
 for k,q in items:
     h,w=q.shape[:2]

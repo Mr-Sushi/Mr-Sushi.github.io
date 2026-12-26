@@ -35,7 +35,7 @@ const FRONT=sq(-C.W/2,C.W/2,C.HB,C.D/2),FOOT=sq(-C.W/2,C.W/2,.2,C.D/2),TOP=up(C.
 const VIEWS=G.VIEWS={closed:[-24,13,[...FOOT,...sq(-C.W/2,C.W/2,0,-C.D/2),...sq(-C.W/2,C.W/2,C.HB+C.HL,-C.D/2),...sq(-C.W/2,C.W/2,C.HB+C.HL,C.D/2),[-31,0,-12],[30,0,8]]],
  whole:[-15,17,[...FOOT,...TOP,...sq(-C.W/2,C.W/2,0,-C.D/2)]],phone:[-19,27,[...FOOT,...TOP,[-31.5,0,-1],[-30,0,15],[-22,0,15]]],
  play:[0,34,[...GLASS,...FRONT]],hands:[0,42,[...GLASS,...FRONT]],screen:[0,16,[...up(12,21.2),...up(12,4.6)]],desk:[0,58,[...FRONT,...sq(-C.W/2,C.W/2,C.HB,-C.D/2)]],
- paper1:[9,34,[...GLASS,[-18,.2,14],[17.7,.2,21],[2,.2,21]]],paper:[13,42,[...up(12.5,12),[-18,.2,12],[17,.2,33],[5,.2,33]]],air:[3,22,[[-24,24,17],[26,24,17],...FOOT,...up(12.5,20.4)]],tray:[-14,38,[...GLASS,...FRONT]],vents:[-24,27,[...up(14,15),[-17,C.HB,11],[2,C.HB,11]]],
+ paper1:[9,34,[...GLASS,[-18,.2,14],[17.7,.2,21],[2,.2,21]]],paper:[13,41,[...up(12.5,14),[-18,.2,12],[17,.2,25],[5,.2,25]]],air:[3,22,[[-20,24,17],[22,24,17],...FOOT,...up(12.5,20.4)]],tray:[-14,38,[...GLASS,...FRONT]],vents:[-24,27,[...up(14,15),[-17,C.HB,11],[2,C.HB,11]]],
  roll:[0,72,[[-1,C.DECK,-11],[18,C.DECK,-11],[-1,C.DECK,8],[18,C.DECK,8]]],
  inside:[-24,36,[...FOOT,...TOP,...sq(-C.W/2,C.W/2,0,-C.D/2)]],back:[204,17,[...FOOT,...TOP,...sq(-C.W/2,C.W/2,0,-C.D/2-6)]],right:[38,17,[...FOOT,...TOP,...sq(-C.W/2,C.W/2,0,-C.D/2)]]};
 function area(){if(G.full)return G.full;const e=$('#x-side'),r=e.getBoundingClientRect(),b=box.getBoundingClientRect(),low=getComputedStyle(e).borderTopLeftRadius!=='0px'&&r.width>vw*.9;if(room.classList.contains('free'))return vw>860&&vh>560?{x:0,y:20,w:vw,h:vh-60}:{x:0,y:56,w:vw,h:vh-136};return low?{x:0,y:56,w:vw,h:Math.max(120,r.top-b.top-56)}:{x:r.right-b.left,y:22,w:vw-(r.right-b.left),h:vh-34}}
@@ -176,16 +176,16 @@ G.send=async()=>{const a=ph.localToWorld(new T.Vector3(0,1.2,-1.5)),b=P.screen.g
 
 /* ---------- the paper ---------- */
 let run0=null,busy=null;
-G.foldUp=(s=1,then=true)=>{if(pp.state!=='out')return busy||Promise.resolve();pp.state='air';window.CASE_ON('lift');return busy=(async()=>{if(still)s=.01;const x=3684;if(P.at.shelf<90)go('shelf',94,500);
+G.foldUp=(s=1,then=true)=>{if(pp.state!=='out')return busy||Promise.resolve();pp.state='air';window.CASE_ON('lift');return busy=(async()=>{if(still)s=.01;const x=K.DOTS;if(P.at.shelf<90)go('shelf',94,500);
   await tween(1250*s,k=>{pp.lay(x,ease(k),1.1);need(1)});pp.toAir();const old=kept.length?shelve(s):0;await wait(420*s);await tween(2300*s,k=>{pp.fold(ease(k));need(1)});await wait(260*s);await old;await tween(1150*s,k=>{pp.land(k);pp.fold(1+.0193*k);need(1)});
   const z=pp.wrap.clone(true);z.traverse(m=>{if(m.isMesh){const c=m.material.clone();m.material=c.map?pp.inky(c):c}m.userData=m.userData.kind?{kind:'tray'}:{}});scene.add(z);kept.unshift(z);pp.clear();need(1);busy=null;window.CASE_ON('tray');if(then&&F.Tell.state==='done')F.perform()})()};
 // the zine that lay on the tray goes up onto the little shelf, in front of the others. Three stay there
 const shelve=async s=>{const z=kept[0];if(!z)return;const a=z.position.clone(),q=z.quaternion.clone(),n=Math.min(2,kept.length-1),b=new T.Vector3(C.TRAY[0],SH.y,SH.z+.17*(n+1)),e=new T.Quaternion().setFromEuler(new T.Euler(-SH.a,0,0)),m=new T.Vector3(a.x,25.5,4.6);if(kept.length>3)scene.remove(kept.pop());kept.slice(1).forEach(k=>k.position.z-=n>1?.17:0);
  await tween(640*s,k=>{const t=ease(k);z.position.lerpVectors(a,m,t);z.quaternion.slerpQuaternions(q,e,clamp(t*1.2,0,1));need(1)});await tween(460*s,k=>{z.position.lerpVectors(m,b,ease(k));need(1)})};
-G.on.paper=(k,d)=>{if(k==='touch'&&d==='paper'&&F.Tell.state==='done')G.foldUp();if(k==='perform'&&d==='done'&&pp.state==='out')G.foldUp(.6,false);if(k==='print'&&pp.state==='out'){if(pp.len>45)G.foldUp(.35,false);else pp.clear()}
- if(k==='go'){if(pp.state==='out'){if(pp.len>45.9)G.foldUp(.5,false);else{pp.clear();need(1)}}}};
+G.on.paper=(k,d)=>{if(k==='touch'&&d==='paper'&&F.Tell.state==='done')G.foldUp();if(k==='perform'&&d==='done'&&pp.state==='out')G.foldUp(.6,false);if(k==='print'&&pp.state==='out'){if(pp.len>K.DOTS/80-1)G.foldUp(.35,false);else pp.clear()}
+ if(k==='go'){if(pp.state==='out'){if(pp.len>K.DOTS/80-.15)G.foldUp(.5,false);else{pp.clear();need(1)}}}};
 function papers(dt){const r=F.Tell.run;if(r&&r!==run0&&!busy){run0=r;pp.use(r.cv);pp.state='out'}
- if(pp.state==='out'&&r&&r===run0){const x=r.x,o=pp.off||0,to=x>=3684&&F.Tell.state==='done'?1.1:0;pp.off=to?Math.min(to,o+dt*.0012):0;if(x!==pp.x||pp.off!==o){pp.x=x;pp.lay(x,0,pp.off);need(1)}}}
+ if(pp.state==='out'&&r&&r===run0){const x=r.x,o=pp.off||0,to=x>=K.DOTS&&F.Tell.state==='done'?1.1:0;pp.off=to?Math.min(to,o+dt*.0012):0;if(x!==pp.x||pp.off!==o){pp.x=x;pp.lay(x,0,pp.off);need(1)}}}
 G.kept=kept;const SH={y:17.78,z:2.55,a:.07};
 
 /* ---------- every frame ---------- */
@@ -212,7 +212,8 @@ function loop(t){requestAnimationFrame(loop);if(G.asleep){last=null;return}const
 size();G.now(false);[0,1,2].forEach(i=>P.fader(i,50));
  ph=G.ph=await K.phone(P);scene.add(ph);ph.visible=false;G.shadeOf(ph,X.blot(160,300,38,16),12,20,.3,.012,.4,.42);cards=await K.cards();cards.forEach(c=>scene.add(c));spots.phone=ring(band(8.3,16.5,1.5,.26),0,.03,0,ph);
  await F.Paper.fonts().catch(()=>0);
- // the zine that stands on the shelf from an earlier walk: its cover is drawn like every other
- {const im=new Image();im.src='s4a.jpg';await im.decode().catch(()=>0);if(im.width){const cols=Music.colsFromPoints([[.03,.74],[.2,.6],[.34,.36],[.5,.2],[.64,.3],[.78,.52],[.97,.62]]),t=X.toTex(F.Paper.cover(2,{photo:im,line:cols,mine:cols.map(()=>1),title:'Some for later',sub:'Tyne bridges, 15:15'}),{once:1}),g=new T.PlaneGeometry(7.62,5.64),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setY(i,u.getY(i)*1.1875-.09375);const m=new T.Mesh(g,pp.inky(new T.MeshStandardMaterial({color:'#fffdf8',roughness:.75,map:t})));m.receiveShadow=true;m.position.set(-11.4,SH.y,SH.z);m.position.sub(P.shelf.position);m.rotation.x=-SH.a;P.shelf.add(m)}}
- G.guide=guide(G);Object.assign(V,aim(preset));need(1);$('#x-wait').style.opacity=0;setTimeout(()=>$('#x-wait').hidden=true,450);G.ready=true;if(!window.FILM)requestAnimationFrame(loop)
+ G.guide=guide(G);Object.assign(V,aim(preset));need(1);$('#x-wait').style.opacity=0;setTimeout(()=>$('#x-wait').hidden=true,450);G.ready=true;if(!window.FILM)requestAnimationFrame(loop);
+ // the zine that stands on the shelf from an earlier walk: the first page of what the case made of the bridges
+ const cols=Music.colsFromPoints([[.03,.74],[.2,.6],[.34,.36],[.5,.2],[.64,.3],[.78,.52],[.97,.62]]),t=X.toTex(await F.leaf(3,0,cols),{once:1}),g=new T.PlaneGeometry(7.62,5.64),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setY(i,u.getY(i)*1.1875-.09375);
+ const m=new T.Mesh(g,pp.inky(new T.MeshStandardMaterial({color:'#fffdf8',roughness:.75,map:t})));m.receiveShadow=true;m.position.set(-11.4,SH.y,SH.z);m.position.sub(P.shelf.position);m.rotation.x=-SH.a;P.shelf.add(m);need(1)
 })().catch(e=>{console.error(e);$('#x-wait').hidden=true;$('#x-none').hidden=false});

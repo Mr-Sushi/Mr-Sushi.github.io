@@ -3,6 +3,7 @@ import * as T from 'three';
 import * as X from './tex.js';
 import {slab,DECK,MOUTH,TRAY,TOP} from './case.js';
 const {clamp,lerp}=T.MathUtils, DOT=1/80, PW=614*DOT, PH=5.7, RIM=(PH*80-384)/768; // eighty dots to a centimetre. The paper is 57 mm wide and printed on 48 of them
+export const PAGES=5,DOTS=614*PAGES; // four pages of the story and the one with the QR code, 384 mm in all
 export const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, out3=x=>1-Math.pow(1-x,3);
 
 /* ---------- the phone, with the walk on it ---------- */
@@ -44,8 +45,8 @@ export function paper(P,mat){
  const inky=m=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#ifdef USE_MAP\nvec4 ink=texture2D(map,vMapUv,-.85);ink.rgb=pow(ink.rgb,vec3(1.7));if(vMapUv.y<0.||vMapUv.y>1.)ink.rgb=vec3(1.);diffuseColor*=ink;\n#endif')};m.customProgramCacheKey=()=>'inky';return m};
  const front=inky(new T.MeshStandardMaterial({color:'#fffdf8',roughness:.75,side:T.FrontSide})),back=new T.MeshStandardMaterial({color:'#f1ece0',roughness:.85,side:T.BackSide}),A=new T.Mesh(g,front),B=new T.Mesh(g,back);A.castShadow=true;A.receiveShadow=B.receiveShadow=true;
  const strip=new T.Group();strip.add(A,B);strip.visible=false;A.frustumCulled=B.frustumCulled=false;A.userData={kind:'paper'};
- // the same strip as six leaves, hinged like the real one
- const rig=new T.Group(),leaf=[],lm=[];let on=rig;for(let i=0;i<6;i++){const h=new T.Group();if(i)h.position.x=PW;on.add(h);const m=inky(front.clone()),pg=new T.PlaneGeometry(PW,PH);{const u=pg.attributes.uv;for(let k=0;k<u.count;k++)u.setXY(k,(i+u.getX(k))/6,u.getY(k)*(1+2*RIM)-RIM)}const a=new T.Mesh(pg,m),b=new T.Mesh(pg,back);for(const k of [a,b]){k.position.x=PW/2;k.castShadow=true;k.receiveShadow=true;h.add(k)}a.userData={kind:'zine'};leaf.push(h);lm.push(m);on=h}
+ // the same strip as five leaves, hinged like the real one
+ const rig=new T.Group(),leaf=[],lm=[];let on=rig;for(let i=0;i<PAGES;i++){const h=new T.Group();if(i)h.position.x=PW;on.add(h);const m=inky(front.clone()),pg=new T.PlaneGeometry(PW,PH);{const u=pg.attributes.uv;for(let k=0;k<u.count;k++)u.setXY(k,(i+u.getX(k))/PAGES,u.getY(k)*(1+2*RIM)-RIM)}const a=new T.Mesh(pg,m),b=new T.Mesh(pg,back);for(const k of [a,b]){k.position.x=PW/2;k.castShadow=true;k.receiveShadow=true;h.add(k)}a.userData={kind:'zine'};leaf.push(h);lm.push(m);on=h}
  rig.visible=false;const wrap=new T.Group();wrap.add(rig);
  let tex=null,src=null,len=0,shown=-1,lift=0,pull=0;const a=new T.Vector3(),b=new T.Vector3(),n=new T.Vector3(),f0=new T.Vector3(),f1=new T.Vector3(),ux=new T.Vector3(),uy=new T.Vector3(),nn=new T.Vector3();
  const o={inky,strip,wrap,rig,front:A,leaf,get len(){return len},state:'none', // none, out, air, tray
@@ -53,11 +54,11 @@ export function paper(P,mat){
   air:{c:new T.Vector3(1,20,19),x:new T.Vector3(1,0,0),y:new T.Vector3(0,.82,-.57)},
   use(cv){if(src===cv)return;src=cv;tex=X.toTex(cv,{once:1});tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;front.map=tex;front.needsUpdate=true;lm.forEach(m=>{m.map=tex;m.needsUpdate=true});shown=-1},
   // x: how many dots are printed. up: 0 lies as it came out, 1 is held flat in the air. off: how far it was pulled from the mouth
-  lay(x,up=0,off=0){len=x*DOT;lift=up;pull=off;if(tex&&(x-shown>5||x<shown||x>=3684&&shown<3684)){tex.needsUpdate=true;shown=x}strip.visible=len>.05;if(!strip.visible)return;
-   const tot=6*PW,W=PH/2;ux.copy(o.air.x);uy.copy(o.air.y);nn.crossVectors(ux,uy);
+  lay(x,up=0,off=0){len=x*DOT;lift=up;pull=off;if(tex&&(x-shown>5||x<shown||x>=DOTS&&shown<DOTS)){tex.needsUpdate=true;shown=x}strip.visible=len>.05;if(!strip.visible)return;
+   const tot=PAGES*PW,W=PH/2;ux.copy(o.air.x);uy.copy(o.air.y);nn.crossVectors(ux,uy);
    for(let i=0;i<=N;i++){const s=i/N*len,p=at(s+off),q=at(s+off+.05),d=len-s,curl=len>4&&d<2.6?Math.pow(1-d/2.6,2)*.42*(1-up):0;n.set(0,q.z-p.z,-(q.y-p.y)).normalize();
     // cv x runs from the far end back to the mouth, the top of the page is on the left
-    f0.copy(o.air.c).addScaledVector(ux,(len-s)-tot/2);for(let k=0;k<2;k++){const e=k?1:-1,j=(i*2+k)*3;a.set(MOUTH.x+e*W,p.y+n.y*curl,p.z+n.z*curl);b.copy(f0).addScaledVector(uy,-e*W);a.lerp(b,up);pos.set([a.x,a.y,a.z],j);f1.set(0,n.y,n.z).lerp(nn,up).normalize();nor.set([f1.x,f1.y,f1.z],j);uv.set([(x-s*80)/3684,k?-RIM:1+RIM],(i*2+k)*2)}}
+    f0.copy(o.air.c).addScaledVector(ux,(len-s)-tot/2);for(let k=0;k<2;k++){const e=k?1:-1,j=(i*2+k)*3;a.set(MOUTH.x+e*W,p.y+n.y*curl,p.z+n.z*curl);b.copy(f0).addScaledVector(uy,-e*W);a.lerp(b,up);pos.set([a.x,a.y,a.z],j);f1.set(0,n.y,n.z).lerp(nn,up).normalize();nor.set([f1.x,f1.y,f1.z],j);uv.set([(x-s*80)/DOTS,k?-RIM:1+RIM],(i*2+k)*2)}}
    g.attributes.position.needsUpdate=g.attributes.normal.needsUpdate=g.attributes.uv.needsUpdate=true;g.computeBoundingSphere()},
   // 0 is the open strip, 1 the closed zine
   fold(f){const A=f*176/57.296,k=f*f*(3-2*f),R=-A/2*(1-k);let x=0,lo=0,hi=0;leaf.forEach((h,i)=>{const w=i%2?R+A:R;h.rotation.y=i?(i%2?A:-A):0;x+=Math.cos(w)*PW;lo=Math.min(lo,x);hi=Math.max(hi,x)});rig.rotation.y=R;rig.position.x=-(lo+hi)/2},

@@ -1,5 +1,6 @@
 """From the finished design to what the web page draws: one mesh for every thing that moves, fine enough to carry its light, and the same case open and shut for the light to be worked out."""
 import json,base64,re,os,sys,numpy as np
+from scipy.spatial import cKDTree
 import props
 HERE=os.path.dirname(os.path.abspath(__file__)); WORK=os.environ.get('WORK','/tmp/fretcase'); os.makedirs(WORK,exist_ok=True)
 B=os.environ['FRETCASE']+'/'; PRJ=B+'project'; TABLE=None
@@ -32,16 +33,19 @@ def kind(b,n):
     if n.startswith(('levers','slider_caps','power_switch')): return 'dark'
     if n.startswith('sliders'): return 'metal'
     return 'petg'
+# the carved lines: 1 on the sides, 2 on the top
+CUT={k:1 for k in('front_grain','back_grain','side_grain','corner_lines','more_corner_lines','stave_low','stave_second','stave_third','stave_high','stave_fifth')}|{k:2 for k in('top_grain','bones','border_lines')}
 push=None
 bt=next(b for b in O['bodies'] if name(b)=='button_yellow'); push=[any(q in('push','soft_push') for q in f.get('features') or []) for f in bt['faces']]
 parts=[] # node, positions (open), normals, positions (shut), normals, triangles, colour and shine per triangle
 for b in O['bodies']:
     n=name(b); k=node(n)
     if not k: continue
-    s=O['shapes'][b['shape']]; P,N,I=arr(s); M0=mtx(b); M1=mtx(shut[n]); fc=facecols(b['file']); kd=kind(b,n); col=np.full(len(I),b.get('color') or '#cccccc',object); kk=np.full(len(I),kd,object)
+    s=O['shapes'][b['shape']]; P,N,I=arr(s); M0=mtx(b); M1=mtx(shut[n]); fc=facecols(b['file']); kd=kind(b,n); col=np.full(len(I),b.get('color') or '#cccccc',object); kk=np.full(len(I),kd,object); cut=np.zeros(len(I),int); shell=n.startswith(('base_','lid_')) and 'leaves' not in n
     for f,g in zip(b.get('faces') or [],s['faces']):
         c=next((fc[q] for q in reversed(f.get('features') or []) if q in fc),None); a=slice(g['first'],g['first']+g['count'])
         if c: col[a]=c
+        if shell: cut[a]=max([CUT.get(q,0) for q in f.get('features') or []]+[0])
         if n=='ipad': kk[a]='glass' if c else 'metal'; col[a]='#0b0c0e' if c else '#7f8184'
         if n.startswith('sliders'): col[a]='#8f9397'
     flip=np.linalg.det(M0[:3,:3])<0; I=I[:,::-1] if flip else I
@@ -52,12 +56,12 @@ for b in O['bodies']:
             pass
         up=np.zeros(len(I),bool)
         for g,u in zip(s['faces'],push): up[g['first']:g['first']+g['count']]=u
-        parts.append((k,n,p0,n0,p1,n1,I[up],col[up],kk[up])); parts.append(('base',n+'.rim',p0,n0,p1,n1,I[~up],col[~up],kk[~up])); continue
+        parts.append((k,n,p0,n0,p1,n1,I[up],col[up],kk[up],cut[up])); parts.append(('base',n+'.rim',p0,n0,p1,n1,I[~up],col[~up],kk[~up],cut[~up])); continue
     if n=='power_switch':
         up=np.zeros(len(I),bool)
         for f,g in zip(b['faces'],s['faces']): up[g['first']:g['first']+g['count']]='rocker' in (f.get('features') or [])
-        print('rocker',up.sum(),'of',len(up)); parts.append(('rocker',n,p0,n0,p1,n1,I[up],col[up],kk[up])); parts.append(('base',n+'.rim',p0,n0,p1,n1,I[~up],col[~up],kk[~up])); continue
-    parts.append((k,n,p0,n0,p1,n1,I,col,kk))
+        print('rocker',up.sum(),'of',len(up)); parts.append(('rocker',n,p0,n0,p1,n1,I[up],col[up],kk[up],cut[up])); parts.append(('base',n+'.rim',p0,n0,p1,n1,I[~up],col[~up],kk[~up],cut[~up])); continue
+    parts.append((k,n,p0,n0,p1,n1,I,col,kk,cut))
 lo=min(p[2][:,2].min() for p in parts); TABLE=lo; print('the table is at',round(float(lo),3))
 print('open  x %.1f %.1f  y %.1f %.1f  z %.1f %.1f'%tuple(np.r_[[f(np.concatenate([p[2] for p in parts])[:,i]) for i in range(3) for f in(np.min,np.max)]]))
 
@@ -97,6 +101,18 @@ FIELD=dict(deck=('deck_',0,SZ,112.,SZ*112,SX,SY,(177,117),True,1.25),lining=('li
  lF=('lid_',1,-SY,120.,-SY*120+SZ*142.5,SX,SZ,(181,23.5),False,1.7),lB=('lid_',1,SY,120.,SY*120+SZ*142.5,SX,SZ,(181,23.5),False,1.7),lL=('lid_',1,-SX,180.,-SX*180+SZ*142.5,SY,SZ,(121,23.5),False,1.7),lR=('lid_',1,SX,180.,SX*180+SZ*142.5,SY,SZ,(121,23.5),False,1.7),
  lT=('lid_',1,SZ,165.,SZ*165,SX,SY,(181,121),False,1.7))
 HINGE=np.array([0,125.4,120.]); _a=np.radians(-104); UP=np.array([[1,0,0],[0,np.cos(_a),-np.sin(_a)],[0,np.sin(_a),np.cos(_a)]]) # from shut to open, for what sits on the lid
+# the outside of the shut case as it is without its carved lines: upright walls 180 and 120 from the middle, corners round by 19, a slant of 5 above and below
+def under(p):
+    """how far below the outside a point lies, seen from the side"""
+    d=np.abs(p[:,:2])-[161,101]; return 19-np.hypot(*np.maximum(d,0).T)-np.minimum(d.max(1),0)
+def skin(p,n):
+    """does a point lie on the outside? The round corners are drawn with few straight pieces, a little inside the true round"""
+    d=np.abs(p[:,:2])-[161,101]; c=(d>.5).all(1); out=(np.maximum(d,0)*np.sign(p[:,:2])*n[:,:2]).sum(1)>.5*np.hypot(*np.maximum(d,0).T)
+    return under(p)<=np.maximum(0,np.maximum(p[:,2]-160,5-p[:,2]))+np.where(c&(out|(np.abs(n[:,2])>.5)),.3,.1)
+def outside(p,cut):
+    """the place on the outside above a point of a carved line, and the way it looks there"""
+    d=np.abs(p[:,:2])-[161,101]; g=np.maximum(d,0); r=np.hypot(*g.T); flat=r<1e-6; g[flat]=np.eye(2)[d[flat].argmax(1)]; g/=np.linalg.norm(g,axis=1,keepdims=True)+1e-9; g*=np.sign(p[:,:2])
+    q=p.copy(); n=np.zeros_like(p); s=cut==1; q[s,:2]+=g[s]*under(p)[s,None]; n[s,:2]=g[s]; q[~s,2]=165; n[~s,2]=1; return q+n*.05,n
 def main():
     import time; t0=time.time(); say=lambda *a: print('%5.0fs'%(time.time()-t0),*a,flush=True)
     e=np.load(WORK+'/env.npy'); np.concatenate([[e.shape[1],e.shape[0]],e.ravel()]).astype('<f4').tofile(WORK+'/env.bin')
@@ -106,7 +122,7 @@ def main():
     scenes=[]
     for pose in(0,1):
         L=[]
-        for k,n,p0,n0,p1,n1,I,c,kk in parts:
+        for k,n,p0,n0,p1,n1,I,c,kk,cut in parts:
             if k=='inside' or k.startswith('cap'): continue
             p=(p0,p1)[pose]; u,inv=np.unique(c.astype(str),return_inverse=True); al=np.array([lin(x) for x in u])[inv.ravel()]; L.append(np.concatenate([p[I].reshape(-1,9),al],1))
         for p,n,t,c,r in things: L.append(np.concatenate([p[t].reshape(-1,9),np.tile(lin(c),(len(t),1))],1))
@@ -117,7 +133,7 @@ def main():
     else:
         for pose in(0,1):
             P=[];N=[];own=[]
-            for j,(k,n,p0,n0,p1,n1,I,c,kk) in enumerate(parts):
+            for j,(k,n,p0,n0,p1,n1,I,c,kk,cut) in enumerate(parts):
                 if k=='inside': continue
                 p,q=((p0,n0),(p1,n1))[pose]; tri=p[I]; g=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); L=np.linalg.norm(g,axis=1); g/=L[:,None]+1e-12; s=np.sign((g*q[I].sum(1)).sum(1)); g*=np.where(s==0,1,s)[:,None]; m=np.where(L/2>30,7,4)
                 for b in range(7): w=m>b; P.append(np.einsum('k,ikj->ij',B[b],tri[w])); N.append(g[w]); own.append(np.stack([np.full(w.sum(),j),np.nonzero(w)[0]],1))
@@ -132,41 +148,52 @@ def main():
             seen[j]|=h[at:at+len(p[6])]; at+=len(p[6])
     say('drawn from 480 sides, twice')
     out={}; before=after=0
-    for j,(k,n,p0,n0,p1,n1,I,c,kk) in enumerate(parts):
-        w=seen[j].copy()
+    for j,(k,n,p0,n0,p1,n1,I,c,kk,cut) in enumerate(parts):
+        w=seen[j].copy(); shell=n.startswith(('base_','lid_')) and 'leaves' not in n
         if k=='inside': w[:]=True
+        if shell: out3=skin(p1,n1)[I].all(1); w|=cut>0; w|=out3 # the outside stays whole, however small a piece of it is
         for own,o in keep: q=own[:,0]==j; np.logical_or.at(w,own[q,1],o[q]>0)
-        before+=len(I); after+=w.sum(); I,c,kk=I[w],c[w],kk[w]
+        before+=len(I); after+=w.sum(); I,c,kk,cut=I[w],c[w],kk[w],cut[w].copy()
+        if shell: cut[(cut==0)&out3[w]]=3 # 3: the outside itself
         if not len(I): continue
         fld=np.zeros(len(I),int)
         for fi,(pre,pose,nn,dd,*_) in enumerate(FIELD.values()):
             if n.startswith(pre) and 'leaves' not in n: tri=(p0,p1)[pose][I]; g=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); g/=np.linalg.norm(g,axis=1)[:,None]+1e-12; fld[(np.abs(g@nn)>.9995)&(np.abs(tri.mean(1)@nn-dd)<.06)&(((n0,n1)[pose][I].sum(1)@nn)>0)]=fi+1
-        grain=n.startswith(('base_','lid_')) and 'leaves' not in n
-        lim=np.full(len(I),46. if grain else 9. if n in('zine_tray','zine_lid') else 14.); lim[fld>0]=1e9
+        lim=np.full(len(I),46. if shell else 9. if n in('zine_tray','zine_lid') else 14.); lim[cut==3]=9; lim[(cut==1)|(cut==2)]=22; lim[fld>0]=1e9
         if k=='inside': lim[:]=1e9
-        V,I,A=split([p0,n0,p1,n1],I,[c,kk,fld],lim); out.setdefault(k,[]).append((V,I,A,n))
-    for p,n,t,c,r in things: out.setdefault('things',[]).append(([p,n,p,n],t,[np.full(len(t),c,object),np.full(len(t),'r%.2f'%r,object),np.zeros(len(t),int)],'thing'))
+        V,I,A=split([p0,n0,p1,n1],I,[c,kk,fld,cut],lim); out.setdefault(k,[]).append((V,I,A,n))
+    for p,n,t,c,r in things: out.setdefault('things',[]).append(([p,n,p,n],t,[np.full(len(t),c,object),np.full(len(t),'r%.2f'%r,object),np.zeros(len(t),int),np.zeros(len(t),int)],'thing'))
     say('triangles',before,'of the design,',after,'to be seen,',sum(len(x[1]) for v in out.values() for x in v),'after making them finer')
     # 2. one mesh a node, points that are the same become one
     M={}; pi={}
     for k,L in out.items():
         X=[]
         for V,I,A,n in L:
-            code=np.array([pi.setdefault((a,b),len(pi)) for a,b in zip(A[0],A[1])]) if len(I) else np.zeros(0,int); fl=I.ravel(); at=np.repeat(code+A[2]*256,3); X.append(np.concatenate([np.concatenate([v[fl] for v in V],1),at[:,None]],1))
-        X=np.concatenate(X); key=np.round(X*np.r_[[200]*3,[60]*3,[200]*3,[60]*3,[1]]).astype(np.int64); _,f,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); X=X[f]; J=inv.reshape(-1,3); J=J[(J[:,0]!=J[:,1])&(J[:,1]!=J[:,2])&(J[:,0]!=J[:,2])]; M[k]=(X,J)
+            code=np.array([pi.setdefault((a,b),len(pi)) for a,b in zip(A[0],A[1])]) if len(I) else np.zeros(0,int); fl=I.ravel(); at=np.repeat(np.stack([code+A[2]*256,A[3]],1),3,axis=0); X.append(np.concatenate([np.concatenate([v[fl] for v in V],1),at],1))
+        X=np.concatenate(X); key=np.round(X*np.r_[[200]*3,[60]*3,[200]*3,[60]*3,[1,1]]).astype(np.int64); _,f,inv=np.unique(key,axis=0,return_index=True,return_inverse=True); X=X[f]; J=inv.reshape(-1,3); J=J[(J[:,0]!=J[:,1])&(J[:,1]!=J[:,2])&(J[:,0]!=J[:,2])]; M[k]=(X,J)
     pal=[None]*len(pi)
     for (c,s),i in pi.items(): r,m=SHINE[s] if s in SHINE else (float(s[1:]),0.); pal[i]=(c,s,r,m)
     say({k:(len(x),len(j)) for k,(x,j) in M.items()}, len(pal),'colours')
     # 3. light. A point at the foot of a wall would only see the wall: every point is looked at from a little way into its largest flat neighbour
-    ks=[k for k in M if k!='inside']; L=[]
+    ks=[k for k in M if k!='inside']; L=[]; LOOK={}
     for pose in(0,1):
-        P=[];N=[];need=[]
+        P=[];N=[];need=[];cut=[]
         for k in ks:
-            X,J=M[k]; p=X[:,6*pose:6*pose+3]; q=X[:,6*pose+3:6*pose+6]; tri=p[J]; g=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); a=np.linalg.norm(g,axis=1); g/=a[:,None]+1e-12; c=tri.mean(1); best=np.zeros(len(p)); to=p.copy()
+            X,J=M[k]; p=X[:,6*pose:6*pose+3]; q=X[:,6*pose+3:6*pose+6].copy(); tri=p[J]; g=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]); a=np.linalg.norm(g,axis=1); g/=a[:,None]+1e-12; c=tri.mean(1); best=np.zeros(len(p)); to=p.copy()
             for m in range(3):
                 v=J[:,m]; flat=np.abs((g*q[v]).sum(1))>.9985; o=np.argsort(np.where(flat,a,0)); v,cc,aa,ff=v[o],c[o],a[o],flat[o]; w=ff&(aa>best[v]); to[v[w]]=cc[w]; best[v[w]]=aa[w]
-            d=to-p; l=np.linalg.norm(d,axis=1); st=np.minimum(1.2,l*.25); P.append(p+d/(l[:,None]+1e-9)*st[:,None]+q*.08*(l>0)[:,None]); N.append(q); need.append(X[:,12]<256)
-        P=np.concatenate(P);N=np.concatenate(N);need=np.concatenate(need); o=np.zeros((len(P),4),'f4'); o[need]=run('bake',pose,P[need],N[need],SPP,scenes); L.append(o); say('light, pose',pose,need.sum(),'points, mean',o[need][:,:3].mean(0).round(3))
+            d=to-p; l=np.linalg.norm(d,axis=1); st=np.minimum(1.2,l*.25); at=p+d/(l[:,None]+1e-9)*st[:,None]+q*.08*(l>0)[:,None]; c=X[:,13].astype(int); w=(c==1)|(c==2)
+            if w.any(): # a carved line takes the light that falls on the outside above it
+                a,b=outside(X[w,6:9],c[w]); at[w],q[w]=((a-HINGE)@UP.T+HINGE,b@UP.T) if k=='lid' and pose==0 else (a,b)
+            if pose==0: LOOK[k]=q # a carved line shines like the outside it is cut into
+            P.append(at); N.append(q); need.append(X[:,12]<256); cut.append(np.where(c>0,c+4*ks.index(k),0))
+        P=np.concatenate(P);N=np.concatenate(N);need=np.concatenate(need);cut=np.concatenate(cut); o=np.zeros((len(P),4),'f4'); o[need]=run('bake',pose,P[need],N[need],SPP,scenes)
+        # what lies right under a corner or a latch sees nothing. It takes the light from around it, so that no dark edge shows beside the part
+        F=np.concatenate([P/8,N*2],1)
+        for i in np.unique(cut[cut>0]//4*4+(cut[cut>0]%4==2)): # node by node, the lines on the top by themselves
+            m=need&(cut>0)&(cut//4*4+(cut%4==2)==i); ok=m&(o[:,3]>=.05); no=m&(o[:,3]<.05)
+            if ok.sum()>6 and no.any(): dd,ii=cKDTree(F[ok]).query(F[no],k=6); ww=1/(dd**2+.05); o[no]=(o[ok][ii]*ww[...,None]).sum(1)/ww.sum(1)[:,None]
+        line=need&((cut%4==1)|(cut%4==2)); o[line,:3]*=[.67,.60,.52]; o[line,3]=.70; o[need&(cut%4==3),3]=.96; L.append(o); say('light, pose',pose,need.sum(),'points, mean',o[need][:,:3].mean(0).round(3))
     nx,ny=500,331; x=np.linspace(DESK[0],DESK[1],nx,endpoint=False)+(DESK[1]-DESK[0])/nx/2; y=np.linspace(DESK[3],DESK[2],ny,endpoint=False)-(DESK[3]-DESK[2])/ny/2; X,Y=np.meshgrid(x,y); D=[]
     for pose in(0,1): P=np.stack([X.ravel(),Y.ravel(),np.full(X.size,TABLE+.01)],1); D.append(run('bake',pose,P,np.tile([0,0,1.],(len(P),1)),SPP,scenes).reshape(ny,nx,4)); say('light on the desk, pose',pose)
     maps={}
@@ -178,5 +205,5 @@ def main():
         maps[f]=m
     say('light on the flat fields')
     field={f:dict(pre=pre,inner=inner,half=[hu,hv],o=(o if own==0 or pre=='base_' else (o-HINGE)@UP.T+HINGE).tolist(),u=(u if own==0 or pre=='base_' else u@UP.T).tolist(),v=(v if own==0 or pre=='base_' else v@UP.T).tolist()) for f,(pre,own,nn,dd,o,u,v,(hu,hv),inner,step) in FIELD.items()}
-    import pickle; pickle.dump(dict(M=M,L=L,ks=ks,pal=pal,D=D,maps=maps,field=field,desk=DESK,table=float(TABLE),sun=SUNDIR.tolist(),sunl=SUN.tolist()),open(WORK+'/%s.pkl'%NAME,'wb')); say('done')
+    import pickle; pickle.dump(dict(M=M,N=LOOK,L=L,ks=ks,pal=pal,D=D,maps=maps,field=field,desk=DESK,table=float(TABLE),sun=SUNDIR.tolist(),sunl=SUN.tolist()),open(WORK+'/%s.pkl'%NAME,'wb')); say('done')
 if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='bake': SPP=int(sys.argv[2]); NAME=sys.argv[3]; main()

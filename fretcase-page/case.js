@@ -18,9 +18,9 @@ export function slab(w,d,r,h,b=.05){const g=new T.ExtrudeGeometry(rr(w-2*b,d-2*b
    Every point of the mesh knows how much light reaches it with the lid open and with the lid shut. The desk and the big flat walls have it as a picture, light.jpg */
 export const U={open:{value:1},pal:{value:null},light:{value:null},lmax:{value:1.7},rect:{value:null},dim:{value:1},bare:{value:0}}; // bare: the case is glass, and one looks through it at the desk
 export function lit(m,kind,more={}){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U,more);
- s.vertexShader=(kind?'#define DESK\nvarying vec2 vAt;\n':'attribute vec4 la,lb,fu;attribute vec2 ci;uniform sampler2D pal;varying vec3 vC;varying vec2 vRM;varying vec4 vL,vF;varying float vK;\n')+'uniform float open,lmax;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+ s.vertexShader=(kind?'#define DESK\nvarying vec2 vAt;\n':'attribute vec4 la,lb,fu;attribute vec2 ci;uniform sampler2D pal;varying vec3 vC;varying vec2 vRM;centroid varying vec4 vL,vF;varying float vK;\n')+'uniform float open,lmax;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
 ${kind?'vAt=vec2(uv.x,1.-uv.y);':`{vec4 q=texelFetch(pal,ivec2(int(ci.x+.5),0),0);vC=q.rgb;vRM=texelFetch(pal,ivec2(int(ci.x+.5),1),0).rg;vec4 k=mix(vec4(lb.rgb*lb.rgb,lb.a),vec4(la.rgb*la.rgb,la.a),open);vL=vec4(k.rgb*lmax,k.a);vF=fu;vK=ci.y;}`}`);
- s.fragmentShader=(kind?'varying vec2 vAt;uniform sampler2D wood;\n':'varying vec3 vC;varying vec2 vRM;varying vec4 vL,vF;varying float vK;\n')+'uniform sampler2D light;uniform vec4 rect[2];uniform float open,lmax,dim,bare;vec3 got(vec2 u){vec3 c=texture2D(light,u).rgb;return c*c*lmax;}\n'+s.fragmentShader
+ s.fragmentShader=(kind?'varying vec2 vAt;uniform sampler2D wood;\n':'varying vec3 vC;varying vec2 vRM;centroid varying vec4 vL,vF;varying float vK;\n')+'uniform sampler2D light;uniform vec4 rect[2];uniform float open,lmax,dim,bare;vec3 got(vec2 u){vec3 c=texture2D(light,u).rgb;return c*c*lmax;}\n'+s.fragmentShader
   .replace('#include <color_fragment>',kind?'vec4 wd=texture2D(wood,vAt*vec2(2.4/1.2,1.59/.6));diffuseColor.rgb=wd.rgb*wd.rgb;':'diffuseColor.rgb=vC;')
   .replace('#include <roughnessmap_fragment>',kind?'float roughnessFactor=mix(.42,.62,wd.a);':'float roughnessFactor=vRM.x;')
   .replace('#include <metalnessmap_fragment>',kind?'float metalnessFactor=0.;':'float metalnessFactor=vRM.y;')
@@ -28,6 +28,8 @@ ${kind?'vAt=vec2(uv.x,1.-uv.y);':`{vec4 q=texelFetch(pal,ivec2(int(ci.x+.5),0),0
 ${kind?'vec3 LL=mix(got(rect[1].xy+vAt*rect[1].zw),got(rect[0].xy+vAt*rect[0].zw),open);{vec2 w=abs(vAt*vec2(240.,159.)-vec2(120.,64.))-vec2(18.,12.);LL=mix(LL,max(LL,vec3(.66,.60,.50)),bare*(1.-smoothstep(-1.,9.,max(w.x,w.y))));}float oc=clamp(dot(LL,vec3(.3,.5,.2))/.93,0.,1.);':'vec3 LL=vL.rgb;float oc=vL.a;if(vK>.5){LL=mix(got(vF.zw),got(vF.xy),open);oc=vK<2.5?clamp(dot(LL,vec3(.3,.5,.2))/.85,0.,1.):.96;}else{float su=mix(.2,1.,smoothstep(.45,.93,oc));reflectedLight.directDiffuse*=su;reflectedLight.directSpecular*=su;}'}
 ${more.air?'LL=max(LL,vec3(.60,.55,.48)*air);oc=max(oc,.8*air);':''}
 irradiance=LL*PI*dim;{float nv=saturate(dot(geometryNormal,geometryViewDir));radiance*=saturate(pow(nv+oc,exp2(-16.*material.roughness-1.))-1.+oc)*dim;}`);
+ // where a pixel is only touched by a fine piece at an edge, light and normal are taken from inside the piece
+ for(const k of ['vertexShader','fragmentShader']){const c='normal_pars_'+k.slice(0,k==='vertexShader'?6:8);s[k]=s[k].replace(`#include <${c}>`,T.ShaderChunk[c].replace('varying vec3 vNormal','centroid varying vec3 vNormal'))}
  if(more.air)s.fragmentShader='uniform float air;\n'+s.fragmentShader;
  if(more.pane)s.fragmentShader=('uniform float pane;\n'+s.fragmentShader).replace('#include <opaque_fragment>','#include <opaque_fragment>\n{float e=1.-saturate(dot(geometryNormal,geometryViewDir));gl_FragColor.a=mix(1.,.13+.62*e*e,pane);}')};
  m.customProgramCacheKey=()=>'lit'+kind+(more.pane?'g':'')+(more.air?'a':'');return m}
@@ -78,11 +80,14 @@ export function build(K){
    [[-1,1,0,1],[1,1,0,1],[1,1,1,0],[1,-1,1,0],[1,-1,0,-1],[-1,-1,0,-1],[-1,-1,-1,0],[-1,1,-1,0]].forEach(([x,o,nx,no],k)=>{const j=(i*8+k)*3;sp[j]=sA.x+x*w;sp[j+1]=p[1]+n[1]*o*h;sp[j+2]=-(p[0]+n[0]*o*h);sn[j]=nx;sn[j+1]=n[1]*no;sn[j+2]=-n[0]*no})}
   sg.attributes.position.needsUpdate=sg.attributes.normal.needsUpdate=true};
  // the lid, by its angle. held: the stay has clicked
- P.setLid=(a,held=a>TH-.001)=>{P.angle=a;const b=TH-a;P.lid.quaternion.setFromAxisAngle(PIV.lid[1],-b);const Q=turned(U0,b),E=elbow(Q,held?-1:1);P.stayL.quaternion.setFromAxisAngle(X1,Math.atan2(E[1]-L0[1],E[0]-L0[0])-a0);P.stayU.position.set(U0.x,Q[1],-Q[0]);P.stayU.quaternion.setFromAxisAngle(X1,Math.atan2(E[1]-Q[1],E[0]-Q[0])-b0);hang(turned(sB,b));
+ P.setLid=(a,held=a>TH-.001)=>{P.angle=a;P.joint.visible=a<.004&&!P.glass;const b=TH-a;P.lid.quaternion.setFromAxisAngle(PIV.lid[1],-b);const Q=turned(U0,b),E=elbow(Q,held?-1:1);P.stayL.quaternion.setFromAxisAngle(X1,Math.atan2(E[1]-L0[1],E[0]-L0[0])-a0);P.stayU.position.set(U0.x,Q[1],-Q[0]);P.stayU.quaternion.setFromAxisAngle(X1,Math.atan2(E[1]-Q[1],E[0]-Q[0])-b0);hang(turned(sB,b));
   U.open.value=Math.pow(Math.max(0,Math.min(1,a/TH)),.7)};
  // the roll of paper under the printer's lid, and a dark floor that no light gets past
  {const g=new T.CylinderGeometry(1.86,1.86,5.7,48,1,true);g.rotateZ(Math.PI/2);const e=new T.RingGeometry(.62,1.86,48);e.rotateY(Math.PI/2);const m=new T.MeshStandardMaterial({color:'#f6f2e8',roughness:.9,side:T.DoubleSide}),q=P.roll=new T.Group();q.add(new T.Mesh(g,m),...[-1,1].map(s=>{const k=new T.Mesh(e,m);k.position.x=s*2.85;return k}));q.position.set(11.7,13.0,-1.2);q.visible=false;q.traverse(k=>{k.castShadow=k.receiveShadow=true});root.add(q)}
- {const g=P.guts=new T.Mesh(new T.BoxGeometry(W-1.2,6.2,D-1.2),new T.MeshBasicMaterial({color:'#17120c'}));g.position.y=7.2;g.castShadow=true;root.add(g)}
+ {const g=P.guts=new T.Mesh(new T.BoxGeometry(W-2.6,6.2,D-2.6),new T.MeshBasicMaterial({color:'#17120c'}));g.position.y=7.2;g.castShadow=true;root.add(g)}
+ // where the lid meets the base: something to see in that hair's breadth, one more fine line and no black gap
+ {const pts=rr(W-.26,D-.26,R-.13).getPoints(8),n=pts.length,v=new Float32Array(n*6),c=new Float32Array(n*6),ix=[],col=new T.Color();pts.forEach((q,i)=>{const l=[Math.max(0,q.x/(W/2)),Math.max(0,-q.x/(W/2)),Math.max(0,q.y/(D/2)),Math.max(0,-q.y/(D/2))].map(x=>x*x*x*x),s=l.reduce((a,b)=>a+b)||1,e=(l[0]*.45+l[1]*.75+l[2]*.5+l[3]*.9)/s*.8;col.set('#f0dec4').multiplyScalar(e);for(const [k,y] of [[0,HB-.12],[1,HB+.12]]){v.set([q.x,y,q.y],(i*2+k)*3);c.set([col.r,col.g,col.b],(i*2+k)*3)}const a=i*2,b=((i+1)%n)*2;ix.push(a,a+1,b,b,a+1,b+1)});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('color',new T.BufferAttribute(c,3));g.setIndex(ix);P.joint=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));root.add(P.joint)}
  // the joints between the three panels of the deck
  {const m=new T.MeshStandardMaterial({color:'#3b3024',roughness:1}),g=new T.PlaneGeometry(.045,23.1);g.rotateX(-Math.PI/2);for(const s of [-1,1]){const k=new T.Mesh(g,m);k.position.set(s*5.8,DECK+.004,0);k.receiveShadow=true;root.add(k)}}
  // the air hoses, from the pumps to the outlets
