@@ -28,7 +28,7 @@ The little suitcase in the corridor opens the page once it stands still: `src/co
 
 ## When the design of the case changes
 
-`tools/` turns the design into the files above. It needs Python with numpy, SciPy and OpenCV, a C compiler, and Blender's Python module (`bpy`) for the room. `FRETCASE` is a folder with the design: `open.json` and `shut.json` (its shapes with the lid open and shut) and `project/` (its part files, for the colours).
+`tools/` turns the design into the files above. It needs Python with numpy, SciPy, Shapely and OpenCV, a C compiler, and Blender's Python module (`bpy`) for the room. `FRETCASE` is a folder with the design: `open.json` and `shut.json` (its shapes with the lid open and shut) and `project/` (its part files, for the colours).
 
     export FRETCASE=/path/to/design WORK=/tmp/fretcase
     cd fretcase-page/tools && npm ci

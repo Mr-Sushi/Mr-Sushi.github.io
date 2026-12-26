@@ -205,5 +205,5 @@ def main():
         maps[f]=m
     say('light on the flat fields')
     field={f:dict(pre=pre,inner=inner,half=[hu,hv],o=(o if own==0 or pre=='base_' else (o-HINGE)@UP.T+HINGE).tolist(),u=(u if own==0 or pre=='base_' else u@UP.T).tolist(),v=(v if own==0 or pre=='base_' else v@UP.T).tolist()) for f,(pre,own,nn,dd,o,u,v,(hu,hv),inner,step) in FIELD.items()}
-    import pickle; pickle.dump(dict(M=M,N=LOOK,L=L,ks=ks,pal=pal,D=D,maps=maps,field=field,desk=DESK,table=float(TABLE),sun=SUNDIR.tolist(),sunl=SUN.tolist()),open(WORK+'/%s.pkl'%NAME,'wb')); say('done')
+    import pickle,frame; pickle.dump(frame.finer(dict(M=M,N=LOOK,L=L,ks=ks,pal=pal,D=D,maps=maps,field=field,desk=DESK,table=float(TABLE),sun=SUNDIR.tolist(),sunl=SUN.tolist()),sys.modules[__name__],scenes),open(WORK+'/%s.pkl'%NAME,'wb')); say('done')
 if __name__=='__main__' and len(sys.argv)>1 and sys.argv[1]=='bake': SPP=int(sys.argv[2]); NAME=sys.argv[3]; main()

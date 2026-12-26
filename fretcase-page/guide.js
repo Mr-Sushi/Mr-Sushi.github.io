@@ -108,7 +108,7 @@ function bar(){const b=$('#x-view [data-a=shut]');if(b)b.textContent=ST.open?'Sh
 G.on.bar=k=>{if(k==='glass')bar()};
 // the names of what is inside, while the walls are glass
 const TAGS=[['Air pumps',[-11.6,6.9,2.2]],['Circuit board',[6.8,4.4,-4.9]],['Battery',[12.8,3.9,4.4]],['Weights',[-12.3,8.4,11.2]]].map(([t,p])=>({e:G.lab('x-tag',t),p:v(...p)}));
-G.after=()=>{const gl=G.P.glass>.6;for(const t of TAGS){if(t.on!==gl){t.on=gl;t.e.classList.toggle('on',gl)}if(gl){const [x,y]=G.px(t.p);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}}for(const p of pins){const [x,y]=G.px(anchor[p.k]());p.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;const h=!see(p.k);if(p.e.hidden!==h)p.e.hidden=h}};
+G.after=()=>{const gl=G.P.glass>.6;for(const t of TAGS){if(t.on!==gl){t.on=gl;t.e.classList.toggle('on',gl)}if(G.P.glass){const [x,y]=G.px(t.p);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`}}for(const p of pins){const [x,y]=G.px(anchor[p.k]());p.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;const h=!see(p.k);if(p.e.hidden!==h)p.e.hidden=h}};
 // someone who goes on by the buttons on the screen takes the guide along
 const jump=(id,then)=>setTimeout(()=>{step(S.findIndex(s=>s.id===id));if(then)then()});
 G.on.guide=(k,...d)=>{if(mode!=='tour')return;const id=S[at].id;

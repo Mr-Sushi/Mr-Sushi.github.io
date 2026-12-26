@@ -48,7 +48,7 @@ function aim(n){const [az,el,pts]=VIEWS[n],a=area(),m=a.w>640?24:8,o={az,el,x:0,
  Object.assign(V,keep);look();return o}
 let fly=null;G.aim=aim;
 // a point on the glass, given in the pixels of the page
-G.glass=(x,y)=>P.screen.localToWorld(new T.Vector3((x/W-.5)*C.SCR.w,(.5-y/H)*C.SCR.h,0)).toArray();
+G.pane=(x,y)=>P.screen.localToWorld(new T.Vector3((x/W-.5)*C.SCR.w,(.5-y/H)*C.SCR.h,0)).toArray();
 G.to=(n,ms=1300)=>{clearTimeout(tipT);tip(null);preset=n;if(fly)fly.off=true;const a={...V},b=aim(n);b.az=a.az+((b.az-a.az+540)%360+360)%360-180;if(still||!ms){Object.assign(V,b);need();return Promise.resolve()}
  const f=fly={off:false};return tween(ms,k=>{if(f.off)return;const e=ease(k);for(const q in b)V[q]=q==='d'?Math.exp(lerp(Math.log(a.d),Math.log(b.d),e)):lerp(a[q],b[q],e);need()})};
 function look(){const a=V.az*RAD,e=V.el*RAD;cam.position.set(V.x+V.d*Math.sin(a)*Math.cos(e),V.y+V.d*Math.sin(e),V.z+V.d*Math.cos(a)*Math.cos(e));cam.lookAt(V.x,V.y,V.z);cam.setViewOffset(vw,vh,-V.ox,-V.oy,vw,vh);cam.updateMatrixWorld()}
