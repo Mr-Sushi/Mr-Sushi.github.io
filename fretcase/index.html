@@ -167,7 +167,7 @@ h1,h2,h3,p{margin:0}
 #felt{font-size:16.5px;line-height:1.35;color:#CFC8B4;margin-top:3px}
 /* the paper on the table. One em is ten dots of the printer */
 #table{position:relative;overflow:hidden;touch-action:pan-y}
-#strip{position:absolute;left:0;top:0;width:368.4em;height:38.4em;font-size:10px;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.45,.05,.2,1);background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.5)}
+#strip{position:absolute;left:0;top:0;width:307em;clip-path:inset(-9em 0);height:38.4em;font-size:10px;transform-origin:0 0;transition:transform 1.25s cubic-bezier(.45,.05,.2,1);background:#fff;box-shadow:0 10px 44px rgba(0,0,0,.5)}
 #strip>*{position:absolute}
 .pg{top:0;width:61.4em;height:38.4em}
 .pg+.pg{border-left:1px dashed #c9c2b2}
@@ -175,7 +175,7 @@ h1,h2,h3,p{margin:0}
 .pg p{position:absolute;left:0;right:0;top:30.4em;height:8em;display:grid;align-content:center;padding:0 0 .4em 2.8em;margin:0}
 .pg p span{display:block;font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.2;color:#111;white-space:nowrap;opacity:0;transition:opacity .9s .5s}
 .pg.on p span{opacity:1}
-#road{left:61.4em;top:0;width:245.6em;height:30.4em;overflow:visible;pointer-events:none}
+#road{left:0;top:0;width:245.6em;height:30.4em;overflow:visible;pointer-events:none}
 .bits{top:0;width:61.4em;height:30.4em;pointer-events:none;overflow:hidden}
 .bits g.b{opacity:0;transition:opacity .5s}
 .bits g.b.on{opacity:1}
@@ -183,8 +183,8 @@ h1,h2,h3,p{margin:0}
 .nm svg{width:1.25em}
 .pg:not(.on) .nm{opacity:0!important}
 .hl *{stroke:#fff;stroke-width:18px}.hl [fill="#111"]{fill:#fff}
-.act{left:61.4em;top:0;width:22em;height:18em;margin:-16.5em 0 0 -11em;transform-origin:11em 16.5em;overflow:visible;pointer-events:none;transition:opacity .3s}
-#dot{left:61.4em;top:0;width:3em;height:3em;margin:-1.5em;border-radius:50%;background:#fff;border:.6em solid var(--now);box-shadow:0 0 0 .3em #fff;pointer-events:none}
+.act{left:0;top:0;width:22em;height:18em;margin:-16.5em 0 0 -11em;transform-origin:11em 16.5em;overflow:visible;pointer-events:none;transition:opacity .3s}
+#dot{left:0;top:0;width:3em;height:3em;margin:-1.5em;border-radius:50%;background:#fff;border:.6em solid var(--now);box-shadow:0 0 0 .3em #fff;pointer-events:none}
 /* it prints */
 #run{position:absolute;inset:0}
 #run canvas{position:absolute;left:0;top:0;transform-origin:0 0;background:linear-gradient(#fff,#fff) no-repeat 0 0/var(--n,0) 100%;box-shadow:none}
@@ -327,7 +327,7 @@ body{background:#d8c8b2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 /* the label */
 #x-side{position:absolute;left:var(--pad);top:calc(50% + 18px);transform:translateY(-50%);width:var(--col);max-height:calc(100% - 128px);padding:30px 32px 24px;display:flex;flex-direction:column;background:var(--bone);border-radius:18px;box-shadow:var(--lift)}
 #x-side::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(181,99,47,.42);border-radius:11px;pointer-events:none}
-#x-say{min-height:0;display:flex;flex-direction:column}
+#x-say{min-height:0;display:flex;flex-direction:column;overflow:auto;margin:-6px -8px 0;padding:6px 8px 0;scrollbar-width:thin}#x-say>*{flex:none}#x-say>#x-parts{flex:0 1 auto}#x-seam{flex:none}
 #x-say h2{font:600 clamp(27px,2.3vw,36px)/1.1 Fraunces,Georgia,serif;text-wrap:balance;margin:0 0 12px}
 #x-say p{margin:0 0 13px;font-size:clamp(15.5px,1.12vw,17px);line-height:1.52;text-wrap:pretty}
 #x-say.big h2{font-size:clamp(44px,4.4vw,66px);font-style:italic;font-weight:500;letter-spacing:-.012em;color:var(--green);margin:0 0 14px}
@@ -385,7 +385,7 @@ body{background:#d8c8b2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 @media(max-width:860px),(max-aspect-ratio:1/1){
  #x-side{left:0;right:0;top:auto;bottom:0;transform:none;width:auto;padding:0;border-radius:18px 18px 0 0;box-shadow:0 -4px 24px rgba(58,36,18,.25);max-height:46%;overflow:auto;touch-action:pan-y}
  #x-side::after{display:none}
- #x-say{display:block;padding:18px 20px 10px}#x-say h2,#x-say.big h2{font-size:27px;margin-bottom:7px}#x-say p{font-size:15.5px;line-height:1.45;margin-bottom:9px}#x-btn{margin-top:12px}.x-b{min-height:44px;padding:0 15px;font-size:15px}
+ #x-say{display:block;flex:none;overflow:visible;margin:0;padding:18px 20px 10px}#x-say h2,#x-say.big h2{font-size:27px;margin-bottom:7px}#x-say p{font-size:15.5px;line-height:1.45;margin-bottom:9px}#x-btn{margin-top:12px}.x-b{min-height:44px;padding:0 15px;font-size:15px}
  #x-seam{padding:0 20px 12px;margin:0;gap:4px}#x-say .x-fine{margin-top:10px}
  #x-parts{overflow:visible}
  #x-pill{right:50%;transform:translateX(50%);bottom:108px;width:max-content}#x-view{bottom:12px;left:50%;right:auto;transform:translateX(-50%);justify-content:center;width:max-content;max-width:calc(100% - 16px)}#x-more{top:8px;left:8px;padding:3px}#x-view button,#x-more button{padding:0 9px;font-size:13px;min-height:36px}#x-home{top:8px;right:8px;min-height:42px;padding:0 11px;font-size:13px}#x-home span:not(:last-child){display:none}
@@ -395,7 +395,7 @@ body{background:#d8c8b2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 @media(max-width:480px){#x-more span:first-child{display:none}#x-more span+span{display:inline}#x-film>div{flex-direction:column;align-items:flex-start}}
 @media(max-width:860px) and (max-aspect-ratio:1/1){#x-view .opt{display:none}}
 @media(max-width:360px){#x-home span:first-child{display:block!important}#x-home span:last-child{display:none}}
-@media(max-height:560px) and (min-aspect-ratio:1/1){#x-film{padding:54px 12px 8px;gap:8px;--w:min(100%,calc((100vh - 116px)*16/9))}#x-film p{font-size:13.5px}#x-film .x-b{min-height:36px;font-size:14px}#x-side{top:58px;bottom:0;right:auto;width:44%;max-height:none;border-radius:0 16px 16px 0;transform:none;padding:0;overflow:auto}#x-side::after{display:none}#x-say{display:block;padding:16px 18px 8px}#x-say h2,#x-say.big h2{font-size:22px}#x-seam{padding:0 18px 10px;margin:0}}
+@media(max-height:560px) and (min-aspect-ratio:1/1){#x-film{padding:54px 12px 8px;gap:8px;--w:min(100%,calc((100vh - 116px)*16/9))}#x-film p{font-size:13.5px}#x-film .x-b{min-height:36px;font-size:14px}#x-side{top:58px;bottom:0;right:auto;width:44%;max-height:none;border-radius:0 16px 16px 0;transform:none;padding:0;overflow:auto}#x-side::after{display:none}#x-say{display:block;flex:none;overflow:visible;margin:0;padding:16px 18px 8px}#x-say h2,#x-say.big h2{font-size:22px}#x-seam{padding:0 18px 10px;margin:0}}
 </style>
 </head>
 <body>
@@ -470,13 +470,13 @@ document.getElementById('x-home').onclick=e=>{if(history.length>1&&document.refe
 <script src="music.js?v=c0c9c75c"></script>
 <script src="data.js?v=3543cad5"></script>
 <script src="draw.js?v=d9cba2de"></script>
-<script src="paper.js?v=bf9fb50e"></script>
+<script src="paper.js?v=8ab24358"></script>
 <script src="map.js?v=952e0934"></script>
 <script src="outline.js?v=12c8f4a7"></script>
 <script src="band.js?v=55741387"></script>
 <script src="ink.js?v=fea78952"></script>
 <script src="story.js?v=4bd5c843"></script>
-<script src="app.js?v=548d29e2"></script>
-<script src="stage.js?v=e5517325"></script>
+<script src="app.js?v=9814a738"></script>
+<script src="stage.js?v=77379258"></script>
 </body>
 </html>

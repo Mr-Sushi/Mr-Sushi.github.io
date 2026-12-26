@@ -1,4 +1,5 @@
-/* FretCase, the paper: a cover, four story pages and a back, on one strip that folds into a small zine.
+/* FretCase, the paper: four story pages and a last page with the QR code, on one strip that folds into a small zine.
+   No photo is printed, so the printer keeps up with the music (tested on 25 December). The photo stays on the screen.
    A page is 614 by 384 dots, about 77 by 48 mm on a 57 mm thermal roll at 203 dots an inch.
    The line from the music runs through the four pages. You and the case walk on it, and the picture grows out of it. */
 const Paper=(()=>{
@@ -104,16 +105,8 @@ function grow(rank,rd,i,boxes=[]){
 const reach=v=>v<=0?0:1+253*Math.pow(v,1.35); // an even push of the slider looks like an even step in the drawing
 function inkIn(g,im,t,v,rgb=0xff0f1816){const b=new Uint32Array(im.data.buffer),k=reach(v);for(let i=0;i<b.length;i++)b[i]=t[i]<=k?rgb:0;g.putImageData(im,0,0)}
 
-/* ---------- cover and back ---------- */
+/* ---------- the last page: what you said, what the case heard, who made what, and the QR code ---------- */
 const fonts=()=>Promise.all(['500 28px Fraunces','600 40px Fraunces','italic 500 24px Fraunces','600 17px Inter','500 16px Inter'].map(f=>document.fonts.load(f).catch(()=>0)));
-function cover(k,o){ // the photo as it was, with the line as it was drawn
- const c=canvas(W,H),g=c.getContext('2d',{willReadFrequently:true}),M=14,pw=W-2*M,ph=H-2*M,sy=o.photo.height*(1-(ph/pw)*(o.photo.width/o.photo.height))/2;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(o.photo,0,sy,o.photo.width,o.photo.height-2*sy,M,M,pw,ph);const im=g.getImageData(0,0,W,H),d=im.data,v=new Float32Array(W*H);for(let i=0;i<v.length;i++)v[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2];
- const s=Float32Array.from(v).sort(),lo=s[s.length*.02|0],hi=s[s.length*.86|0];for(let i=0;i<v.length;i++)v[i]=255*Math.pow(clamp((v[i]-lo)/(hi-lo||1),0,1),.66);
- for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x,p=v[i]<128?0:255,e=(v[i]-p)/8;d[i*4]=d[i*4+1]=d[i*4+2]=p;d[i*4+3]=255;if(x<W-1)v[i+1]+=e;if(x<W-2)v[i+2]+=e;if(y<H-1){if(x)v[i+W-1]+=e;v[i+W]+=e;if(x<W-1)v[i+W+1]+=e}if(y<H-2)v[i+2*W]+=e}
- g.putImageData(im,0,0);const out=canvas(W*k,H*k),q=out.getContext('2d',{willReadFrequently:true});q.imageSmoothingEnabled=false;q.drawImage(c,0,0,W*k,H*k);q.scale(k,k);q.lineCap=q.lineJoin='round';q.save();q.beginPath();q.rect(M,M,pw,ph);q.clip();q.translate(M,M-sy*ph/(o.photo.height-2*sy));q.scale(pw/W,pw/W);
- const n=o.line.length;for(const [col,lw] of [['#fff',19],['#111',9]]){q.strokeStyle=col;let on=0;for(let i=0;i<=n;i++){const y=o.line[i],m=o.mine[i];if(on&&(y==null||on!==(m?1:2))){q.stroke();on=0}if(y!=null&&i<n){if(!on){on=m?1:2;q.beginPath();q.setLineDash(on===2?[.1,18]:[]);q.lineWidth=lw;q.moveTo((i?i:-.6)*W/n,(i?(y+(o.line[i-1]??y))/2:y)*H)}q.lineTo((i+.5)*W/n,y*H);if(i===n-1)q.lineTo(W+6,y*H)}}if(on)q.stroke()}
- q.restore();q.setLineDash([]);let z=42;while(z>24&&width(o.title,`600 ${z}px ${SERIF}`)>500)z--;const w=Math.max(width(o.title,`600 ${z}px ${SERIF}`),width(o.sub,`600 18px ${SANS}`))+34,h=z+50;
- q.fillStyle='#fff';q.fillRect(0,H-M-h,w+M-2,h+M);q.fillStyle='#111';q.textBaseline='alphabetic';q.font=`600 ${z}px ${SERIF}`;q.fillText(o.title,24,H-M-h+z+5);q.font=`600 18px ${SANS}`;q.fillText(o.sub,25,H-M-13);return out} // the title sits in a corner cut out of the photo
 const QR='1fdc887f 1044d341 174b865d 1745b95d 1748575d 10465c41 1fd5557f 108500 1b4d7941 5aef7be 1266b894 12bf094b 1d49376d 30ab47d af93635 689265c 25ac322 1d942b12 18dbe645 1b95f795 1b7159f5 1b2515 1fc62b58 104d1b1a 175a33fb 175a6627 1744b7b3 10594255 1fdd83b0'.split(' ').map(x=>parseInt(x,16));
 function back(k,o){
  const c=canvas(W*k,H*k),g=c.getContext('2d',{willReadFrequently:true});g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';const S=t=>`600 17px ${SANS}`;let y=44;
@@ -127,24 +120,24 @@ function back(k,o){
 const bits=im=>{const a=im.data,o=new Uint8Array(a.length/4);for(let i=0;i<o.length;i++){const k=i*4,al=a[k+3];o[i]=al<120?0:a[k]*al+255*(255-al)<255*132?2:1}return o};
 async function raster(inner,x,h=A){if(!inner)return null;const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}" viewBox="${x} 0 ${W} ${h}"><style>${CSS}</style>${inner}</svg>`);await im.decode();const c=canvas(W,h),g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,W,h);return bits(g.getImageData(0,0,W,h))}
 async function press(o){
- const {rd,q,L,panels,places,scents}=o,cv=canvas(W*6,H),g=cv.getContext('2d'),flat=c=>bits(c.getContext('2d').getImageData(0,0,W,H)),ends=[flat(o.cover),flat(o.back)],pg=[];
+ const {rd,q,L,panels,places,scents}=o,cv=canvas(W*5,H),g=cv.getContext('2d'),last=bits(o.back.getContext('2d').getImageData(0,0,W,H)),pg=[];
  for(let i=0;i<4;i++){const p=panels[i],pl=places[i],c=canvas(W,H),t=c.getContext('2d',{willReadFrequently:true}),k=scents[i],f=fit(p.line,k&&k.name),lh=f.z*1.2;t.fillStyle='#111';t.font=`500 ${f.z}px ${SERIF}`;f.lines.forEach((l,k)=>t.fillText(l,28,A+42-(f.lines.length-1)*lh/2+k*lh+f.z*.3));
   const l=canvas(W,H),lt=l.getContext('2d',{willReadFrequently:true});if(k)scent(lt,k.name,A+40-(f.lines.length-1)*lh/2+f.z*.3)
   pg.push({t:o.grown[i].dots,cap:bits(t.getImageData(0,0,W,H)),lab:bits(lt.getImageData(0,0,W,H)),wave:await raster(marks(rd,q,L,{ink:1,only:'signs'}),i*W),bead:await raster(marks(rd,q,L,{ink:1,only:'beads'}),i*W),fig:await raster(figure(rd,p,i,pl),i*W),thg:await raster(thing(rd,p,i,pl),i*W),frt:await raster(thing(rd,p,i,pl,1),i*W),wsp:k?await raster(wisps(rd,i,pl,'#111',4,1),i*W):null,s:pl.s});const m=pg[i];for(const [a,b] of [['fig','f0'],['thg','t0'],['frt','r0']]){m[b]=1e9;if(m[a])for(let k=0;k<m[a].length;k++)if(m[a][k]&&k%W<m[b])m[b]=k%W}}
  let px=0;const B=0xff000000,F=0xffffffff;
- function to(x,see,hear,smell){x=Math.min(W*6,Math.floor(x));const n=x-px;if(n<=0)return;const im=g.createImageData(n,H),b=new Uint32Array(im.data.buffer).fill(F),k=reach(see);
+ function to(x,see,hear,smell){x=Math.min(W*5,Math.floor(x));const n=x-px;if(n<=0)return;const im=g.createImageData(n,H),b=new Uint32Array(im.data.buffer).fill(F),k=reach(see);
   for(let j=0;j<n;j++){const X=px+j,p=X/W|0,cx=X%W,set=(y,v)=>{if(y>=0&&y<H)b[y*n+j]=v},lay=(a,r=A)=>{if(a)for(let y=0;y<r;y++){const v=a[y*W+cx];if(v)b[y*n+j]=v===2?B:F}};
-   if(p===0||p===5){lay(ends[p?1:0],H)}
-   else{const m=pg[p-1],lx=X-W;for(let y=0;y<A;y++)if(m.t[y*W+cx]<=k)b[y*n+j]=B;
+   if(p===4)lay(last,H);
+   else{const m=pg[p],lx=X;for(let y=0;y<A;y++)if(m.t[y*W+cx]<=k)b[y*n+j]=B;
     lay(m.wave);const off=Math.max(0,END-lx,lx-(LEN-END)),kd=off>7?0:rd.kind(lx),h0=(5+9*hear)/2,half=off>=h0?0:Math.sqrt(h0*h0-off*off);
     if(kd===1&&half){const a=rd.at(lx-.6),c=rd.at(lx+.6),lo=Math.min(a,c)-half,hi=Math.max(a,c)+half;for(let y=Math.floor(lo-5);y<=hi+5;y++)set(y,F);for(let y=Math.round(lo);y<=hi;y++)set(y,B)}
     const r=h0+1,near=rd.dots.filter(a=>Math.abs(a[0]-lx)<=r+4);for(const e of [4,0])for(const a of near){const dx=lx-a[0],z=r+e;if(Math.abs(dx)<=z){const h=Math.sqrt(z*z-dx*dx);for(let y=Math.round(a[1]-h);y<=a[1]+h;y++)set(y,e?F:B)}}
     lay(m.bead);if(m.wsp&&smell>.02){const z=Math.floor((cx-(m.s-25)+9)/17);if(smell*4>clamp(z,0,3))lay(m.wsp);lay(m.lab,H)}
     if(cx===m.t0)m.t1=see>.12;if(cx===m.f0)m.f1=see>.04;if(cx===m.r0)m.r1=see>.12;if(m.t1)lay(m.thg);if(m.f1)lay(m.fig);if(m.r1)lay(m.frt); // whole, or not at all
     lay(m.cap,H)}
-   if(X&&p<6&&cx<2){for(let y=0;y<9;y++){set(y,B);set(H-1-y,B)}}}
+   if(X&&cx<2){for(let y=0;y<9;y++){set(y,B);set(H-1-y,B)}}}
   g.putImageData(im,px,0);px=x}
  return{cv,to,get x(){return px}}}
-/* the picture a thermal printer takes: 384 dots wide, the cover first */
+/* the picture a thermal printer takes: 384 dots wide, the first story page first */
 const turned=cv=>{const c=canvas(H,cv.width),g=c.getContext('2d');g.translate(H,0);g.rotate(Math.PI/2);g.drawImage(cv,0,0);return c};
-return{W,H,A,LEN,CSS,ME,road,marks,place,figure,thing,wisps,fit,grow,inkIn,fonts,cover,back,press,turned,hl,canvas}})();
+return{W,H,A,LEN,CSS,ME,road,marks,place,figure,thing,wisps,fit,grow,inkIn,fonts,back,press,turned,hl,canvas}})();
