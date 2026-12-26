@@ -12,7 +12,7 @@ https://xinshu.info/fretcase/ is a page of its own, without React. It is served 
   - `things.js`: the phone, the paper and the zines, the scent
   - `guide.js`: the tour, the names of the parts, the video tab and the credits
 - `public/fretcase/case.bin`, `light.jpg`, `light.json`: the case itself. It is the printed design of 25 December 2026, with every carved line, and the light on it with the lid open and shut. `room.jpg` is the room behind the desk, `env.jpg` what shiny parts mirror. All of them come from `tools/`.
-- `public/fretcase/fretcase-demo.mp4` and `.jpg`: the video under the Video tab and its cover. https://xinshu.info/fretcase/#video opens it. For a new version replace the file and keep the name. The file must be able to start before it is all there: `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
+- `public/fretcase/fretcase-demo.mp4` and `.jpg`: the video under the Video tab and its cover. https://xinshu.info/fretcase/#video opens it. For a new version replace the files and keep their names; the build adds a mark to their addresses, so that no browser mixes old and new. The file must be able to start before it is all there: `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`.
 
 After a change in this folder:
 

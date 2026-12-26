@@ -88,7 +88,7 @@ const see=k=>{const w=LOOK[part]||'whole',a=LOOK[k];return w==='inside'?k===w:a&
 /* The video lies over the case. Until it is put away, the case is neither drawn nor heard, and goes on afterwards from where it was. /fretcase/#video opens it. */
 const film=$('#x-film'),reel=film&&film.querySelector('video'),stage=$('#x-stage');let was='tour',hushed=false;
 function roll(on){if(!film||on!==film.hidden)return;film.hidden=!on;G.asleep=stage.inert=on;
- if(on){reel.poster='fretcase-demo.jpg';reel.preload='metadata';hushed=F.T.on&&!F.T.held;if(hushed)F.pause()}else{reel.pause();reel.blur();if(hushed)F.resume();G.need(1)}
+ if(on){reel.poster=reel.dataset.poster;reel.preload='metadata';hushed=F.T.on&&!F.T.held;if(hushed)F.pause()}else{reel.pause();reel.blur();if(hushed)F.resume();G.need(1)}
  history.replaceState(history.state,'',on?'#video':location.pathname+location.search)}
 const keys=e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(!document.fullscreenElement){setMode(was);document.querySelector(`#x-more [data-m=${was}]`).focus()}}else if(e.key===' '?e.target===document.body:/^[kp]$/i.test(e.key)){e.preventDefault();reel.paused?reel.play():reel.pause()}};
 if(film){film.querySelector('button').onclick=()=>setMode('tour');

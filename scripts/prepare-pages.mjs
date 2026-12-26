@@ -15,6 +15,8 @@ await writeFile('dist/CNAME','xinshu.info\n');
 // because Pages lets a browser keep files for ten minutes, and a new page must not run with an old script.
 let page=await readFile('dist/fretcase/index.html','utf8');
 for(const [tag,file] of page.matchAll(/<script src="([\w-]+\.js)">/g)){const mark=createHash('sha256').update(await readFile('dist/fretcase/'+file)).digest('hex').slice(0,8);page=page.replace(tag,`<script src="${file}?v=${mark}">`);}
+// the same for the video and its cover: they keep their names when a new version comes, and half an old file with half a new one does not play
+for(const file of ['fretcase-demo.mp4','fretcase-demo.jpg']){const mark=createHash('sha256').update(await readFile('dist/fretcase/'+file)).digest('hex').slice(0,8);page=page.replaceAll(`="${file}"`,`="${file}?v=${mark}"`);}
 await writeFile('dist/fretcase/index.html',page);
 await writeFile('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',...paths,'fretcase/'].map(p=>'<url><loc>https://xinshu.info/'+p+'</loc></url>').join('')+'</urlset>');
 for(const p of ['fonts/ArialUnicode.ttf','xinshu/Xin-Shu-CV.pdf'])await rm('dist/'+p,{force:true});
