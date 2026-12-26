@@ -452,8 +452,8 @@ body{background:#d8c8b2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 <div id="x-seam" role="group" aria-label="Steps of the tour"></div>
 </section>
 <section id="x-film" aria-label="Video" hidden>
-<video controls playsinline preload="none" width="1920" height="1080"><source src="fretcase-demo.mp4" type="video/mp4"></video>
-<div><p>The case from beginning to end, in two minutes. The voice is synthetic.</p><p hidden>This browser cannot play the video here. You can <a href="fretcase-demo.mp4" download>download it</a> (35 MB).</p><button class="x-b main">Try it yourself</button></div>
+<video controls playsinline preload="none" data-poster="fretcase-demo.jpg?v=7ad442d7" width="1920" height="1080"><source src="fretcase-demo.mp4?v=b0353bc8" type="video/mp4"></video>
+<div><p>The case from beginning to end, in two minutes. The voice is synthetic.</p><p hidden>This browser cannot play the video here. You can <a href="fretcase-demo.mp4?v=b0353bc8" download>download it</a> (35 MB).</p><button class="x-b main">Try it yourself</button></div>
 </section>
 <div id="x-more"><button data-m="tour">Tour</button><button data-m="parts" aria-label="Name the parts"><span>Name the parts</span><span>Parts</span></button><button data-m="free">Just play</button><button data-m="film">Video</button></div>
 <a id="x-home" href="/" aria-label="Back to xinshu.info"><span>Back</span><span>&nbsp;to&nbsp;</span><span>xinshu.info</span></a>
@@ -461,7 +461,7 @@ body{background:#d8c8b2;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-seri
 <div id="x-pill" role="status"></div>
 <input type="file" id="x-file" accept="image/*" hidden>
 <div id="x-wait">Packing the case</div>
-<div id="x-none" hidden><p>This page draws the case in 3D, and this browser has that turned off.<br>The flat version works without it: <a href="https://claude.ai/artifact/Dvh6eDc2HoD8xDFJA1W4HX" target="_blank" rel="noopener">open FretCase</a>.<br>Or watch the <a href="fretcase-demo.mp4">video</a>.</p></div>
+<div id="x-none" hidden><p>This page draws the case in 3D, and this browser has that turned off.<br>The flat version works without it: <a href="https://claude.ai/artifact/Dvh6eDc2HoD8xDFJA1W4HX" target="_blank" rel="noopener">open FretCase</a>.<br>Or watch the <a href="fretcase-demo.mp4?v=b0353bc8">video</a>.</p></div>
 </div>
 <script>
 /* someone who came from the site goes back to where they were in it */
@@ -477,6 +477,6 @@ document.getElementById('x-home').onclick=e=>{if(history.length>1&&document.refe
 <script src="ink.js?v=fea78952"></script>
 <script src="story.js?v=4bd5c843"></script>
 <script src="app.js?v=9814a738"></script>
-<script src="stage.js?v=600678f7"></script>
+<script src="stage.js?v=4eafbf00"></script>
 </body>
 </html>
